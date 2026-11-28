@@ -1,13 +1,11 @@
-L’absence de /v2/api-keys/capabilities ne doit pas constituer un blocage systématique : le Mock LMC gérait déjà les clés temporaires avec cette instance.
+La création et la suppression de la clé fonctionnent désormais.
 
-Recherche le contrat compatible avec notre version Orq à partir du Mock, du SDK, des réponses réelles déjà observées et des références disponibles.
+Ne considère pas l’absence de permission_mode dans la réponse POST comme une preuve de permissions incorrectes.
 
-Adapte la gateway aux formats réellement supportés, notamment le listing JSON, les permissions, l’expiration et les preuves d’ownership. Ne rends pas l’endpoint capabilities obligatoire si ces garanties peuvent être obtenues autrement.
+Je t’autorise à effectuer un nouveau cycle de qualification borné. Après création, vérifie les permissions effectives de la clé par son ID exact via les API de lecture disponibles, notamment le listing déjà fonctionnel.
 
-Si tu confirmes le contrat et les permissions minimales, poursuis directement la qualification réelle du cycle de vie d’une clé temporaire Identity : création, lecture Identity, suppression ciblée et vérification du nettoyage.
+Si Identity Read et l’absence de permissions supplémentaires sont confirmés, poursuis directement la lecture Identity, puis la suppression et la vérification du nettoyage.
 
-Ne crée pas de clé unrestricted pour contourner le problème.
+Si aucune API ne permet cette confirmation, identifie précisément ce que je dois vérifier dans l’interface Orq, sans exposer de token ni laisser une clé active indéfiniment.
 
-Si une information reste réellement manquante, indique-moi précisément ce que je dois vérifier dans l’interface Orq.
-
-Conserve nos autorisations et restrictions précédentes. Teste, documente et actualise la mémoire projet. Aucun Budget ni C9.
+Ne refais pas les analyses précédentes. Conserve nos protections existantes, actualise la documentation et la mémoire projet. Aucune mutation Identity pour l’instant.
