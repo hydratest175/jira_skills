@@ -1,15 +1,19 @@
-Je souhaite réaliser un test simple.
+Nous conservons notre architecture actuelle de gestion des Product API Keys temporaires.
 
-En utilisant notre Management Key actuelle, crée une Product API Key avec les caractéristiques suivantes :
+La clé créée via la Management Key doit avoir les caractéristiques suivantes :
 
-* Name : lmc-provisioning-service-account
-* Owner : Service Account
-* Project scope : All Projects
+* Owner : Service Account.
+* Project scope : uniquement le projet Orq concerné par le provisioning.
+* Permissions : ALL, temporairement accepté en préproduction.
 
-Ne cherche pas à configurer des permissions spécifiques pour l’instant. Notre objectif est uniquement de vérifier que la création d’une clé Service Account globale est possible via l’API.
+Le fonctionnement reste inchangé : création automatique de la clé, provisioning, puis suppression automatique de la clé.
 
-Je t’autorise à créer une seule clé sur notre instance de préproduction.
+Conserve tous les mécanismes existants de lifecycle, cleanup, récupération, sécurité et persistance.
 
-Si la création réussit, conserve la clé pour que je puisse vérifier son existence et ses paramètres dans l’interface Orq. Prévois une récupération sécurisée du secret pour que je puisse le renseigner dans le .env, sans l’afficher dans la conversation ni les logs.
+Vérifie que ce scope permet bien de provisionner les Identities globales. En cas d’incompatibilité, documente le blocage sans élargir automatiquement le scope à All Projects.
 
-Ne modifie aucun code applicatif et n’utilise pas encore cette clé pour le provisioning.
+J’ai déjà supprimé manuellement la clé globale Service Account créée précédemment pour notre test. Tu peux donc supprimer le fichier temporaire contenant son secret.
+
+Reprends directement ID-Q2, exécute les tests nécessaires et actualise la mémoire projet.
+
+Ne commence pas encore les Budgets.
