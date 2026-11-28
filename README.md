@@ -1,11 +1,11 @@
-La création et la suppression de la clé fonctionnent désormais.
+L’interface Orq impose la sélection d’un projet lors de la création d’une Product API Key.
 
-Ne considère pas l’absence de permission_mode dans la réponse POST comme une preuve de permissions incorrectes.
+Cependant, la documentation officielle https://docs.orq.ai/ai-gateway/configuration/api-keys confirme que l’API REST permet une clé globale en omettant project_scope.
 
-Je t’autorise à effectuer un nouveau cycle de qualification borné. Après création, vérifie les permissions effectives de la clé par son ID exact via les API de lecture disponibles, notamment le listing déjà fonctionnel.
+Elle utilise également les valeurs REST courtes permission_mode=“restricted” et access={“identity”:“read”}, contrairement aux enums longs envoyés précédemment.
 
-Si Identity Read et l’absence de permissions supplémentaires sont confirmés, poursuis directement la lecture Identity, puis la suppression et la vérification du nettoyage.
+Vérifie cette piste avec notre version déployée et le Mock, adapte la gateway si nécessaire, puis poursuis directement la qualification réelle du cycle de vie de la clé temporaire dans le périmètre autorisé.
 
-Si aucune API ne permet cette confirmation, identifie précisément ce que je dois vérifier dans l’interface Orq, sans exposer de token ni laisser une clé active indéfiniment.
+Vérifie les permissions effectives avant utilisation et le nettoyage final. Aucun fallback ALL.
 
-Ne refais pas les analyses précédentes. Conserve nos protections existantes, actualise la documentation et la mémoire projet. Aucune mutation Identity pour l’instant.
+Reviens vers moi uniquement en cas de véritable blocage. Actualise la mémoire projet.
