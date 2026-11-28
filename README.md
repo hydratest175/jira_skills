@@ -1,11 +1,17 @@
-L’interface Orq impose la sélection d’un projet lors de la création d’une Product API Key.
+J’ai créé manuellement une Product API Key Restricted, Identities=Read, rattachée à un projet de test.
 
-Cependant, la documentation officielle https://docs.orq.ai/ai-gateway/configuration/api-keys confirme que l’API REST permet une clé globale en omettant project_scope.
+L’interface Orq utilise :
 
-Elle utilise également les valeurs REST courtes permission_mode=“restricted” et access={“identity”:“read”}, contrairement aux enums longs envoyés précédemment.
+* POST /v3/rpc/platform/orq.platform.v1.ApiKeysService/CreateApiKey
+* Format binaire Protobuf, réponse application/proto.
+* HTTP 200.
 
-Vérifie cette piste avec notre version déployée et le Mock, adapte la gateway si nécessaire, puis poursuis directement la qualification réelle du cycle de vie de la clé temporaire dans le périmètre autorisé.
+Elle utilise donc une API différente de notre REST V2.
 
-Vérifie les permissions effectives avant utilisation et le nettoyage final. Aucun fallback ALL.
+Recherche le contrat compatible avec notre instance, notamment les différences entre V2 et V3 et le rôle de project_scope.
 
-Reviens vers moi uniquement en cas de véritable blocage. Actualise la mémoire projet.
+Privilégie une API officiellement supportée avec notre Management Key. N’utilise jamais de token de session navigateur ni d’API interne non supportée.
+
+Si tu identifies une solution compatible, implémente-la, teste-la et poursuis directement la qualification dans le périmètre autorisé. Sinon, identifie précisément la limitation fournisseur.
+
+Aucun fallback ALL. Actualise la mémoire projet et ne commence pas les Budgets.
