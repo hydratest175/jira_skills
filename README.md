@@ -1,17 +1,15 @@
-J’ai créé manuellement une Product API Key Restricted, Identities=Read, rattachée à un projet de test.
+Je souhaite réaliser un test simple.
 
-L’interface Orq utilise :
+En utilisant notre Management Key actuelle, crée une Product API Key avec les caractéristiques suivantes :
 
-* POST /v3/rpc/platform/orq.platform.v1.ApiKeysService/CreateApiKey
-* Format binaire Protobuf, réponse application/proto.
-* HTTP 200.
+* Name : lmc-provisioning-service-account
+* Owner : Service Account
+* Project scope : All Projects
 
-Elle utilise donc une API différente de notre REST V2.
+Ne cherche pas à configurer des permissions spécifiques pour l’instant. Notre objectif est uniquement de vérifier que la création d’une clé Service Account globale est possible via l’API.
 
-Recherche le contrat compatible avec notre instance, notamment les différences entre V2 et V3 et le rôle de project_scope.
+Je t’autorise à créer une seule clé sur notre instance de préproduction.
 
-Privilégie une API officiellement supportée avec notre Management Key. N’utilise jamais de token de session navigateur ni d’API interne non supportée.
+Si la création réussit, conserve la clé pour que je puisse vérifier son existence et ses paramètres dans l’interface Orq. Prévois une récupération sécurisée du secret pour que je puisse le renseigner dans le .env, sans l’afficher dans la conversation ni les logs.
 
-Si tu identifies une solution compatible, implémente-la, teste-la et poursuis directement la qualification dans le périmètre autorisé. Sinon, identifie précisément la limitation fournisseur.
-
-Aucun fallback ALL. Actualise la mémoire projet et ne commence pas les Budgets.
+Ne modifie aucun code applicatif et n’utilise pas encore cette clé pour le provisioning.
