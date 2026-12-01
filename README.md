@@ -1,19 +1,17 @@
-Nous conservons notre architecture actuelle de gestion des Product API Keys temporaires.
+Ne cherche pas à identifier un projet de test à partir d’une clé API existante.
 
-La clé créée via la Management Key doit avoir les caractéristiques suivantes :
+Réutilise notre mécanisme déjà qualifié de création de projets Orq via la Management Key.
 
-* Owner : Service Account.
-* Project scope : uniquement le projet Orq concerné par le provisioning.
-* Permissions : ALL, temporairement accepté en préproduction.
+Je t’autorise à créer un projet dédié à cette qualification en préproduction, puis à :
 
-Le fonctionnement reste inchangé : création automatique de la clé, provisioning, puis suppression automatique de la clé.
+* Récupérer son Orq Project ID.
+* Créer une Product API Key temporaire Service Account, ALL, scopée exclusivement à ce projet.
+* Vérifier le scope réellement retourné avant toute utilisation.
+* Qualifier le provisioning des Identities.
+* Supprimer automatiquement la clé temporaire et vérifier son absence.
 
-Conserve tous les mécanismes existants de lifecycle, cleanup, récupération, sécurité et persistance.
+Vérifie également la compatibilité des Identities globales avec ce scoping projet.
 
-Vérifie que ce scope permet bien de provisionner les Identities globales. En cas d’incompatibilité, documente le blocage sans élargir automatiquement le scope à All Projects.
+Ne touche à aucun projet existant. Aucun fallback All Projects. Conserve le projet de test pour ma vérification et documente les ressources créées.
 
-J’ai déjà supprimé manuellement la clé globale Service Account créée précédemment pour notre test. Tu peux donc supprimer le fichier temporaire contenant son secret.
-
-Reprends directement ID-Q2, exécute les tests nécessaires et actualise la mémoire projet.
-
-Ne commence pas encore les Budgets.
+Poursuis ID-Q2 de manière autonome dans ce périmètre et actualise la mémoire projet. Ne commence pas les Budgets.
