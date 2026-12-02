@@ -1,17 +1,28 @@
-Ne cherche pas à identifier un projet de test à partir d’une clé API existante.
+STOP. Ne fais plus aucune modification ni aucun nouveau test pour le moment.
 
-Réutilise notre mécanisme déjà qualifié de création de projets Orq via la Management Key.
+Je veux une analyse approfondie du Mock LMC original, qui fonctionnait correctement avec notre instance Orq.
 
-Je t’autorise à créer un projet dédié à cette qualification en préproduction, puis à :
+Analyse directement son code source et décris-moi précisément, étape par étape, son workflow complet de provisioning :
 
-* Récupérer son Orq Project ID.
-* Créer une Product API Key temporaire Service Account, ALL, scopée exclusivement à ce projet.
-* Vérifier le scope réellement retourné avant toute utilisation.
-* Qualifier le provisioning des Identities.
-* Supprimer automatiquement la clé temporaire et vérifier son absence.
+* Création du projet Orq.
+* Création des clés API : endpoint, payload JSON exact, ownership, permissions, project scope.
+* Utilisation des clés pour le provisioning des Identities et des autres ressources.
+* Suppression des clés et gestion des erreurs.
 
-Vérifie également la compatibilité des Identities globales avec ce scoping projet.
+Retrace les appels réels, les fonctions, les fichiers et les éventuelles transformations effectuées par le SDK. Ne te base pas uniquement sur notre documentation ou notre mémoire projet.
 
-Ne touche à aucun projet existant. Aucun fallback All Projects. Conserve le projet de test pour ma vérification et documente les ressources créées.
+Compare ensuite ce workflow avec notre implémentation actuelle dans le vrai LMC, notamment les gateways et le lifecycle des clés.
 
-Poursuis ID-Q2 de manière autonome dans ce périmètre et actualise la mémoire projet. Ne commence pas les Budgets.
+Je veux comprendre :
+
+* Pourquoi le Mock fonctionnait.
+* À quel moment notre implémentation a divergé.
+* Quelles contraintes supplémentaires nous avons introduites.
+* Si nos blocages viennent réellement d’Orq ou de nos propres choix d’implémentation.
+* Ce qui nous empêche de reproduire exactement le comportement du Mock.
+
+Distingue les faits vérifiés dans le code, les résultats historiquement démontrés et les hypothèses.
+
+Produis directement ton analyse détaillée dans ta réponse, avec une comparaison des deux implémentations et une conclusion claire.
+
+Aucune modification de code, aucune mutation distante, aucune nouvelle tentative de contournement. Je veux uniquement comprendre la situation avant de prendre une décision.
