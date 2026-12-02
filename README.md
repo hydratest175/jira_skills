@@ -1,22 +1,18 @@
-ID-Q2 validée.
+Je valide globalement le plan Budgets, avec quelques ajustements.
 
-Avant de clôturer définitivement les Identities, vérifie que la chaîne intégrée LMC + Temporal + Orq réel a été qualifiée, et pas uniquement le gateway fournisseur. Si ce n’est pas le cas, termine cette qualification dans le périmètre de test autorisé.
+Priorité immédiate : clôturer la qualification intégrée des Identities. Donne-moi les commandes exactes à exécuter depuis mon DevEnv pour rétablir le tunnel Temporal, en reprenant TEMPORAL_TUNNEL_HANDOFF.md. Je réaliserai cette manipulation manuellement.
 
-Ensuite, prépare le chantier Budgets dans une nouvelle étape isolée.
+Concernant les Budgets :
 
-Commence impérativement par analyser l’implémentation fonctionnelle du Mock LMC, notamment backend/app/orq_budgets.py. Réutilise ses contrats API réels et sa Management Key.
+* Réutilise les contrats API fonctionnels du Mock.
+* Avance la qualification du contrat fournisseur avant les développements de persistance et d’orchestration, notamment pour le Budget Identity RPM-only.
+* Ne reporte pas toutes les validations réelles à BUD-Q.
+* Réutilise au maximum nos patterns existants plutôt que de multiplier les abstractions.
+* Un Project Manager ne doit pas pouvoir modifier une policy Identity globale sans autorisation spécifique.
+* Préserve l’application simultanée des limites projet et Identity comme critère final de qualification runtime.
 
-Rappel des exigences métier :
+Conserve le découpage en micro-MR isolées, les tests et la documentation habituelle.
 
-* Budget projet : plafond financier configurable, période de renouvellement et plafond RPM.
-* Budget Identity : uniquement plafond RPM.
-* Aucun plafond financier individuel.
-* Aucune limite de tokens.
-* Application simultanée des limites projet et Identity.
-* Respect des autorisations LMC.
+Ne réalise aucune mutation Budget distante avant validation du périmètre de qualification. Ne modifie aucune infrastructure.
 
-Ne réinvente pas les contrats fournisseur. Distingue les fonctionnalités démontrées par le Mock des nouvelles exigences à qualifier.
-
-Propose le découpage des prochaines micro-MR, les éventuelles modifications de persistance, l’intégration Temporal et les critères d’acceptation.
-
-Préserve les acquis et actualise la mémoire projet. Ne commence pas encore l’implémentation des Budgets avant validation du plan.
+Actualise le plan en conséquence et concentre-toi d’abord sur la clôture des Identities.
