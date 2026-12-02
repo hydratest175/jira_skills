@@ -1,21 +1,24 @@
-BUD-5 et BUD-6 validées. Enchaîne directement BUD-7, BUD-8 et BUD-9 dans la même session.
+BUD-7, BUD-8 et BUD-9 validées.
 
-* BUD-7 : Activities de provisioning, réconciliation et récupération.
-* BUD-8 : Workflow Temporal, Worker, intégration du dispatcher et chaînage automatique après le provisioning des Identities.
-* BUD-9 : API de statut et intégration frontend dans le vrai LMC.
+Enchaîne directement BUD-Q dans une nouvelle étape isolée, conformément au plan de qualification préparé.
 
-Réutilise au maximum les composants déjà qualifiés pour les projets et les Identities. Ne réinvente pas l’architecture.
+Commence par la qualification intégrée avec Fake Orq, puis poursuis automatiquement avec Orq réel si les résultats sont satisfaisants.
 
-Préserve les contrôles d’autorisation, notamment pour les mutations de Budgets Identity globaux, les snapshots, l’idempotence et la récupération après résultat incertain.
+Je t’autorise à créer et modifier les ressources exclusivement dédiées à cette qualification en préproduction.
 
-L’interface doit distinguer clairement la configuration locale du budget et son état de synchronisation avec Orq. Ne multiplie pas les boutons de provisioning : conserve notre objectif d’un APPLY global.
+Critères d’acceptation :
 
-Conserve trois micro-MR isolées et cumulatives. Valide chaque étape avant d’enchaîner automatiquement la suivante.
+* Chaînage automatique Project → Identity → Budget depuis un seul APPLY.
+* Création et mise à jour réelles des Budgets projet et Identity.
+* Idempotence : aucun doublon ni mutation inutile.
+* Une Identity commune à plusieurs projets conserve un seul Budget global.
+* Autorisations et récupération après erreur correctement appliquées.
+* Application simultanée des limites projet et Identity au runtime, avec des tests bornés démontrant indépendamment chaque limite.
 
-Exécute les tests ciblés, PostgreSQL, Temporal et frontend avec les environnements de test appropriés, ainsi que les tests de non-régression.
+Utilise les contrats BUD-Q0 déjà qualifiés et les mécanismes existants. Ne modifie aucune ressource distante hors qualification et aucun DELETE Budget.
 
-Aucune mutation Orq réelle, aucune modification d’infrastructure, du lancement LMC ou opération Git.
+Si le tunnel Temporal est nécessaire, donne-moi les commandes à exécuter manuellement.
 
-Documente chaque étape, actualise la mémoire projet et résous autonomement les difficultés ordinaires.
+Aucune modification d’infrastructure, opération Git ou déploiement LMC en préproduction.
 
-Arrête-toi uniquement après BUD-9, ou en cas de véritable blocage. Prépare ensuite le plan de qualification BUD-Q.
+Documente les résultats réellement observés, actualise la mémoire projet et arrête-toi après BUD-Q. Ne commence pas encore les modèles.
