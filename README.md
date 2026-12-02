@@ -1,21 +1,20 @@
-Le nouveau parcours nominal échoue pratiquement au même endroit que le précédent. Ce n’est pas acceptable de devoir systématiquement utiliser Repair pour terminer un provisioning normal.
+Je valide ton diagnostic et les corrections proposées. Implémente-les directement dans une nouvelle étape isolée.
 
-Analyse en profondeur la cause racine de BUDGET_READ_RETRYABLE à partir du code, des logs, des historiques Temporal et des preuves de cette qualification.
+* Corrige le parser Budget conformément aux réponses réelles d’Orq et au comportement du SDK utilisé par le Mock. Valide strictement les données métier essentielles, mais accepte les champs optionnels, absents lorsqu’ils ne sont pas nécessaires, ou supplémentaires.
+* Conserve les codes d’erreur précis et sanitizés pour faciliter les futurs diagnostics.
+* Autorise jusqu’à trois tentatives bornées pour les lectures transitoires GET/LIST. Privilégie un retry limité aux lectures plutôt qu’un retry global de l’Activity mutative.
+* Garantis qu’aucune mutation POST/PATCH n’est rejouée après réservation ou résultat incertain, y compris après crash ou redelivery Temporal.
+* Aligne correctement les timeouts HTTP, Activity et Workflow.
+* Préserve la persistance individuelle des résultats et toutes les garanties existantes.
 
-Je veux notamment comprendre :
+Teste impérativement le véritable Gateway HTTPX utilisé par le runtime, avec des réponses représentatives d’Orq réel. Ne te limite pas au SDK ou au Fake Orq.
 
-* Pourquoi deux budgets distants sont créés mais aucun mapping local n’est persisté.
-* Pourquoi le troisième Budget n’est jamais créé.
-* Pourquoi une erreur de lecture retryable conduit à UNKNOWN_OUTCOME.
-* Si les résultats sont persistés individuellement ou seulement à la fin du batch.
-* Si le tunnel, les timeouts, la stratégie de retry ou notre implémentation sont réellement responsables.
+Ajoute les tests de non-régression correspondant aux erreurs réellement rencontrées, ainsi que les tests de replay Temporal nécessaires.
 
-Compare également ce comportement avec le Mock LMC.
+Une fois les corrections validées, prépare et enchaîne directement une nouvelle qualification nominale depuis un nouveau projet LMC, dans le périmètre de test autorisé.
 
-Distingue les retries de lecture, qui peuvent être bornés et sûrs, des retries de mutation, qui restent interdits après un résultat incertain.
+Préserve les précédents projets et leurs preuves. Aucun Repair pendant le nouveau parcours nominal, aucun reset DB, aucun doublon.
 
-Identifie la cause exacte et propose une correction durable, simple et proportionnée. Ne rajoute pas une nouvelle couche de récupération pour masquer le problème initial.
+Ne crée aucune abstraction, table ou migration supplémentaire sauf nécessité démontrée.
 
-Préserve le projet échoué et ses preuves. Aucun Repair, reset DB ou nouvelle mutation distante pour l’instant.
-
-Présente-moi ton diagnostic et ta recommandation avant implémentation. Aucun nouveau chantier fonctionnel.
+Actualise la mémoire projet. Aucun nouveau chantier fonctionnel.
