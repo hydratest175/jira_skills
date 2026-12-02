@@ -1,18 +1,23 @@
-Je valide globalement le plan Budgets, avec quelques ajustements.
+Je valide la clôture du chantier Identity et le plan Budgets actualisé.
 
-Priorité immédiate : clôturer la qualification intégrée des Identities. Donne-moi les commandes exactes à exécuter depuis mon DevEnv pour rétablir le tunnel Temporal, en reprenant TEMPORAL_TUNNEL_HANDOFF.md. Je réaliserai cette manipulation manuellement.
+Commence directement BUD-Q0 dans une nouvelle étape isolée.
 
-Concernant les Budgets :
+Prends impérativement le code fonctionnel du Mock LMC comme référence, notamment orq_budgets.py et les payloads réellement envoyés.
 
-* Réutilise les contrats API fonctionnels du Mock.
-* Avance la qualification du contrat fournisseur avant les développements de persistance et d’orchestration, notamment pour le Budget Identity RPM-only.
-* Ne reporte pas toutes les validations réelles à BUD-Q.
-* Réutilise au maximum nos patterns existants plutôt que de multiplier les abstractions.
-* Un Project Manager ne doit pas pouvoir modifier une policy Identity globale sans autorisation spécifique.
-* Préserve l’application simultanée des limites projet et Identity comme critère final de qualification runtime.
+Je t’autorise à qualifier les endpoints Budget list/get/create/update sur des ressources exclusivement dédiées aux tests en préproduction, via la Management Key.
 
-Conserve le découpage en micro-MR isolées, les tests et la documentation habituelle.
+Vérifie notamment :
 
-Ne réalise aucune mutation Budget distante avant validation du périmètre de qualification. Ne modifie aucune infrastructure.
+* Budget projet : montant financier, période de renouvellement et RPM.
+* Budget Identity global : RPM uniquement, sans montant financier ni limite de tokens.
+* Création, relecture et modification des deux types de budgets.
+* Formats, unités, valeurs acceptées et éventuels champs obligatoires imposés par Orq.
+* Identification unique des budgets par scope.
 
-Actualise le plan en conséquence et concentre-toi d’abord sur la clôture des Identities.
+Ne modifie aucun budget existant hors qualification. Aucun DELETE distant. Documente précisément les ressources de test créées.
+
+Ne réinvente pas les contrats API et n’introduis aucune contrainte fournisseur non démontrée.
+
+Pas encore de migration, de nouvelle persistance ni d’implémentation Temporal Budget.
+
+Exécute les tests nécessaires, documente les résultats réels et actualise la mémoire projet. Présente-moi les résultats de BUD-Q0 avant de commencer BUD-0.
