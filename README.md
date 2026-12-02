@@ -1,28 +1,21 @@
-STOP. Ne fais plus aucune modification ni aucun nouveau test pour le moment.
+Décision validée : nous acceptons temporairement les Product API Keys Service Account avec permissions ALL et scope All Projects pour avancer en qualification.
 
-Je veux une analyse approfondie du Mock LMC original, qui fonctionnait correctement avec notre instance Orq.
+Reprends exactement le contrat API fonctionnel du Mock LMC : POST /v2/api-keys avec uniquement le champ name.
 
-Analyse directement son code source et décris-moi précisément, étape par étape, son workflow complet de provisioning :
+Le fonctionnement doit rester :
 
-* Création du projet Orq.
-* Création des clés API : endpoint, payload JSON exact, ownership, permissions, project scope.
-* Utilisation des clés pour le provisioning des Identities et des autres ressources.
-* Suppression des clés et gestion des erreurs.
+* Création automatique de la clé temporaire via la Management Key.
+* Utilisation pour provisionner les ressources nécessaires.
+* Suppression automatique de la clé après utilisation, y compris en cas d’échec.
 
-Retrace les appels réels, les fonctions, les fichiers et les éventuelles transformations effectuées par le SDK. Ne te base pas uniquement sur notre documentation ou notre mémoire projet.
+Conserve Temporal, les Sagas, les mappings, les leases, le cleanup durable, les contrôles d’autorisation, l’idempotence et la sécurité des secrets.
 
-Compare ensuite ce workflow avec notre implémentation actuelle dans le vrai LMC, notamment les gateways et le lifecycle des clés.
+Ne supprime pas les protections existantes. Rends simplement ce profil de clé explicitement autorisé pour notre qualification, sans fallback implicite ni activation par défaut en production.
 
-Je veux comprendre :
+Reprends directement ID-Q2 et termine la qualification réelle des Identities. Ne perds plus de temps à investiguer les permissions Restricted ou le scope Single Project.
 
-* Pourquoi le Mock fonctionnait.
-* À quel moment notre implémentation a divergé.
-* Quelles contraintes supplémentaires nous avons introduites.
-* Si nos blocages viennent réellement d’Orq ou de nos propres choix d’implémentation.
-* Ce qui nous empêche de reproduire exactement le comportement du Mock.
+Actualise la mémoire projet et documente cette décision ainsi que la dette de sécurité associée.
 
-Distingue les faits vérifiés dans le code, les résultats historiquement démontrés et les hypothèses.
+Pour la suite du projet, le Mock LMC doit systématiquement servir de référence pour les contrats API avant d’introduire des contraintes supplémentaires.
 
-Produis directement ton analyse détaillée dans ta réponse, avec une comparaison des deux implémentations et une conclusion claire.
-
-Aucune modification de code, aucune mutation distante, aucune nouvelle tentative de contournement. Je veux uniquement comprendre la situation avant de prendre une décision.
+Exécute les tests nécessaires. Ne commence pas encore les Budgets.
