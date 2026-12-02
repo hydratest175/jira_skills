@@ -1,11 +1,14 @@
-Poursuis directement avec la correction de transmission de la Management Key.
+Je valide le principe de l’action support auditée, avec les précisions suivantes :
 
-Si tu peux effectuer le lancement toi-même de manière sécurisée, fais-le. Sinon, donne-moi uniquement la commande nécessitant mon intervention, avec saisie masquée du secret.
+* Réutilise les mécanismes de réconciliation et le Repair existant du LMC. Ne crée pas un nouveau système de support indépendant.
+* Privilégie la récupération automatique lorsque les preuves d’ownership sont suffisantes.
+* La correspondance du scope, des valeurs et de la fenêtre temporelle ne suffit pas à elle seule à prouver l’ownership. Vérifie également les preuves de préflight, l’historique de mutation et la clôture effective du run.
+* En cas de preuve insuffisante, conserve NEEDS_RECONCILIATION et exige une résolution privilégiée auditée.
+* Préserve intégralement l’historique des opérations.
+* Permets ensuite une nouvelle génération à desired state identique pour provisionner uniquement le Budget manquant, après revalidation des autorisations.
 
-Vérifie également que cette correction est intégrée durablement au lancement normal du runtime, et pas uniquement à une commande shell spécifique à notre qualification.
+Aucun doublon, aucune suppression distante, aucune modification artificielle de la configuration, aucun reset DB.
 
-Poursuis ensuite le provisioning et vérifie l’intégralité de la chaîne Project → Identity → Budget.
+Implémente et teste cette récupération dans une étape isolée, puis reprends notre qualification réelle dès que Temporal est accessible.
 
-Corrige de manière autonome les problèmes techniques ordinaires. Ne m’interromps que pour une intervention manuelle indispensable ou une véritable décision architecturale.
-
-Aucun secret exposé, aucun reset DB, aucune mutation hors du périmètre de qualification.
+Actualise la mémoire projet. Aucun nouveau chantier fonctionnel.
