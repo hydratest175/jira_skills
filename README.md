@@ -1,19 +1,19 @@
-BUD-1 validée. Passe directement à BUD-2 dans une nouvelle étape isolée.
+BUD-2 validée. Passe directement à BUD-3 dans une nouvelle étape isolée.
 
-Implémente l’API de lecture et de configuration des Budget Policies projet en réutilisant les patterns API et SpiceDB existants du LMC.
+Implémente la persistance et l’API des Budget Policies Identity globales conformément au plan validé.
 
 Points de vigilance :
 
-* Autorisations de lecture et de modification conformes au modèle LMC.
-* Montant financier, période de renouvellement et RPM uniquement.
-* Validation des entrées et gestion des conflits de version.
-* Configuration identique sans nouvelle écriture.
-* Distinction claire entre configuration locale et provisioning effectif dans Orq.
-* Audit selon les mécanismes existants.
-* Aucun appel Orq ni déclenchement Temporal à cette étape.
+* Une seule policy RPM par utilisateur LMC, indépendamment du nombre de projets auxquels il appartient.
+* RPM uniquement : aucun montant financier, token limit ou période configurable.
+* Réutilisation des patterns BUD-1 et BUD-2 : versionnement, hash, CAS, concurrence, idempotence et audit transactionnel.
+* Réutilisation des utilisateurs et mappings Identity existants.
+* Autorisation globale dédiée obligatoire pour toute modification. Un Project Manager seul ne suffit pas.
+* Vérification de l’éligibilité effective Engineering Companion dans le contexte projet.
+* Tester notamment le même utilisateur appartenant à deux projets, sans duplication ni modification non autorisée de sa policy globale.
 
-Exécute les tests API, autorisations, PostgreSQL et non-régression nécessaires.
+Migration Alembic additive et qualification PostgreSQL réelle. Exécute les tests API, autorisations et non-régression nécessaires.
 
-Préserve les étapes précédentes, documente les modifications et actualise la mémoire projet.
+Aucun appel Orq ni déclenchement Temporal. Préserve les étapes précédentes et le lancement habituel du LMC.
 
-Ne modifie pas le lancement habituel du LMC. Arrête-toi après validation de BUD-2.
+Documente les modifications, actualise la mémoire projet et arrête-toi après validation de BUD-3.
