@@ -1,14 +1,26 @@
-Je valide le principe de l’action support auditée, avec les précisions suivantes :
+Le provisioning précédent a finalement réussi, mais après de nombreuses corrections et interventions techniques.
 
-* Réutilise les mécanismes de réconciliation et le Repair existant du LMC. Ne crée pas un nouveau système de support indépendant.
-* Privilégie la récupération automatique lorsque les preuves d’ownership sont suffisantes.
-* La correspondance du scope, des valeurs et de la fenêtre temporelle ne suffit pas à elle seule à prouver l’ownership. Vérifie également les preuves de préflight, l’historique de mutation et la clôture effective du run.
-* En cas de preuve insuffisante, conserve NEEDS_RECONCILIATION et exige une résolution privilégiée auditée.
-* Préserve intégralement l’historique des opérations.
-* Permets ensuite une nouvelle génération à desired state identique pour provisionner uniquement le Budget manquant, après revalidation des autorisations.
+Je souhaite maintenant qualifier le parcours nominal complet, depuis zéro, avec notre dernière version cumulative lcc-orq-budget-unknown-recovery-fix.
 
-Aucun doublon, aucune suppression distante, aucune modification artificielle de la configuration, aucun reset DB.
+Prépare l’environnement avec notre méthode normale de lancement du LMC et du runtime, puis réalise un nouveau parcours depuis l’interface réelle :
 
-Implémente et teste cette récupération dans une étape isolée, puis reprends notre qualification réelle dès que Temporal est accessible.
+* Création d’un nouveau projet LMC.
+* Ajout de deux utilisateurs de test avec Product Access Engineering Companion.
+* Configuration des Budgets Project et Identity.
+* Un seul clic sur Provision Orq resources.
+* Chaînage automatique Project → Identity → Budget.
+* Vérification des ressources dans Orq réel, des mappings, des statuts UI et de la suppression des clés temporaires.
 
-Actualise la mémoire projet. Aucun nouveau chantier fonctionnel.
+Utilise exclusivement des ressources dédiées à cette qualification. Ne réutilise pas les mappings du précédent projet de test et préserve ses preuves. N’altère aucune policy globale d’un utilisateur existant hors qualification.
+
+L’objectif est une réussite du premier coup, sans correction de code pendant l’exécution, sans commande manuelle de récupération, sans modification DB et sans harness.
+
+Si une erreur survient, documente-la précisément. Ne masque pas l’échec du parcours nominal en intervenant manuellement pour le terminer.
+
+Vérifie ensuite qu’un deuxième APPLY identique ne produit aucune mutation distante supplémentaire.
+
+Donne-moi uniquement les manipulations manuelles indispensables, notamment pour le tunnel Temporal.
+
+Actualise la mémoire projet. Ajoute également à la roadmap finale l’audit et l’éventuelle consolidation de nos migrations Alembic, mais ne traite pas ce sujet maintenant.
+
+Aucun nouveau chantier fonctionnel, aucun déploiement, aucune modification d’infrastructure ni opération Git.
