@@ -1,22 +1,17 @@
-BUD-3 validée. Passe directement à BUD-4 dans une nouvelle étape isolée.
+BUD-4 validée. Enchaîne directement BUD-5 et BUD-6 dans la même session, sans attendre de validation intermédiaire.
 
-Implémente la persistance des mappings Budget projet et Identity, des opérations, items, outbox et mécanismes de fencing conformément au plan validé.
+BUD-5 : Gateway Budget Orq via Management Key, en reprenant exactement les contrats qualifiés dans BUD-Q0 et l’implémentation du Mock.
 
-Réutilise au maximum les patterns déjà qualifiés pour le provisioning des projets et des Identities.
+BUD-6 : enqueue transactionnel et dispatcher d’outbox, en réutilisant au maximum les mécanismes existants des projets et des Identities.
 
-Points de vigilance :
+Conserve deux micro-MR distinctes dans deux workspaces isolés et cumulatifs. Valide chaque étape avant de passer automatiquement à la suivante.
 
-* Un seul mapping Budget distant par projet.
-* Un seul mapping Budget Identity global par utilisateur.
-* Protection contre les opérations concurrentes provenant de différents projets pour une même Identity.
-* Snapshot immuable des policies, version et hash.
-* Distinction entre configuration désirée et configuration effectivement synchronisée.
-* Persistance des résultats et protection contre les unknown outcomes.
-* Aucune adoption automatique non démontrée.
-* Aucun secret persisté.
+Évite toute abstraction supplémentaire inutile et toute réimplémentation de mécanismes déjà disponibles.
 
-Migration Alembic additive, qualification PostgreSQL réelle, tests de concurrence, d’intégrité et de non-régression.
+Exécute les tests ciblés, PostgreSQL et non-régression nécessaires. Documente chaque étape et actualise la mémoire projet.
 
-Aucun appel Orq, aucun démarrage Temporal, aucune modification du lancement LMC.
+Résous de manière autonome les problèmes ordinaires d’implémentation et de test. Interromps-toi uniquement en cas de véritable blocage ou de décision architecturale nécessaire.
 
-Préserve les étapes précédentes, documente les modifications et actualise la mémoire projet. Arrête-toi après validation de BUD-4.
+Aucune mutation Orq distante, aucune modification d’infrastructure, du lancement LMC ou opération Git.
+
+Présente-moi directement le bilan des deux étapes terminées avant BUD-7.
