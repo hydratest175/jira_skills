@@ -1,17 +1,21 @@
-BUD-4 validée. Enchaîne directement BUD-5 et BUD-6 dans la même session, sans attendre de validation intermédiaire.
+BUD-5 et BUD-6 validées. Enchaîne directement BUD-7, BUD-8 et BUD-9 dans la même session.
 
-BUD-5 : Gateway Budget Orq via Management Key, en reprenant exactement les contrats qualifiés dans BUD-Q0 et l’implémentation du Mock.
+* BUD-7 : Activities de provisioning, réconciliation et récupération.
+* BUD-8 : Workflow Temporal, Worker, intégration du dispatcher et chaînage automatique après le provisioning des Identities.
+* BUD-9 : API de statut et intégration frontend dans le vrai LMC.
 
-BUD-6 : enqueue transactionnel et dispatcher d’outbox, en réutilisant au maximum les mécanismes existants des projets et des Identities.
+Réutilise au maximum les composants déjà qualifiés pour les projets et les Identities. Ne réinvente pas l’architecture.
 
-Conserve deux micro-MR distinctes dans deux workspaces isolés et cumulatifs. Valide chaque étape avant de passer automatiquement à la suivante.
+Préserve les contrôles d’autorisation, notamment pour les mutations de Budgets Identity globaux, les snapshots, l’idempotence et la récupération après résultat incertain.
 
-Évite toute abstraction supplémentaire inutile et toute réimplémentation de mécanismes déjà disponibles.
+L’interface doit distinguer clairement la configuration locale du budget et son état de synchronisation avec Orq. Ne multiplie pas les boutons de provisioning : conserve notre objectif d’un APPLY global.
 
-Exécute les tests ciblés, PostgreSQL et non-régression nécessaires. Documente chaque étape et actualise la mémoire projet.
+Conserve trois micro-MR isolées et cumulatives. Valide chaque étape avant d’enchaîner automatiquement la suivante.
 
-Résous de manière autonome les problèmes ordinaires d’implémentation et de test. Interromps-toi uniquement en cas de véritable blocage ou de décision architecturale nécessaire.
+Exécute les tests ciblés, PostgreSQL, Temporal et frontend avec les environnements de test appropriés, ainsi que les tests de non-régression.
 
-Aucune mutation Orq distante, aucune modification d’infrastructure, du lancement LMC ou opération Git.
+Aucune mutation Orq réelle, aucune modification d’infrastructure, du lancement LMC ou opération Git.
 
-Présente-moi directement le bilan des deux étapes terminées avant BUD-7.
+Documente chaque étape, actualise la mémoire projet et résous autonomement les difficultés ordinaires.
+
+Arrête-toi uniquement après BUD-9, ou en cas de véritable blocage. Prépare ensuite le plan de qualification BUD-Q.
