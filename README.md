@@ -1,23 +1,21 @@
-Je valide la clôture du chantier Identity et le plan Budgets actualisé.
+BUD-Q0 validée.
 
-Commence directement BUD-Q0 dans une nouvelle étape isolée.
+J’accepte MONTHLY comme valeur protocolaire fixe pour les Budgets Identity RPM-only. Ce champ ne doit être ni configurable ni exposé dans l’UI LMC.
 
-Prends impérativement le code fonctionnel du Mock LMC comme référence, notamment orq_budgets.py et les payloads réellement envoyés.
+Commence BUD-0 dans une nouvelle étape isolée.
 
-Je t’autorise à qualifier les endpoints Budget list/get/create/update sur des ressources exclusivement dédiées aux tests en préproduction, via la Management Key.
+Construis les contrats métier et fournisseur à partir des payloads réellement qualifiés dans BUD-Q0 et du code fonctionnel du Mock.
 
-Vérifie notamment :
+Respecte les décisions suivantes :
 
-* Budget projet : montant financier, période de renouvellement et RPM.
-* Budget Identity global : RPM uniquement, sans montant financier ni limite de tokens.
-* Création, relecture et modification des deux types de budgets.
-* Formats, unités, valeurs acceptées et éventuels champs obligatoires imposés par Orq.
-* Identification unique des budgets par scope.
+* Projet : montant financier, période de renouvellement et RPM.
+* Identity globale : RPM uniquement.
+* Aucun plafond de tokens ni montant financier individuel.
+* Autorisation spécifique pour modifier une policy Identity globale.
+* Management Key pour toutes les opérations Budget.
 
-Ne modifie aucun budget existant hors qualification. Aucun DELETE distant. Documente précisément les ressources de test créées.
+Réutilise nos composants et patterns existants au maximum. N’introduis aucune abstraction ou contrainte fournisseur inutile.
 
-Ne réinvente pas les contrats API et n’introduis aucune contrainte fournisseur non démontrée.
+Exécute les tests ciblés et de non-régression, documente les modifications et actualise la mémoire projet.
 
-Pas encore de migration, de nouvelle persistance ni d’implémentation Temporal Budget.
-
-Exécute les tests nécessaires, documente les résultats réels et actualise la mémoire projet. Présente-moi les résultats de BUD-Q0 avant de commencer BUD-0.
+Aucune nouvelle mutation distante. Arrête-toi à la validation de BUD-0 avant BUD-1.
