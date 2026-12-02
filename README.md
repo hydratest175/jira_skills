@@ -1,21 +1,22 @@
-Décision validée : nous acceptons temporairement les Product API Keys Service Account avec permissions ALL et scope All Projects pour avancer en qualification.
+ID-Q2 validée.
 
-Reprends exactement le contrat API fonctionnel du Mock LMC : POST /v2/api-keys avec uniquement le champ name.
+Avant de clôturer définitivement les Identities, vérifie que la chaîne intégrée LMC + Temporal + Orq réel a été qualifiée, et pas uniquement le gateway fournisseur. Si ce n’est pas le cas, termine cette qualification dans le périmètre de test autorisé.
 
-Le fonctionnement doit rester :
+Ensuite, prépare le chantier Budgets dans une nouvelle étape isolée.
 
-* Création automatique de la clé temporaire via la Management Key.
-* Utilisation pour provisionner les ressources nécessaires.
-* Suppression automatique de la clé après utilisation, y compris en cas d’échec.
+Commence impérativement par analyser l’implémentation fonctionnelle du Mock LMC, notamment backend/app/orq_budgets.py. Réutilise ses contrats API réels et sa Management Key.
 
-Conserve Temporal, les Sagas, les mappings, les leases, le cleanup durable, les contrôles d’autorisation, l’idempotence et la sécurité des secrets.
+Rappel des exigences métier :
 
-Ne supprime pas les protections existantes. Rends simplement ce profil de clé explicitement autorisé pour notre qualification, sans fallback implicite ni activation par défaut en production.
+* Budget projet : plafond financier configurable, période de renouvellement et plafond RPM.
+* Budget Identity : uniquement plafond RPM.
+* Aucun plafond financier individuel.
+* Aucune limite de tokens.
+* Application simultanée des limites projet et Identity.
+* Respect des autorisations LMC.
 
-Reprends directement ID-Q2 et termine la qualification réelle des Identities. Ne perds plus de temps à investiguer les permissions Restricted ou le scope Single Project.
+Ne réinvente pas les contrats fournisseur. Distingue les fonctionnalités démontrées par le Mock des nouvelles exigences à qualifier.
 
-Actualise la mémoire projet et documente cette décision ainsi que la dette de sécurité associée.
+Propose le découpage des prochaines micro-MR, les éventuelles modifications de persistance, l’intégration Temporal et les critères d’acceptation.
 
-Pour la suite du projet, le Mock LMC doit systématiquement servir de référence pour les contrats API avant d’introduire des contraintes supplémentaires.
-
-Exécute les tests nécessaires. Ne commence pas encore les Budgets.
+Préserve les acquis et actualise la mémoire projet. Ne commence pas encore l’implémentation des Budgets avant validation du plan.
