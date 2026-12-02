@@ -1,15 +1,11 @@
-Avant de poursuivre, je ne souhaite pas modifier artificiellement la description du projet pour déclencher une nouvelle génération.
+Poursuis directement avec la correction de transmission de la Management Key.
 
-Dans le fonctionnement normal du LMC, un utilisateur doit pouvoir relancer un provisioning ayant échoué avant toute mutation distante, sans modifier sa configuration.
+Si tu peux effectuer le lancement toi-même de manière sécurisée, fais-le. Sinon, donne-moi uniquement la commande nécessitant mon intervention, avec saisie masquée du secret.
 
-Analyse le mécanisme de déduplication actuel et réutilise, si possible, les mécanismes de retry/recovery existants du LMC. Permets une nouvelle génération à desired state identique lorsque l’échec avant mutation est démontré, avec les autorisations appropriées.
+Vérifie également que cette correction est intégrée durablement au lancement normal du runtime, et pas uniquement à une commande shell spécifique à notre qualification.
 
-Conserve impérativement l’historique de la génération 1 et les protections contre les UNKNOWN_OUTCOME. Aucun reset DB ni réouverture d’une opération terminale.
+Poursuis ensuite le provisioning et vérifie l’intégralité de la chaîne Project → Identity → Budget.
 
-Vérifie également les gateways Identity et Budget pour détecter d’éventuels guards qualification-only résiduels incompatibles avec le runtime normal. Ne supprime pas les protections de sécurité nécessaires.
+Corrige de manière autonome les problèmes techniques ordinaires. Ne m’interromps que pour une intervention manuelle indispensable ou une véritable décision architecturale.
 
-Une fois ces corrections validées, poursuis la qualification réelle du parcours utilisateur Project → Identity → Budget depuis l’UI du LMC.
-
-Résous de manière autonome les problèmes ordinaires rencontrés. Sollicite-moi uniquement si une intervention manuelle ou une véritable décision métier est nécessaire.
-
-Documente les corrections et actualise la mémoire projet. Aucun nouveau chantier fonctionnel.
+Aucun secret exposé, aucun reset DB, aucune mutation hors du périmètre de qualification.
