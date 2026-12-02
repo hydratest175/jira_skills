@@ -1,19 +1,22 @@
-BUD-2 validée. Passe directement à BUD-3 dans une nouvelle étape isolée.
+BUD-3 validée. Passe directement à BUD-4 dans une nouvelle étape isolée.
 
-Implémente la persistance et l’API des Budget Policies Identity globales conformément au plan validé.
+Implémente la persistance des mappings Budget projet et Identity, des opérations, items, outbox et mécanismes de fencing conformément au plan validé.
+
+Réutilise au maximum les patterns déjà qualifiés pour le provisioning des projets et des Identities.
 
 Points de vigilance :
 
-* Une seule policy RPM par utilisateur LMC, indépendamment du nombre de projets auxquels il appartient.
-* RPM uniquement : aucun montant financier, token limit ou période configurable.
-* Réutilisation des patterns BUD-1 et BUD-2 : versionnement, hash, CAS, concurrence, idempotence et audit transactionnel.
-* Réutilisation des utilisateurs et mappings Identity existants.
-* Autorisation globale dédiée obligatoire pour toute modification. Un Project Manager seul ne suffit pas.
-* Vérification de l’éligibilité effective Engineering Companion dans le contexte projet.
-* Tester notamment le même utilisateur appartenant à deux projets, sans duplication ni modification non autorisée de sa policy globale.
+* Un seul mapping Budget distant par projet.
+* Un seul mapping Budget Identity global par utilisateur.
+* Protection contre les opérations concurrentes provenant de différents projets pour une même Identity.
+* Snapshot immuable des policies, version et hash.
+* Distinction entre configuration désirée et configuration effectivement synchronisée.
+* Persistance des résultats et protection contre les unknown outcomes.
+* Aucune adoption automatique non démontrée.
+* Aucun secret persisté.
 
-Migration Alembic additive et qualification PostgreSQL réelle. Exécute les tests API, autorisations et non-régression nécessaires.
+Migration Alembic additive, qualification PostgreSQL réelle, tests de concurrence, d’intégrité et de non-régression.
 
-Aucun appel Orq ni déclenchement Temporal. Préserve les étapes précédentes et le lancement habituel du LMC.
+Aucun appel Orq, aucun démarrage Temporal, aucune modification du lancement LMC.
 
-Documente les modifications, actualise la mémoire projet et arrête-toi après validation de BUD-3.
+Préserve les étapes précédentes, documente les modifications et actualise la mémoire projet. Arrête-toi après validation de BUD-4.
