@@ -1,18 +1,15 @@
-Je veux vérifier pourquoi notre LMC local ne pourrait pas appeler directement Temporal préproduction sans tunnel kubectl.
+Ton analyse révèle un problème d’intégration important : les flags de démarrage ne suffisent pas et le Dispatcher Identity ne compose pas automatiquement les services de chaînage.
 
-Analyse la configuration Temporal existante, notamment celle utilisée par les workflows documents de l’Engineering Companion.
+Analyse et corrige ce problème.
 
-Identifie l’endpoint SDK/gRPC réel, distinct de l’interface Web Temporal, et vérifie depuis notre Dev Container :
+Je veux que le fonctionnement normal du LMC permette le chaînage automatique Project → Identity → Budget, sans harness, injection manuelle de services ou intervention spécifique à une qualification.
 
-* Résolution DNS.
-* Connectivité réseau et TCP.
-* TLS et authentification.
-* Connexion effective via le SDK Temporal.
+Vérifie les entrypoints, la composition des dépendances, les Workers, les Dispatchers et leur configuration de démarrage.
 
-Vérifie si un endpoint accessible existe déjà sur le réseau interne de mon entreprise.
+Préserve notre méthode habituelle de lancement du LMC et toutes nos garanties existantes.
 
-Ne pars pas du principe que le tunnel kubectl est obligatoire simplement parce que nous l’avons utilisé précédemment.
+Teste réellement tout ce qui peut l’être sans Temporal distant. Conserve l’opération PENDING actuelle sans la modifier ni la consommer.
 
-Aucune modification d’infrastructure, aucun contournement réseau, aucune mutation distante.
+Travaille dans une étape isolée, documente les corrections et actualise la mémoire projet.
 
-Si un accès direct fonctionne, indique-moi comment activer nos Workers et Dispatchers pour reprendre l’opération PENDING existante.
+Aucune modification d’infrastructure, aucun déploiement, aucune mutation Orq et aucun nouveau chantier fonctionnel.
