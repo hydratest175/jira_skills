@@ -1,21 +1,19 @@
-BUD-Q0 validée.
+BUD-0 validée. Passe directement à BUD-1 dans une nouvelle étape isolée.
 
-J’accepte MONTHLY comme valeur protocolaire fixe pour les Budgets Identity RPM-only. Ce champ ne doit être ni configurable ni exposé dans l’UI LMC.
+Implémente la persistance des policies Budget projet conformément au plan validé :
 
-Commence BUD-0 dans une nouvelle étape isolée.
+* Montant financier en micro-USD.
+* Période de renouvellement.
+* RPM.
+* Version et hash de configuration.
+* Relation avec le projet LMC existant.
 
-Construis les contrats métier et fournisseur à partir des payloads réellement qualifiés dans BUD-Q0 et du code fonctionnel du Mock.
+Réutilise les patterns de persistance existants du LMC et réalise une migration Alembic additive, sans modifier les migrations précédentes.
 
-Respecte les décisions suivantes :
+Vérifie les contraintes SQL, l’unicité par projet, les mises à jour concurrentes et l’idempotence des configurations inchangées.
 
-* Projet : montant financier, période de renouvellement et RPM.
-* Identity globale : RPM uniquement.
-* Aucun plafond de tokens ni montant financier individuel.
-* Autorisation spécifique pour modifier une policy Identity globale.
-* Management Key pour toutes les opérations Budget.
+Teste réellement la migration et la persistance sur PostgreSQL avec notre environnement de qualification habituel. Exécute les tests de non-régression nécessaires.
 
-Réutilise nos composants et patterns existants au maximum. N’introduis aucune abstraction ou contrainte fournisseur inutile.
+Préserve les étapes précédentes, documente les modifications et actualise la mémoire projet.
 
-Exécute les tests ciblés et de non-régression, documente les modifications et actualise la mémoire projet.
-
-Aucune nouvelle mutation distante. Arrête-toi à la validation de BUD-0 avant BUD-1.
+Aucune mutation Orq distante, aucune modification du lancement LMC. Arrête-toi après validation de BUD-1.
