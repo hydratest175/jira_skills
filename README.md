@@ -1,15 +1,15 @@
-Ton analyse révèle un problème d’intégration important : les flags de démarrage ne suffisent pas et le Dispatcher Identity ne compose pas automatiquement les services de chaînage.
+Avant de poursuivre, je ne souhaite pas modifier artificiellement la description du projet pour déclencher une nouvelle génération.
 
-Analyse et corrige ce problème.
+Dans le fonctionnement normal du LMC, un utilisateur doit pouvoir relancer un provisioning ayant échoué avant toute mutation distante, sans modifier sa configuration.
 
-Je veux que le fonctionnement normal du LMC permette le chaînage automatique Project → Identity → Budget, sans harness, injection manuelle de services ou intervention spécifique à une qualification.
+Analyse le mécanisme de déduplication actuel et réutilise, si possible, les mécanismes de retry/recovery existants du LMC. Permets une nouvelle génération à desired state identique lorsque l’échec avant mutation est démontré, avec les autorisations appropriées.
 
-Vérifie les entrypoints, la composition des dépendances, les Workers, les Dispatchers et leur configuration de démarrage.
+Conserve impérativement l’historique de la génération 1 et les protections contre les UNKNOWN_OUTCOME. Aucun reset DB ni réouverture d’une opération terminale.
 
-Préserve notre méthode habituelle de lancement du LMC et toutes nos garanties existantes.
+Vérifie également les gateways Identity et Budget pour détecter d’éventuels guards qualification-only résiduels incompatibles avec le runtime normal. Ne supprime pas les protections de sécurité nécessaires.
 
-Teste réellement tout ce qui peut l’être sans Temporal distant. Conserve l’opération PENDING actuelle sans la modifier ni la consommer.
+Une fois ces corrections validées, poursuis la qualification réelle du parcours utilisateur Project → Identity → Budget depuis l’UI du LMC.
 
-Travaille dans une étape isolée, documente les corrections et actualise la mémoire projet.
+Résous de manière autonome les problèmes ordinaires rencontrés. Sollicite-moi uniquement si une intervention manuelle ou une véritable décision métier est nécessaire.
 
-Aucune modification d’infrastructure, aucun déploiement, aucune mutation Orq et aucun nouveau chantier fonctionnel.
+Documente les corrections et actualise la mémoire projet. Aucun nouveau chantier fonctionnel.
