@@ -1,19 +1,19 @@
-BUD-0 validée. Passe directement à BUD-1 dans une nouvelle étape isolée.
+BUD-1 validée. Passe directement à BUD-2 dans une nouvelle étape isolée.
 
-Implémente la persistance des policies Budget projet conformément au plan validé :
+Implémente l’API de lecture et de configuration des Budget Policies projet en réutilisant les patterns API et SpiceDB existants du LMC.
 
-* Montant financier en micro-USD.
-* Période de renouvellement.
-* RPM.
-* Version et hash de configuration.
-* Relation avec le projet LMC existant.
+Points de vigilance :
 
-Réutilise les patterns de persistance existants du LMC et réalise une migration Alembic additive, sans modifier les migrations précédentes.
+* Autorisations de lecture et de modification conformes au modèle LMC.
+* Montant financier, période de renouvellement et RPM uniquement.
+* Validation des entrées et gestion des conflits de version.
+* Configuration identique sans nouvelle écriture.
+* Distinction claire entre configuration locale et provisioning effectif dans Orq.
+* Audit selon les mécanismes existants.
+* Aucun appel Orq ni déclenchement Temporal à cette étape.
 
-Vérifie les contraintes SQL, l’unicité par projet, les mises à jour concurrentes et l’idempotence des configurations inchangées.
-
-Teste réellement la migration et la persistance sur PostgreSQL avec notre environnement de qualification habituel. Exécute les tests de non-régression nécessaires.
+Exécute les tests API, autorisations, PostgreSQL et non-régression nécessaires.
 
 Préserve les étapes précédentes, documente les modifications et actualise la mémoire projet.
 
-Aucune mutation Orq distante, aucune modification du lancement LMC. Arrête-toi après validation de BUD-1.
+Ne modifie pas le lancement habituel du LMC. Arrête-toi après validation de BUD-2.
