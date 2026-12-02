@@ -1,26 +1,21 @@
-Le provisioning précédent a finalement réussi, mais après de nombreuses corrections et interventions techniques.
+Le nouveau parcours nominal échoue pratiquement au même endroit que le précédent. Ce n’est pas acceptable de devoir systématiquement utiliser Repair pour terminer un provisioning normal.
 
-Je souhaite maintenant qualifier le parcours nominal complet, depuis zéro, avec notre dernière version cumulative lcc-orq-budget-unknown-recovery-fix.
+Analyse en profondeur la cause racine de BUDGET_READ_RETRYABLE à partir du code, des logs, des historiques Temporal et des preuves de cette qualification.
 
-Prépare l’environnement avec notre méthode normale de lancement du LMC et du runtime, puis réalise un nouveau parcours depuis l’interface réelle :
+Je veux notamment comprendre :
 
-* Création d’un nouveau projet LMC.
-* Ajout de deux utilisateurs de test avec Product Access Engineering Companion.
-* Configuration des Budgets Project et Identity.
-* Un seul clic sur Provision Orq resources.
-* Chaînage automatique Project → Identity → Budget.
-* Vérification des ressources dans Orq réel, des mappings, des statuts UI et de la suppression des clés temporaires.
+* Pourquoi deux budgets distants sont créés mais aucun mapping local n’est persisté.
+* Pourquoi le troisième Budget n’est jamais créé.
+* Pourquoi une erreur de lecture retryable conduit à UNKNOWN_OUTCOME.
+* Si les résultats sont persistés individuellement ou seulement à la fin du batch.
+* Si le tunnel, les timeouts, la stratégie de retry ou notre implémentation sont réellement responsables.
 
-Utilise exclusivement des ressources dédiées à cette qualification. Ne réutilise pas les mappings du précédent projet de test et préserve ses preuves. N’altère aucune policy globale d’un utilisateur existant hors qualification.
+Compare également ce comportement avec le Mock LMC.
 
-L’objectif est une réussite du premier coup, sans correction de code pendant l’exécution, sans commande manuelle de récupération, sans modification DB et sans harness.
+Distingue les retries de lecture, qui peuvent être bornés et sûrs, des retries de mutation, qui restent interdits après un résultat incertain.
 
-Si une erreur survient, documente-la précisément. Ne masque pas l’échec du parcours nominal en intervenant manuellement pour le terminer.
+Identifie la cause exacte et propose une correction durable, simple et proportionnée. Ne rajoute pas une nouvelle couche de récupération pour masquer le problème initial.
 
-Vérifie ensuite qu’un deuxième APPLY identique ne produit aucune mutation distante supplémentaire.
+Préserve le projet échoué et ses preuves. Aucun Repair, reset DB ou nouvelle mutation distante pour l’instant.
 
-Donne-moi uniquement les manipulations manuelles indispensables, notamment pour le tunnel Temporal.
-
-Actualise la mémoire projet. Ajoute également à la roadmap finale l’audit et l’éventuelle consolidation de nos migrations Alembic, mais ne traite pas ce sujet maintenant.
-
-Aucun nouveau chantier fonctionnel, aucun déploiement, aucune modification d’infrastructure ni opération Git.
+Présente-moi ton diagnostic et ta recommandation avant implémentation. Aucun nouveau chantier fonctionnel.
