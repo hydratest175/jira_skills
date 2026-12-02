@@ -1,24 +1,28 @@
-BUD-7, BUD-8 et BUD-9 validées.
+STOP sur la roadmap fonctionnelle. Ne commence ni les modèles, ni les prompts, ni les agents.
 
-Enchaîne directement BUD-Q dans une nouvelle étape isolée, conformément au plan de qualification préparé.
+Notre priorité absolue est désormais de qualifier ce que nous avons déjà développé dans le vrai LMC.
 
-Commence par la qualification intégrée avec Fake Orq, puis poursuis automatiquement avec Orq réel si les résultats sont satisfaisants.
+Repars du workspace cumulatif BUD-Q et lance le véritable LMC localement avec notre méthode habituelle de lancement.
 
-Je t’autorise à créer et modifier les ressources exclusivement dédiées à cette qualification en préproduction.
+Je veux exécuter le scénario utilisateur suivant depuis l’interface réelle du LMC :
 
-Critères d’acceptation :
+1. Créer un nouveau projet LMC.
+2. Ajouter des utilisateurs et leur attribuer le Product Access Engineering Companion.
+3. Configurer le budget projet et les budgets RPM des utilisateurs avec les autorisations appropriées.
+4. Déclencher le provisioning via un seul APPLY.
+5. Vérifier dans Orq réel la création du projet, des Identities, du budget projet et des budgets Identity.
+6. Vérifier la suppression des clés API temporaires, la cohérence des mappings et les statuts affichés dans le LMC.
 
-* Chaînage automatique Project → Identity → Budget depuis un seul APPLY.
-* Création et mise à jour réelles des Budgets projet et Identity.
-* Idempotence : aucun doublon ni mutation inutile.
-* Une Identity commune à plusieurs projets conserve un seul Budget global.
-* Autorisations et récupération après erreur correctement appliquées.
-* Application simultanée des limites projet et Identity au runtime, avec des tests bornés démontrant indépendamment chaque limite.
+Je t’autorise à créer et modifier les ressources exclusivement dédiées à cette qualification.
 
-Utilise les contrats BUD-Q0 déjà qualifiés et les mécanismes existants. Ne modifie aucune ressource distante hors qualification et aucun DELETE Budget.
+Le tunnel Temporal via kubectl est actuellement indisponible. Identifie précisément ce qui est réalisable et ce qui est bloqué dans ce scénario. Exécute tout ce qui peut réellement l’être. Ne contourne pas artificiellement Temporal pour prétendre que le parcours complet fonctionne.
 
-Si le tunnel Temporal est nécessaire, donne-moi les commandes à exécuter manuellement.
+Corrige les éventuels problèmes d’intégration et d’interface de manière autonome, dans des étapes isolées.
 
-Aucune modification d’infrastructure, opération Git ou déploiement LMC en préproduction.
+Je ne veux pas uniquement des tests unitaires ou des appels API directs : je veux une qualification du produit depuis son véritable parcours utilisateur.
 
-Documente les résultats réellement observés, actualise la mémoire projet et arrête-toi après BUD-Q. Ne commence pas encore les modèles.
+Aucun déploiement en préproduction, aucune modification d’infrastructure, aucun serveur Temporal local et aucune opération Git.
+
+Présente-moi les résultats concrets, les preuves, les fonctionnalités réellement utilisables, les anomalies et les éventuels blocages. Actualise la mémoire projet.
+
+Nous ne poursuivrons aucun autre chantier tant que ce parcours ne sera pas fonctionnel et validé.
