@@ -1,22 +1,37 @@
-Je partage ta recommandation concernant l’architecture Parent Workflow + Child Workflows.
+Je valide l’orientation Parent Workflow + Child Workflows, à réaliser maintenant avant Models, Prompts et Agents.
 
-Avant de prendre une décision définitive, je veux mesurer précisément l’ampleur de cette évolution.
+Je valide également :
 
-Analyse concrètement notre code actuel et indique-moi :
+* Un Parent Workflow fini par commande/génération.
+* La réutilisation maximale des trois Workflows, Activities, Workers et Task Queues existants.
+* Un seul Dispatcher de démarrage et une seule outbox dispatchable à terme.
+* La suppression du chaînage externe.
+* Aucun double mode d’orchestration durable.
+* La conservation des garanties métier, mappings, fences, autorisations, réservations, UNKNOWN_OUTCOME et mécanismes de récupération.
+* Une migration additive si nécessaire. L’audit et la consolidation Alembic restent reportés à la fin du chantier.
 
-* Quels composants pourraient être réutilisés sans modification ?
-* Quels fichiers, classes, Workflows et Activities devraient être modifiés ou créés ?
-* Quels Dispatchers, outboxes et services de chaînage pourraient être supprimés à terme ?
-* Est-il réellement nécessaire de conserver trois Workers et trois Task Queues ?
-* Une nouvelle migration Alembic serait-elle nécessaire ?
-* Quels seraient les impacts sur Repair, les UNKNOWN_OUTCOME, les mappings et les autorisations ?
-* Comment conserver les opérations ciblées après le provisioning initial ?
-* Quels sont les risques de régression et la charge réelle de cette évolution ?
+Je souhaite regrouper le développement en trois blocs cohérents :
 
-Propose le chemin de transition le plus simple possible, en réutilisant au maximum notre travail existant.
+ORCH-1 : contrats, persistance parent, migration, lignée parent/enfants, Parent Workflow et Activities de préparation.
 
-Sachant que notre intégration n’a pas encore été livrée en préproduction, challenge également la nécessité de maintenir durablement deux modes d’orchestration.
+ORCH-2 : intégration runtime, Dispatcher unique, suppression des chaînages externes et des Dispatchers enfants, récupération et commandes ciblées.
 
-Dis-moi si tu recommandes de réaliser cette évolution maintenant, avant les modèles, prompts et agents, ou de la reporter à la fin du chantier. Argumente ta réponse.
+ORCH-3 : read models, API, frontend, statut global et adaptation du Repair existant.
 
-Je veux uniquement une analyse et un plan concret. Aucun développement, aucun test, aucune qualification et aucune modification de code.
+Puis ORCH-Q pour la qualification intégrée finale, sur autorisation distincte.
+
+Challenge ce découpage si nécessaire, mais évite de multiplier inutilement les étapes et les composants.
+
+Préserve les anciens workspaces et leurs preuves. Vérifie l’absence d’exécutions historiques actives avant toute bascule. Aucun reset destructif.
+
+Pars du dernier workspace cumulatif incluant la correction HTTPX du Worker Budget.
+
+Commence uniquement ORCH-1 dans un nouveau workspace isolé.
+
+Privilégie la simplicité et la réutilisation. Ne réimplémente pas les mécanismes que Temporal fournit nativement. Aucun I/O direct dans le Parent Workflow. Préserve les contrôles métier PostgreSQL et les protections contre les mutations incertaines.
+
+Effectue les tests ciblés nécessaires à cette étape, sans relancer systématiquement toutes les campagnes historiques. La qualification intégrée sera réalisée une seule fois après l’ensemble de la refactorisation.
+
+Aucun provisioning réel, déploiement, changement d’infrastructure ou opération Git. Ne modifie pas le lancement habituel du LMC.
+
+Documente les modifications et actualise la mémoire projet, puis présente-moi le résultat.
