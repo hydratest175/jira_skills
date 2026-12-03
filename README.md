@@ -1,15 +1,21 @@
-J’ai une proposition que je souhaite que tu évalues objectivement, sans implémentation pour l’instant.
+Je valide ta recommandation concernant la politique commune de retry réseau.
 
-Sur 20 résolutions DNS, j’obtiens actuellement 12 succès et 8 échecs. Puisque cette indisponibilité est intermittente, serait-il pertinent d’introduire une politique de retry bornée, potentiellement jusqu’à 10 tentatives avec un backoff progressif, spécifiquement pour les erreurs DNS et de connexion avant tout envoi de requête à Orq ?
+Implémente cette amélioration de manière simple, proportionnée et réutilisable pour Project, Identity, Budget et les futures ressources Orq.
 
-Analyse :
+* Maximum 5 tentatives par défaut, configurables jusqu’à 10.
+* Deadline totale bornée, initialement 20 à 25 secondes, compatible avec les timeouts cumulés des Activities.
+* Backoff progressif avec jitter.
+* Harmonisation des retries GET/LIST.
+* Retry des mutations uniquement lorsque l’absence d’envoi HTTP est démontrable. En cas de doute, conserver UNKNOWN_OUTCOME.
+* Aucun retry mutatif après envoi possible, aucune modification des réservations durables ou des fences existants.
+* Conserver maximum_attempts=1 pour les Activities fournisseur.
+* Éviter toute multiplication des retries entre HTTPX, gateways et Temporal.
+* Diagnostics réseau précis et sanitizés.
 
-* Ce que notre architecture permet déjà concernant ces retries.
-* La possibilité de distinguer de manière fiable une erreur avant envoi d’une mutation d’un UNKNOWN_OUTCOME.
-* La pertinence d’une politique commune aux gateways Project, Identity, Budget et aux futures ressources.
-* L’articulation avec les retries et timeouts Temporal existants, sans multiplication des tentatives entre les différentes couches.
-* Les bénéfices, risques et la complexité réelle d’implémentation.
+Réutilise au maximum les composants existants. N’introduis pas de complexité architecturale inutile.
 
-L’objectif serait de rendre le provisioning résilient aux instabilités réseau sans jamais rejouer une mutation au résultat incertain.
+Aucune modification DNS, proxy, VPN, Docker, Kubernetes, Alembic ou infrastructure. Aucun changement de l’architecture Parent/Child.
 
-Aucune modification de code, DNS, proxy, VPN ou infrastructure. Aucun nouveau test de provisioning. Je veux uniquement ton avis technique argumenté et ta recommandation.
+Travaille dans une nouvelle étape isolée à partir de la dernière version cumulative. Effectue uniquement les tests ciblés indispensables pour valider la sécurité des retries, sans campagne exhaustive ni provisioning réel. Ne relance pas ORCH-Q.
+
+Actualise la documentation et la mémoire projet, puis présente succinctement les modifications, les validations et les éventuelles limitations restantes.
