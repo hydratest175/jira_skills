@@ -1,37 +1,26 @@
-Je valide l’orientation Parent Workflow + Child Workflows, à réaliser maintenant avant Models, Prompts et Agents.
+ORCH-1 validée sur la base de ton rapport. Enchaîne sur ORCH-2 dans un nouveau workspace cumulatif isolé.
 
-Je valide également :
+Objectifs :
 
-* Un Parent Workflow fini par commande/génération.
-* La réutilisation maximale des trois Workflows, Activities, Workers et Task Queues existants.
-* Un seul Dispatcher de démarrage et une seule outbox dispatchable à terme.
-* La suppression du chaînage externe.
-* Aucun double mode d’orchestration durable.
-* La conservation des garanties métier, mappings, fences, autorisations, réservations, UNKNOWN_OUTCOME et mécanismes de récupération.
-* Une migration additive si nécessaire. L’audit et la consolidation Alembic restent reportés à la fin du chantier.
+* Enregistrer le Parent Workflow dans le Worker Project existant.
+* Mettre en place le Dispatcher parent unique.
+* Supprimer les deux services de chaînage externes et les Dispatchers enfants.
+* Garantir que les outboxes enfants ne sont plus dispatchables, tout en conservant les preuves nécessaires au Repair.
+* Conserver les trois Workers et Task Queues existants.
+* Déplacer le coordinateur de récupération Budget sans perdre ses fonctionnalités.
+* Gérer correctement les enfants préparés mais non démarrés, les interruptions du parent, la politique ABANDON et la récupération des run IDs exacts.
+* Implémenter le planning des commandes ciblées sans reprovisionner inutilement les autres domaines.
 
-Je souhaite regrouper le développement en trois blocs cohérents :
+Le Parent doit devenir l’unique orchestrateur des nouvelles opérations. Aucun double mode actif, aucun double démarrage possible.
 
-ORCH-1 : contrats, persistance parent, migration, lignée parent/enfants, Parent Workflow et Activities de préparation.
+Conserve toutes les garanties métier existantes, notamment les autorisations, l’idempotence, les fences globaux et les protections UNKNOWN_OUTCOME.
 
-ORCH-2 : intégration runtime, Dispatcher unique, suppression des chaînages externes et des Dispatchers enfants, récupération et commandes ciblées.
+Privilégie la suppression de complexité plutôt que l’ajout de nouvelles couches. Réutilise au maximum les composants existants.
 
-ORCH-3 : read models, API, frontend, statut global et adaptation du Repair existant.
+Effectue uniquement les tests ciblés nécessaires à ORCH-2. Ne relance aucune campagne exhaustive ni qualification réelle.
 
-Puis ORCH-Q pour la qualification intégrée finale, sur autorisation distincte.
+Aucun appel Orq réel, déploiement, changement d’infrastructure ou opération Git. Ne modifie pas le lancement habituel du LMC.
 
-Challenge ce découpage si nécessaire, mais évite de multiplier inutilement les étapes et les composants.
+Documente les modifications, précise les composants effectivement supprimés et actualise la mémoire projet.
 
-Préserve les anciens workspaces et leurs preuves. Vérifie l’absence d’exécutions historiques actives avant toute bascule. Aucun reset destructif.
-
-Pars du dernier workspace cumulatif incluant la correction HTTPX du Worker Budget.
-
-Commence uniquement ORCH-1 dans un nouveau workspace isolé.
-
-Privilégie la simplicité et la réutilisation. Ne réimplémente pas les mécanismes que Temporal fournit nativement. Aucun I/O direct dans le Parent Workflow. Préserve les contrôles métier PostgreSQL et les protections contre les mutations incertaines.
-
-Effectue les tests ciblés nécessaires à cette étape, sans relancer systématiquement toutes les campagnes historiques. La qualification intégrée sera réalisée une seule fois après l’ensemble de la refactorisation.
-
-Aucun provisioning réel, déploiement, changement d’infrastructure ou opération Git. Ne modifie pas le lancement habituel du LMC.
-
-Documente les modifications et actualise la mémoire projet, puis présente-moi le résultat.
+Ne commence pas encore ORCH-3.
