@@ -1,11 +1,22 @@
-Information supplémentaire importante : le Mock LMC était également exécuté dans le même Dev Container et rencontrait occasionnellement des erreurs HTTP 500 pendant le provisioning des Budgets et des Models.
+Pour l’instant, mets de côté les problèmes de connectivité intermittente et la configuration du proxy.
 
-Analyse son client SDK, sa configuration réseau, ses timeouts et ses éventuels retries natifs. Recherche également les traces historiques disponibles de ces erreurs.
+Implémente uniquement les deux corrections suivantes :
 
-Détermine si nos difficultés actuelles pourraient être liées à une instabilité préexistante de l’environnement local ou de l’instance Orq, indépendamment de notre architecture Temporal.
+* Réutilisation du client HTTPX à l’échelle du Worker Budget plutôt que sa recréation pour chaque item, avec une gestion correcte de son cycle de vie.
+* Distinction des exceptions HTTPX dans les diagnostics, avec sanitization des erreurs.
 
-Compare avec la configuration réseau de l’Engineering Companion déployé en préproduction.
+Ne modifie ni les timeouts, ni les retries, ni les protections existantes.
 
-Je veux distinguer les problèmes applicatifs que nous devons réellement corriger des problèmes spécifiques à notre environnement de développement.
+Effectue uniquement une vérification minimale et ciblée de tes modifications. Ne relance aucune campagne de tests complète, aucun provisioning réel et aucune qualification PostgreSQL/Temporal exhaustive.
 
-Aucune modification pour l’instant.
+Ensuite, donne-moi ton avis technique sur les problèmes de connexion intermittente :
+
+* Quelles sont leurs causes les plus probables ?
+* Pourquoi sont-ils également présents historiquement dans le Mock LMC ?
+* Peuvent-ils disparaître naturellement lorsque le LMC sera déployé en préproduction dans Kubernetes ?
+* Existe-t-il un risque qu’ils persistent en préproduction ?
+* Est-ce que notre implémentation actuelle est suffisamment robuste pour gérer ces erreurs transitoires ?
+
+Appuie-toi sur tes investigations précédentes et ta connaissance de notre environnement. Je veux ton avis technique, pas une nouvelle campagne d’investigation.
+
+Documente brièvement les corrections et actualise la mémoire projet. Aucun autre développement.
