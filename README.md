@@ -1,25 +1,19 @@
-ORCH-3 validée sur la base de ton rapport.
+Nous avons déjà rencontré ce problème avec les comptes IVVQ lors des précédentes qualifications.
 
-Prépare ORCH-Q dans un nouveau workspace cumulatif isolé.
+Reprends la méthode utilisée lors de la campagne nominale avec une base PostgreSQL neuve et un SpiceDB isolé.
 
-L’objectif final est de qualifier un parcours nominal complet depuis l’interface réelle du LMC :
+Je souhaite réutiliser les deux comptes LMC-PM IVVQ et LMC-PV IVVQ, sans modifier la base standard ni supprimer les anciens mappings historiques.
 
-* Création d’un nouveau projet.
-* Ajout de deux utilisateurs éligibles.
-* Configuration des budgets Project et Identity.
-* Un seul clic sur Provision Orq resources.
-* Exécution du Parent Workflow et de ses trois Child Workflows.
-* Vérification des ressources réellement créées dans Orq, des mappings et de la suppression des clés temporaires.
-* Vérification de l’idempotence avec un second APPLY identique.
+* Prépare une véritable base de qualification neuve à la révision 0014, sans importer les anciens mappings, policies ou opérations Orq.
+* Réutilise les comptes IVVQ via le fonctionnement normal du LMC.
+* Prépare et démarre toi-même le SpiceDB local isolé nécessaire.
+* Vérifie les conditions nécessaires à leur réutilisation, notamment l’absence de ressources distantes et d’opérations historiques encore actives.
+* Conserve les anciens environnements et leurs preuves.
 
-Je veux également vérifier la lisibilité du monitoring dans Temporal UI : identification du Parent, navigation vers les enfants, statuts et possibilité de filtrer uniquement nos Parents. Ce point n’apparaît pas dans ton dernier rapport.
+Réutilise les procédures déjà éprouvées et documentées dans la mémoire projet. Ne réinvente pas de mécanisme.
 
-Ne relance pas toutes les campagnes historiques. Effectue uniquement les vérifications ciblées indispensables avant cette qualification.
+Pas de nouvelle campagne de tests unitaires ou de modification applicative inutile.
 
-Prépare une base de qualification isolée, sans modifier la base standard ni purger les anciens mappings. Identifie les prérequis nécessaires pour utiliser les comptes de test existants sans conflit.
+Prépare tout ce qui peut être préparé de manière autonome. Indique-moi uniquement les actions que je dois obligatoirement réaliser moi-même, notamment le tunnel Temporal, la saisie sécurisée des credentials et les autorisations distantes.
 
-Présente-moi les prérequis opérationnels et attends mon autorisation avant le provisioning réel.
-
-Aucun changement d’infrastructure, déploiement, opération Git ou nouveau chantier fonctionnel. Pas de nouvelle couche de complexité.
-
-L’audit et la consolidation Alembic restent reportés à la fin du chantier. Actualise la mémoire projet.
+Aucune mutation Orq avant validation des prérequis et autorisation explicite.
