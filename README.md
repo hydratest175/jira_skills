@@ -1,19 +1,11 @@
-Les corrections précédentes sont validées sur les opérations réussies : les mappings sont désormais persistés et aucun UNKNOWN_OUTCOME n’est apparu.
+Information supplémentaire importante : le Mock LMC était également exécuté dans le même Dev Container et rencontrait occasionnellement des erreurs HTTP 500 pendant le provisioning des Budgets et des Models.
 
-Cependant, le parcours nominal échoue encore sur le troisième Budget.
+Analyse son client SDK, sa configuration réseau, ses timeouts et ses éventuels retries natifs. Recherche également les traces historiques disponibles de ces erreurs.
 
-Avant de recommencer une qualification complète, identifie précisément la cause de ORQ_BUDGET_TRANSPORT_FAILURE.
+Détermine si nos difficultés actuelles pourraient être liées à une instabilité préexistante de l’environnement local ou de l’instance Orq, indépendamment de notre architecture Temporal.
 
-* Retrouve l’exception HTTPX exacte : ConnectTimeout, ReadTimeout, ConnectError, RemoteProtocolError ou autre.
-* Analyse les durées des trois tentatives.
-* Vérifie le timeout HTTP de 5 secondes, la configuration proxy, TLS et la réutilisation des connexions HTTP.
-* Vérifie si l’échec est lié au troisième appel, au scope Identity concerné ou à une indisponibilité générale.
-* Reproduis le problème avec des appels LIST/GET bornés utilisant exactement le Gateway HTTPX du runtime. Compare si nécessaire avec le SDK du Mock.
+Compare avec la configuration réseau de l’Engineering Companion déployé en préproduction.
 
-Ne recrée aucun projet, aucune Identity, aucun Budget et aucun environnement pour ce diagnostic.
+Je veux distinguer les problèmes applicatifs que nous devons réellement corriger des problèmes spécifiques à notre environnement de développement.
 
-Une fois la cause identifiée, propose une correction minimale et durable. N’augmente pas arbitrairement les timeouts ou le nombre de retries.
-
-Préserve toutes les corrections existantes. Aucune nouvelle migration, abstraction ou mutation distante.
-
-Présente-moi le diagnostic avant de relancer une qualification nominale.
+Aucune modification pour l’instant.
