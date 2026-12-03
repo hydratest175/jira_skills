@@ -1,26 +1,21 @@
-ORCH-1 validée sur la base de ton rapport. Enchaîne sur ORCH-2 dans un nouveau workspace cumulatif isolé.
+ORCH-2 validée sur la base de ton rapport. Enchaîne sur ORCH-3 dans un nouveau workspace cumulatif isolé.
 
 Objectifs :
 
-* Enregistrer le Parent Workflow dans le Worker Project existant.
-* Mettre en place le Dispatcher parent unique.
-* Supprimer les deux services de chaînage externes et les Dispatchers enfants.
-* Garantir que les outboxes enfants ne sont plus dispatchables, tout en conservant les preuves nécessaires au Repair.
-* Conserver les trois Workers et Task Queues existants.
-* Déplacer le coordinateur de récupération Budget sans perdre ses fonctionnalités.
-* Gérer correctement les enfants préparés mais non démarrés, les interruptions du parent, la politique ABANDON et la récupération des run IDs exacts.
-* Implémenter le planning des commandes ciblées sans reprovisionner inutilement les autres domaines.
+* Adapter les read models et les API au Parent Workflow.
+* Exposer un statut global fiable et les statuts individuels Project, Identity et Budget, corrélés à la même opération parent.
+* Conserver un seul bouton de provisioning dans le frontend.
+* Préserver les opérations ciblées et les autorisations existantes.
+* Adapter le Repair existant à la nouvelle lignée parent/enfants, avec les run IDs exacts et les mécanismes de récupération déjà implémentés.
+* Garantir une représentation correcte des échecs partiels, des enfants encore actifs après fermeture du parent et des NEEDS_RECONCILIATION.
+* Remplacer les anciennes projections devenues obsolètes et traiter les trois tests ignorés pendant ORCH-2.
 
-Le Parent doit devenir l’unique orchestrateur des nouvelles opérations. Aucun double mode actif, aucun double démarrage possible.
+Ne crée pas une nouvelle couche d’orchestration ou un nouveau système de Repair. Réutilise au maximum l’existant et conserve l’expérience utilisateur actuelle.
 
-Conserve toutes les garanties métier existantes, notamment les autorisations, l’idempotence, les fences globaux et les protections UNKNOWN_OUTCOME.
+Effectue uniquement les tests ciblés nécessaires et le build frontend. Aucune campagne exhaustive, aucun provisioning réel et aucun démarrage de Temporal distant.
 
-Privilégie la suppression de complexité plutôt que l’ajout de nouvelles couches. Réutilise au maximum les composants existants.
+Aucun déploiement, changement d’infrastructure, changement du lancement habituel du LMC ou opération Git.
 
-Effectue uniquement les tests ciblés nécessaires à ORCH-2. Ne relance aucune campagne exhaustive ni qualification réelle.
+Documente les modifications et actualise la mémoire projet.
 
-Aucun appel Orq réel, déploiement, changement d’infrastructure ou opération Git. Ne modifie pas le lancement habituel du LMC.
-
-Documente les modifications, précise les composants effectivement supprimés et actualise la mémoire projet.
-
-Ne commence pas encore ORCH-3.
+Ne commence ni ORCH-Q ni les modèles.
