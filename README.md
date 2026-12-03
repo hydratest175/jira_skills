@@ -1,13 +1,19 @@
-Je souhaite refaire une qualification nominale avec les mêmes comptes IVV, dont les anciennes ressources Orq de test ont été supprimées manuellement.
+Les corrections précédentes sont validées sur les opérations réussies : les mappings sont désormais persistés et aucun UNKNOWN_OUTCOME n’est apparu.
 
-Réutilise notre procédure existante de qualification avec une base PostgreSQL locale isolée et neuve, initialisée normalement jusqu’au head Alembic actuel, ainsi qu’un état SpiceDB isolé et cohérent.
+Cependant, le parcours nominal échoue encore sur le troisième Budget.
 
-Préserve intégralement notre environnement actuel, ses volumes et ses preuves. Garantit l’isolation des anciennes opérations Temporal.
+Avant de recommencer une qualification complète, identifie précisément la cause de ORQ_BUDGET_TRANSPORT_FAILURE.
 
-Ne modifie aucun code applicatif, aucune migration, aucun trigger et aucun mécanisme de sécurité. Ne change pas notre méthode habituelle de lancement.
+* Retrouve l’exception HTTPX exacte : ConnectTimeout, ReadTimeout, ConnectError, RemoteProtocolError ou autre.
+* Analyse les durées des trois tentatives.
+* Vérifie le timeout HTTP de 5 secondes, la configuration proxy, TLS et la réutilisation des connexions HTTP.
+* Vérifie si l’échec est lié au troisième appel, au scope Identity concerné ou à une indisponibilité générale.
+* Reproduis le problème avec des appels LIST/GET bornés utilisant exactement le Gateway HTTPX du runtime. Compare si nécessaire avec le SDK du Mock.
 
-Vérifie en lecture seule l’absence des anciennes ressources Orq associées aux comptes IVV avant toute nouvelle mutation.
+Ne recrée aucun projet, aucune Identity, aucun Budget et aucun environnement pour ce diagnostic.
 
-Je veux la solution la plus simple possible, en capitalisant sur ce que nous avons déjà fait. Ne reconstruis pas inutilement toute notre infrastructure.
+Une fois la cause identifiée, propose une correction minimale et durable. N’augmente pas arbitrairement les timeouts ou le nombre de retries.
 
-Prépare et vérifie l’environnement, puis enchaîne la qualification nominale si toutes les vérifications passent. Arrête-toi si une modification applicative ou une intervention destructive devient nécessaire.
+Préserve toutes les corrections existantes. Aucune nouvelle migration, abstraction ou mutation distante.
+
+Présente-moi le diagnostic avant de relancer une qualification nominale.
