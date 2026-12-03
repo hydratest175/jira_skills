@@ -1,22 +1,29 @@
-Pour l’instant, mets de côté les problèmes de connectivité intermittente et la configuration du proxy.
+Mets en pause les qualifications et les développements. Je souhaite uniquement ton avis objectif sur notre architecture Temporal actuelle.
 
-Implémente uniquement les deux corrections suivantes :
+Confirme d’abord, en analysant notre code, comment sont actuellement structurés les Workflows, Workers, Dispatchers et le chaînage Project → Identity → Budget.
 
-* Réutilisation du client HTTPX à l’échelle du Worker Budget plutôt que sa recréation pour chaque item, avec une gestion correcte de son cycle de vie.
-* Distinction des exceptions HTTPX dans les diagnostics, avec sanitization des erreurs.
+Compare ensuite trois architectures :
 
-Ne modifie ni les timeouts, ni les retries, ni les protections existantes.
+1. Notre architecture actuelle : plusieurs Workflows indépendants par domaine de ressources, avec chaînage externe.
+2. Un seul Workflow Temporal global qui provisionne séquentiellement toutes les ressources via ses Activities.
+3. Un Workflow Temporal parent qui orchestre plusieurs Child Workflows spécialisés.
 
-Effectue uniquement une vérification minimale et ciblée de tes modifications. Ne relance aucune campagne de tests complète, aucun provisioning réel et aucune qualification PostgreSQL/Temporal exhaustive.
+Pour chaque approche, présente les avantages et inconvénients concrets dans notre contexte, notamment concernant :
 
-Ensuite, donne-moi ton avis technique sur les problèmes de connexion intermittente :
+* La simplicité du code et de l’architecture.
+* Le nombre de composants, tables, Sagas, Workers et Dispatchers nécessaires.
+* La gestion des erreurs, des retries et des UNKNOWN_OUTCOME.
+* La reprise après interruption et les échecs partiels.
+* L’idempotence et la concurrence.
+* La mise à jour individuelle des ressources après le provisioning initial.
+* La maintenabilité, l’observabilité et le debugging.
+* L’intégration des futurs modèles, prompts, agents et connecteurs.
+* Les bonnes pratiques Temporal.
 
-* Quelles sont leurs causes les plus probables ?
-* Pourquoi sont-ils également présents historiquement dans le Mock LMC ?
-* Peuvent-ils disparaître naturellement lorsque le LMC sera déployé en préproduction dans Kubernetes ?
-* Existe-t-il un risque qu’ils persistent en préproduction ?
-* Est-ce que notre implémentation actuelle est suffisamment robuste pour gérer ces erreurs transitoires ?
+Challenge notre architecture actuelle. Ne cherche pas à la défendre simplement parce qu’elle est déjà implémentée.
 
-Appuie-toi sur tes investigations précédentes et ta connaissance de notre environnement. Je veux ton avis technique, pas une nouvelle campagne d’investigation.
+Avons-nous introduit une complexité excessive ? Est-ce qu’un Workflow global aurait été plus simple et tout aussi robuste ? Est-ce que les Child Workflows permettraient de conserver la séparation des responsabilités tout en simplifiant notre orchestration ?
 
-Documente brièvement les corrections et actualise la mémoire projet. Aucun autre développement.
+Donne-moi ta recommandation argumentée, en distinguant l’architecture que tu choisirais si tu repartais de zéro de celle que tu recommanderais aujourd’hui compte tenu de l’existant et du travail nécessaire pour évoluer.
+
+Je veux uniquement une analyse technique objective et une recommandation. Aucun changement de code, aucun test, aucune qualification et aucune mutation distante.
