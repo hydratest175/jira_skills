@@ -1,29 +1,22 @@
-Mets en pause les qualifications et les développements. Je souhaite uniquement ton avis objectif sur notre architecture Temporal actuelle.
+Je partage ta recommandation concernant l’architecture Parent Workflow + Child Workflows.
 
-Confirme d’abord, en analysant notre code, comment sont actuellement structurés les Workflows, Workers, Dispatchers et le chaînage Project → Identity → Budget.
+Avant de prendre une décision définitive, je veux mesurer précisément l’ampleur de cette évolution.
 
-Compare ensuite trois architectures :
+Analyse concrètement notre code actuel et indique-moi :
 
-1. Notre architecture actuelle : plusieurs Workflows indépendants par domaine de ressources, avec chaînage externe.
-2. Un seul Workflow Temporal global qui provisionne séquentiellement toutes les ressources via ses Activities.
-3. Un Workflow Temporal parent qui orchestre plusieurs Child Workflows spécialisés.
+* Quels composants pourraient être réutilisés sans modification ?
+* Quels fichiers, classes, Workflows et Activities devraient être modifiés ou créés ?
+* Quels Dispatchers, outboxes et services de chaînage pourraient être supprimés à terme ?
+* Est-il réellement nécessaire de conserver trois Workers et trois Task Queues ?
+* Une nouvelle migration Alembic serait-elle nécessaire ?
+* Quels seraient les impacts sur Repair, les UNKNOWN_OUTCOME, les mappings et les autorisations ?
+* Comment conserver les opérations ciblées après le provisioning initial ?
+* Quels sont les risques de régression et la charge réelle de cette évolution ?
 
-Pour chaque approche, présente les avantages et inconvénients concrets dans notre contexte, notamment concernant :
+Propose le chemin de transition le plus simple possible, en réutilisant au maximum notre travail existant.
 
-* La simplicité du code et de l’architecture.
-* Le nombre de composants, tables, Sagas, Workers et Dispatchers nécessaires.
-* La gestion des erreurs, des retries et des UNKNOWN_OUTCOME.
-* La reprise après interruption et les échecs partiels.
-* L’idempotence et la concurrence.
-* La mise à jour individuelle des ressources après le provisioning initial.
-* La maintenabilité, l’observabilité et le debugging.
-* L’intégration des futurs modèles, prompts, agents et connecteurs.
-* Les bonnes pratiques Temporal.
+Sachant que notre intégration n’a pas encore été livrée en préproduction, challenge également la nécessité de maintenir durablement deux modes d’orchestration.
 
-Challenge notre architecture actuelle. Ne cherche pas à la défendre simplement parce qu’elle est déjà implémentée.
+Dis-moi si tu recommandes de réaliser cette évolution maintenant, avant les modèles, prompts et agents, ou de la reporter à la fin du chantier. Argumente ta réponse.
 
-Avons-nous introduit une complexité excessive ? Est-ce qu’un Workflow global aurait été plus simple et tout aussi robuste ? Est-ce que les Child Workflows permettraient de conserver la séparation des responsabilités tout en simplifiant notre orchestration ?
-
-Donne-moi ta recommandation argumentée, en distinguant l’architecture que tu choisirais si tu repartais de zéro de celle que tu recommanderais aujourd’hui compte tenu de l’existant et du travail nécessaire pour évoluer.
-
-Je veux uniquement une analyse technique objective et une recommandation. Aucun changement de code, aucun test, aucune qualification et aucune mutation distante.
+Je veux uniquement une analyse et un plan concret. Aucun développement, aucun test, aucune qualification et aucune modification de code.
