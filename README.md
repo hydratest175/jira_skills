@@ -1,14 +1,15 @@
-Avant de redémarrer le Dev Container, je souhaite étudier une autre possibilité : revenir à une exécution directement depuis mon DevEnv.
+J’ai une proposition que je souhaite que tu évalues objectivement, sans implémentation pour l’instant.
 
-Étant donné les problèmes réseau intermittents rencontrés depuis le début du chantier, y compris historiquement avec le Mock LMC :
+Sur 20 résolutions DNS, j’obtiens actuellement 12 succès et 8 échecs. Puisque cette indisponibilité est intermittente, serait-il pertinent d’introduire une politique de retry bornée, potentiellement jusqu’à 10 tentatives avec un backoff progressif, spécifiquement pour les erreurs DNS et de connexion avant tout envoi de requête à Orq ?
 
-* Penses-tu qu’une exécution directement depuis le DevEnv permettrait d’améliorer significativement la stabilité réseau vers Orq ?
-* Quelles difficultés réseau propres au Dev Container seraient ainsi éliminées ?
-* Est-il possible d’exécuter le backend LMC et les Workers Temporal directement depuis le DevEnv tout en conservant les services Docker nécessaires ?
-* Quels seraient les impacts sur notre fonctionnement actuel et nos dépendances ?
+Analyse :
 
-Donne-moi également les commandes simples à exécuter depuis le DevEnv pour comparer la stabilité DNS, TCP, TLS et HTTPS avec le Dev Container, sur plusieurs connexions consécutives, sans credential ni mutation distante.
+* Ce que notre architecture permet déjà concernant ces retries.
+* La possibilité de distinguer de manière fiable une erreur avant envoi d’une mutation d’un UNKNOWN_OUTCOME.
+* La pertinence d’une politique commune aux gateways Project, Identity, Budget et aux futures ressources.
+* L’articulation avec les retries et timeouts Temporal existants, sans multiplication des tentatives entre les différentes couches.
+* Les bénéfices, risques et la complexité réelle d’implémentation.
 
-L’objectif est de déterminer si notre environnement de développement est responsable de nos difficultés.
+L’objectif serait de rendre le provisioning résilient aux instabilités réseau sans jamais rejouer une mutation au résultat incertain.
 
-Analyse uniquement. Aucun changement de code, d’infrastructure, de base de données, aucun provisioning et aucune campagne de tests applicatifs.
+Aucune modification de code, DNS, proxy, VPN ou infrastructure. Aucun nouveau test de provisioning. Je veux uniquement ton avis technique argumenté et ta recommandation.
