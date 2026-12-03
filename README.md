@@ -1,19 +1,19 @@
-Nous avons déjà rencontré ce problème avec les comptes IVVQ lors des précédentes qualifications.
+La préparation locale est validée.
 
-Reprends la méthode utilisée lors de la campagne nominale avec une base PostgreSQL neuve et un SpiceDB isolé.
+* SDA est hors périmètre de cette qualification et ne doit pas bloquer le provisioning Orq.
+* Je t’autorise à effectuer le preflight Orq et Temporal en lecture seule.
+* Réutilise les informations Temporal déjà documentées lors des précédentes qualifications et reconfirme-les.
+* Vérifie toi-même autant que possible l’absence des anciennes ressources Orq des deux comptes IVVQ.
+* Redonne-moi toutes les commandes exactes, dans l’ordre, à exécuter depuis mon DevEnv pour établir le tunnel Temporal, en reprenant la procédure précédemment validée.
+* Précise les commandes à laisser tourner dans un terminal séparé, ainsi que les informations que je dois te transmettre ensuite.
+* Redonne-moi également la procédure de saisie sécurisée des credentials nécessaires.
 
-Je souhaite réutiliser les deux comptes LMC-PM IVVQ et LMC-PV IVVQ, sans modifier la base standard ni supprimer les anciens mappings historiques.
+Prépare ensuite le LMC pour que je puisse réaliser le parcours nominal depuis l’interface.
 
-* Prépare une véritable base de qualification neuve à la révision 0014, sans importer les anciens mappings, policies ou opérations Orq.
-* Réutilise les comptes IVVQ via le fonctionnement normal du LMC.
-* Prépare et démarre toi-même le SpiceDB local isolé nécessaire.
-* Vérifie les conditions nécessaires à leur réutilisation, notamment l’absence de ressources distantes et d’opérations historiques encore actives.
-* Conserve les anciens environnements et leurs preuves.
+Sois autonome sur tout ce que tu peux réaliser depuis le Dev Container. Demande-moi uniquement les actions que tu ne peux pas effectuer toi-même et l’autorisation finale pour les mutations distantes.
 
-Réutilise les procédures déjà éprouvées et documentées dans la mémoire projet. Ne réinvente pas de mécanisme.
+Ne relance aucun test unitaire ni aucune campagne de non-régression.
 
-Pas de nouvelle campagne de tests unitaires ou de modification applicative inutile.
+Aucune modification de code, de configuration d’infrastructure ou de lancement habituel du LMC à ce stade.
 
-Prépare tout ce qui peut être préparé de manière autonome. Indique-moi uniquement les actions que je dois obligatoirement réaliser moi-même, notamment le tunnel Temporal, la saisie sécurisée des credentials et les autorisations distantes.
-
-Aucune mutation Orq avant validation des prérequis et autorisation explicite.
+Notre seul objectif est désormais de réussir la qualification nominale complète avec l’architecture Parent + Child Workflows.
