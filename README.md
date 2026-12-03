@@ -1,20 +1,13 @@
-Je valide ton diagnostic et les corrections proposées. Implémente-les directement dans une nouvelle étape isolée.
+Je souhaite refaire une qualification nominale avec les mêmes comptes IVV, dont les anciennes ressources Orq de test ont été supprimées manuellement.
 
-* Corrige le parser Budget conformément aux réponses réelles d’Orq et au comportement du SDK utilisé par le Mock. Valide strictement les données métier essentielles, mais accepte les champs optionnels, absents lorsqu’ils ne sont pas nécessaires, ou supplémentaires.
-* Conserve les codes d’erreur précis et sanitizés pour faciliter les futurs diagnostics.
-* Autorise jusqu’à trois tentatives bornées pour les lectures transitoires GET/LIST. Privilégie un retry limité aux lectures plutôt qu’un retry global de l’Activity mutative.
-* Garantis qu’aucune mutation POST/PATCH n’est rejouée après réservation ou résultat incertain, y compris après crash ou redelivery Temporal.
-* Aligne correctement les timeouts HTTP, Activity et Workflow.
-* Préserve la persistance individuelle des résultats et toutes les garanties existantes.
+Réutilise notre procédure existante de qualification avec une base PostgreSQL locale isolée et neuve, initialisée normalement jusqu’au head Alembic actuel, ainsi qu’un état SpiceDB isolé et cohérent.
 
-Teste impérativement le véritable Gateway HTTPX utilisé par le runtime, avec des réponses représentatives d’Orq réel. Ne te limite pas au SDK ou au Fake Orq.
+Préserve intégralement notre environnement actuel, ses volumes et ses preuves. Garantit l’isolation des anciennes opérations Temporal.
 
-Ajoute les tests de non-régression correspondant aux erreurs réellement rencontrées, ainsi que les tests de replay Temporal nécessaires.
+Ne modifie aucun code applicatif, aucune migration, aucun trigger et aucun mécanisme de sécurité. Ne change pas notre méthode habituelle de lancement.
 
-Une fois les corrections validées, prépare et enchaîne directement une nouvelle qualification nominale depuis un nouveau projet LMC, dans le périmètre de test autorisé.
+Vérifie en lecture seule l’absence des anciennes ressources Orq associées aux comptes IVV avant toute nouvelle mutation.
 
-Préserve les précédents projets et leurs preuves. Aucun Repair pendant le nouveau parcours nominal, aucun reset DB, aucun doublon.
+Je veux la solution la plus simple possible, en capitalisant sur ce que nous avons déjà fait. Ne reconstruis pas inutilement toute notre infrastructure.
 
-Ne crée aucune abstraction, table ou migration supplémentaire sauf nécessité démontrée.
-
-Actualise la mémoire projet. Aucun nouveau chantier fonctionnel.
+Prépare et vérifie l’environnement, puis enchaîne la qualification nominale si toutes les vérifications passent. Arrête-toi si une modification applicative ou une intervention destructive devient nécessaire.
