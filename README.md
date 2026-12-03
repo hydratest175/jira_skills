@@ -1,19 +1,15 @@
-La préparation locale est validée.
+Le diagnostic est clair. Ne modifie aucune logique applicative.
 
-* SDA est hors périmètre de cette qualification et ne doit pas bloquer le provisioning Orq.
-* Je t’autorise à effectuer le preflight Orq et Temporal en lecture seule.
-* Réutilise les informations Temporal déjà documentées lors des précédentes qualifications et reconfirme-les.
-* Vérifie toi-même autant que possible l’absence des anciennes ressources Orq des deux comptes IVVQ.
-* Redonne-moi toutes les commandes exactes, dans l’ordre, à exécuter depuis mon DevEnv pour établir le tunnel Temporal, en reprenant la procédure précédemment validée.
-* Précise les commandes à laisser tourner dans un terminal séparé, ainsi que les informations que je dois te transmettre ensuite.
-* Redonne-moi également la procédure de saisie sécurisée des credentials nécessaires.
+Je t’autorise à créer puis supprimer une clé temporaire selon le contrat déjà qualifié ID-Q2 : Service Account, ALL, All Projects. Utilise-la uniquement pour les lectures nécessaires au preflight.
 
-Prépare ensuite le LMC pour que je puisse réaliser le parcours nominal depuis l’interface.
+* Vérifie par API les deux Identities IVVQ via leurs external IDs exacts.
+* Vérifie leurs budgets et les éventuelles clés temporaires résiduelles de nos campagnes.
+* Communique-moi les références exactes des ressources de test restantes afin que je puisse les supprimer moi-même.
+* Après mon nettoyage, vérifie de nouveau leur absence réelle par API.
+* Prépare une nouvelle qualification isolée en conservant les preuves et environnements précédents.
 
-Sois autonome sur tout ce que tu peux réaliser depuis le Dev Container. Demande-moi uniquement les actions que tu ne peux pas effectuer toi-même et l’autorisation finale pour les mutations distantes.
+Ne te fie plus uniquement à l’interface Orq pour confirmer l’absence des ressources.
 
-Ne relance aucun test unitaire ni aucune campagne de non-régression.
+Réutilise les procédures existantes. Aucun changement de code, aucune migration, aucun test unitaire supplémentaire et aucune nouvelle couche de sécurité.
 
-Aucune modification de code, de configuration d’infrastructure ou de lancement habituel du LMC à ce stade.
-
-Notre seul objectif est désormais de réussir la qualification nominale complète avec l’architecture Parent + Child Workflows.
+Ne relance pas le provisioning avant mon autorisation.
