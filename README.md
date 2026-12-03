@@ -1,15 +1,14 @@
-Le diagnostic est clair. Ne modifie aucune logique applicative.
+Avant de redémarrer le Dev Container, je souhaite étudier une autre possibilité : revenir à une exécution directement depuis mon DevEnv.
 
-Je t’autorise à créer puis supprimer une clé temporaire selon le contrat déjà qualifié ID-Q2 : Service Account, ALL, All Projects. Utilise-la uniquement pour les lectures nécessaires au preflight.
+Étant donné les problèmes réseau intermittents rencontrés depuis le début du chantier, y compris historiquement avec le Mock LMC :
 
-* Vérifie par API les deux Identities IVVQ via leurs external IDs exacts.
-* Vérifie leurs budgets et les éventuelles clés temporaires résiduelles de nos campagnes.
-* Communique-moi les références exactes des ressources de test restantes afin que je puisse les supprimer moi-même.
-* Après mon nettoyage, vérifie de nouveau leur absence réelle par API.
-* Prépare une nouvelle qualification isolée en conservant les preuves et environnements précédents.
+* Penses-tu qu’une exécution directement depuis le DevEnv permettrait d’améliorer significativement la stabilité réseau vers Orq ?
+* Quelles difficultés réseau propres au Dev Container seraient ainsi éliminées ?
+* Est-il possible d’exécuter le backend LMC et les Workers Temporal directement depuis le DevEnv tout en conservant les services Docker nécessaires ?
+* Quels seraient les impacts sur notre fonctionnement actuel et nos dépendances ?
 
-Ne te fie plus uniquement à l’interface Orq pour confirmer l’absence des ressources.
+Donne-moi également les commandes simples à exécuter depuis le DevEnv pour comparer la stabilité DNS, TCP, TLS et HTTPS avec le Dev Container, sur plusieurs connexions consécutives, sans credential ni mutation distante.
 
-Réutilise les procédures existantes. Aucun changement de code, aucune migration, aucun test unitaire supplémentaire et aucune nouvelle couche de sécurité.
+L’objectif est de déterminer si notre environnement de développement est responsable de nos difficultés.
 
-Ne relance pas le provisioning avant mon autorisation.
+Analyse uniquement. Aucun changement de code, d’infrastructure, de base de données, aucun provisioning et aucune campagne de tests applicatifs.
