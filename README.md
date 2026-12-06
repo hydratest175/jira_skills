@@ -1,20 +1,25 @@
-We need to fix a small regression in the Engineering Companion frontend.
+J’ai redémarré mon PC et les tests DNS fonctionnent désormais correctement aussi bien dans le DevEnv que dans le Dev Container.
 
-Currently, clicking a link in an assistant response (e.g. a GitLab repository or a Jira issue) opens the destination in the current browser tab, navigating away from the Engineering Companion.
+Reprenons directement ORCH-Q depuis notre dernière version cumulative incluant la politique commune de retry réseau.
 
-Expected behavior: clicking an external link in an assistant response should open a new browser tab, keeping the current conversation intact.
+Réutilise notre procédure habituelle de qualification isolée et vérifie l’absence des anciennes ressources Orq via API.
 
-Please:
+Redonne-moi les commandes nécessaires pour établir le tunnel Temporal et démarrer le LMC.
 
-* Inspect the existing implementation of message rendering and link handling.
-* Check whether this behavior previously existed and identify the cause of the regression, if possible.
-* Implement the fix at the appropriate component level, following existing code conventions and security best practices.
-* Ensure the fix applies to all external links in assistant responses, not just GitLab or Jira links.
-* Preserve internal application navigation.
-* Run relevant tests and verify that no regressions are introduced.
+L’objectif est de réussir le parcours nominal complet depuis l’UI :
 
-Keep the implementation as minimal as possible. Avoid unrelated changes, unnecessary refactoring or new dependencies.
+* Création d’un projet.
+* Ajout des deux utilisateurs IVVQ.
+* Configuration des budgets.
+* Un seul APPLY.
+* Parent Workflow → Project → Identity → Budget.
+* Vérification des ressources dans Orq, des mappings et de la suppression des clés temporaires.
+* Vérification de l’idempotence.
 
-Once completed, provide a summary of the root cause, modified files, implementation choices and test results.
+Observe également les éventuels retries réseau.
 
-Do not commit, push or deploy anything without my approval.
+Aucune modification de code, aucune investigation réseau supplémentaire, aucun test unitaire ni campagne de non-régression.
+
+Prépare uniquement l’environnement nécessaire. Sois autonome et sollicite-moi uniquement pour les manipulations indispensables et l’autorisation des mutations distantes.
+
+SDA reste hors périmètre.
