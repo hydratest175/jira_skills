@@ -1,18 +1,20 @@
-Je valide la nouvelle hiérarchie Vault et les résultats des tests ciblés.
+Je valide la correction et les résultats des tests ciblés.
 
-Nous allons maintenant passer à MOD-Q2.
+Passons directement à MOD-Q3.
 
-Concernant les derniers points :
+Avant de commencer, indique-moi précisément les ressources résiduelles de MOD-Q2 que je dois supprimer manuellement dans Orq et Vault, notamment le modèle candidat désormais identifié. Vérifie ensuite leur absence via les API.
 
-• Pour les Identities invérifiables avec la Management Key (403), reprends le mécanisme de vérification déjà qualifié lors des précédentes campagnes avec les permissions appropriées. Si une clé temporaire réelle est nécessaire, demande mon autorisation avant sa création.
-• Les deux Projects Routing Rules résiduels ne doivent pas bloquer MOD-Q2 s’ils sont indépendants de notre campagne.
+Réutilise l’environnement MOD-Q3 déjà préparé et notre procédure habituelle de qualification depuis l’interface du vrai LMC.
 
-Une fois ces prérequis levés, reprends directement la qualification MOD-Q2 selon le plan validé, depuis l’interface du vrai LMC.
+Effectue toutes les préparations accessibles de manière autonome et sollicite-moi uniquement pour les interventions nécessaires.
 
-Je veux notamment tester les brouillons incomplets, leur restauration, la saisie directe de l’API Key, la nouvelle hiérarchie Vault, le provisioning global, l’idempotence et l’UPDATE d’un modèle avec conservation du refId.
+Ne relance pas les campagnes de tests précédentes.
 
-Réutilise l’environnement isolé déjà préparé. Ne recommence pas sa préparation et ne relance pas les campagnes de tests déjà réalisées.
+Par ailleurs, ajoute deux exigences à la roadmap et à la mémoire projet, dans une phase de finition UX avant la qualification globale :
 
-Sois autonome pour les vérifications accessibles et guide-moi uniquement pour les interventions manuelles nécessaires.
+* Supprimer la mention « Optional » du champ API Key dans le formulaire Models. Le credential est obligatoire pour provisionner un nouveau modèle, mais la sauvegarde d’un brouillon incomplet reste autorisée.
+* Reproduire le suivi dynamique du provisioning du Mock LMC : chargement, actualisation automatique des statuts et validation visuelle progressive de chaque étape, sans devoir cliquer manuellement sur Refresh status. Utiliser les véritables états du Parent et des Children Temporal.
 
-Aucune mutation distante sans autorisation explicite.
+Ne développe pas ces deux améliorations maintenant.
+
+Concentrons-nous exclusivement sur la réussite de MOD-Q3, avec les autorisations habituelles avant les mutations distantes.
