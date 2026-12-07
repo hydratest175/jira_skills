@@ -1,105 +1,60 @@
-Suite au résultat de MOD-Q, nous allons regrouper la correction technique et les évolutions fonctionnelles Models identifiées pendant la qualification dans un même chantier.
+Je valide les dernières modifications. Le workspace lcc-models-draft-direct-credentials devient notre nouvelle référence cumulative.
 
-1. Correction de l’échec MOD-Q
+Avant de lancer MOD-Q2, je souhaite repartir d’un environnement de qualification entièrement propre.
 
-Analyse la cause exacte de MODEL_RESPONSE_IDENTITY_INVALID.
+Nous avons accumulé de nombreuses ressources lors des précédentes campagnes et je souhaite notamment pouvoir réutiliser les utilisateurs de test sans rencontrer de conflits avec des Identities ou Budgets existants.
 
-Compare le contrat CREATE réellement observé pendant MOD-Q avec celui qualifié pendant MOD-Q0 et utilisé dans le Mock LMC.
+Inventaire et nettoyage
 
-Corrige le parsing ou le contrat gateway selon la cause identifiée, sans affaiblir les contrôles d’identité et d’ownership.
+Reprends la mémoire projet, les rapports de qualification, les mappings PostgreSQL, les anciennes campagnes et les données du Mock LMC pour identifier exhaustivement les ressources créées exclusivement pour nos tests.
 
-Préserve les preuves de la campagne actuelle et son UNKNOWN_OUTCOME. L’absence de correspondance dans le LIST postflight ne suffit pas à autoriser une nouvelle création. Aucun retry aveugle, remapping ou nettoyage distant.
+Recense notamment :
 
-2. Fidélité au Mock LMC
+* Projets Orq.
+* Identities Orq.
+* Budgets Project et Identity.
+* Configurations Models, y compris MOD-Q0 et le dernier MOD-Q en UNKNOWN_OUTCOME.
+* Agents, Prompts ou autres ressources résiduelles de nos anciens tests, le cas échéant.
+* Clés API temporaires résiduelles.
+* Secrets Vault et anciens Credential Aliases.
+* Bases PostgreSQL, SpiceDB et données Redis de qualification.
+* Workflows Temporal éventuellement encore actifs.
 
-Compare intégralement le formulaire Models actuel avec celui du Mock LMC.
+Pour chaque ressource, indique son identifiant exact, son nom, son origine, ses dépendances et la preuve qu’elle appartient exclusivement à nos tests.
 
-Notamment, je ne comprends pas pourquoi le champ Provider a été ajouté. Identifie son origine et sa nécessité. S’il n’est pas nécessaire côté utilisateur, retire-le de l’interface.
+Identifie également les ressources qui doivent être conservées et les éventuels risques liés à leur suppression, notamment pour les Identities globales.
 
-Justifie les autres écarts avec le Mock. L’expérience utilisateur doit rester simple.
+Je souhaite effectuer moi-même les suppressions distantes. Fournis-moi une checklist précise, dans le bon ordre, avec les instructions nécessaires depuis Orq Studio et Vault ou les mécanismes autorisés si certaines ressources ne sont pas supprimables depuis l’interface.
 
-3. Saisie directe de l’API Key
+Ne supprime rien toi-même à ce stade. Ne touche à aucune ressource appartenant à d’autres utilisateurs ou équipes.
 
-Je ne souhaite plus de système de Credential Alias partagé.
+Préserve tous les workspaces précédents, les rapports, les preuves et la mémoire projet. Ne modifie pas les bases standards du LMC.
 
-Le Project Manager doit directement renseigner la clé API fournisseur dans le formulaire Models, comme dans le Mock LMC.
+Après mon nettoyage, nous vérifierons l’absence effective des ressources concernées via les API et non uniquement via l’interface.
 
-Aucune création préalable d’alias, aucune sélection d’alias et aucune intervention Super Admin ne doivent être nécessaires spécifiquement pour enregistrer le credential d’un modèle par un Project Manager autorisé.
+Nouvelle qualification MOD-Q2
 
-Le backend doit gérer automatiquement le stockage sécurisé dans Vault et la liaison PostgreSQL.
+Prépare ensuite une campagne entièrement neuve depuis le vrai LMC, avec une base isolée et la migration 0017.
 
-Lors d’une consultation ultérieure, afficher uniquement que le credential est configuré, sans jamais réexposer sa valeur.
+Cette qualification devra couvrir :
 
-4. Nouvelle organisation Vault
+* Création d’un nouveau projet LMC.
+* Ajout des utilisateurs.
+* Sauvegarde et restauration de brouillons incomplets Models et Budgets.
+* Saisie directe de l’API Key dans le formulaire Models.
+* Création automatique du secret Vault par projet/modèle.
+* Validation des champs obligatoires.
+* Provisioning global Project → Identity → Budget → Models.
+* Vérification des ressources réelles Orq et des mappings.
+* Idempotence du second APPLY.
+* Modification d’un modèle sans affecter la configuration active avant APPLY.
+* UPDATE réel du modèle avec conservation du refId.
+* Absence de doublons et de clés temporaires résiduelles.
 
-Abandonne le système d’alias partagés au profit d’une organisation hiérarchique par projet et par modèle.
+Réutilise notre procédure habituelle de lancement et Temporal préproduction via le tunnel existant.
 
-Structure logique souhaitée :
+Ne relance pas les campagnes de tests unitaires déjà réalisées.
 
-projects/
-  <lmc_project_id>/
-    models/
-      <lmc_model_id>/
-        api_key
+Aucune modification de code, aucune opération Git, aucun changement d’infrastructure et aucune mutation distante sans autorisation explicite.
 
-Adapte le chemin exact aux conventions Vault existantes du LMC.
-
-Utilise des identifiants stables, indépendants des noms affichés. Chaque modèle possède son propre secret, même si plusieurs modèles utilisent la même clé fournisseur.
-
-PostgreSQL conserve les configurations métier, mappings, références et états. Vault conserve uniquement les secrets et les métadonnées techniques nécessaires.
-
-Réutilise les garanties de cohérence Vault/PostgreSQL déjà implémentées : intention durable, ownership, HMAC, version KV exacte, concurrence et reprise idempotente.
-
-Supprime les mécanismes d’alias devenus inutiles dans la nouvelle architecture Models. Ne conserve pas deux architectures permanentes. Préserve néanmoins les données et preuves des campagnes précédentes sans supprimer leurs secrets réels.
-
-Ne modifie absolument pas le fonctionnement Vault des connecteurs Jira et GitLab.
-
-Maintiens les protections associant les credentials aux endpoints fournisseur autorisés.
-
-La rotation des credentials déjà provisionnés dans Orq reste soumise aux limitations identifiées pendant MOD-Q0. Ne développe pas de remplacement automatique des modèles.
-
-5. Configuration Draft/Publish Boundary
-
-Puisque nous intervenons maintenant sur la configuration Models, traite également le chantier transverse déjà documenté dans CONFIGURATION_DRAFT_PUBLISH_ROADMAP.md.
-
-Le Project Manager doit pouvoir enregistrer une configuration incomplète, quitter le LMC et retrouver ses informations plusieurs jours après.
-
-* Sauvegarde des champs renseignés, même si la configuration est incomplète.
-* Restauration des brouillons depuis PostgreSQL.
-* Stockage sécurisé des credentials dans Vault.
-* Validation complète des champs requis avant provisioning.
-* Aucune mutation Orq avant APPLY.
-* Séparation entre configuration brouillon et configuration effectivement provisionnée.
-* Une modification non appliquée ne doit pas affecter l’éligibilité ni le fonctionnement des modèles déjà actifs dans Engineering Companion.
-
-Traite cette exigence pour Models et Budgets, en préparant sa réutilisation pour les futurs Prompts, Agents et Connectors.
-
-Ne construis pas de framework générique complexe ni de système de versionnement excessif.
-
-6. Exécution du chantier
-
-Travaille dans un nouveau workspace cumulatif isolé depuis lcc-models-mod-1-vault-consistency.
-
-Organise ces modifications en étapes techniques cohérentes au sein du même chantier. Préserve notre architecture Temporal Parent/Child et notre mode habituel de lancement du LMC.
-
-Effectue les tests ciblés nécessaires :
-
-* Contrat CREATE/UPDATE Models.
-* Stockage et isolation Vault par projet/modèle.
-* Cohérence Vault/PostgreSQL et reprise après interruption.
-* Saisie directe des API Keys depuis l’interface.
-* Sauvegarde et restauration des brouillons.
-* Séparation Draft/Publish.
-* Non-régression du provisioning et des autorisations.
-
-Aucune nouvelle campagne exhaustive des composants déjà qualifiés.
-
-Aucune opération Git, modification d’infrastructure, mutation distante ou déploiement préproduction.
-
-Ne commence pas Prompts, Agents ou Connectors.
-
-Actualise la documentation, les décisions architecturales, la roadmap et la mémoire projet.
-
-Une fois l’implémentation terminée, prépare une nouvelle qualification MOD-Q depuis l’interface du vrai LMC, mais ne la déclenche pas sans mon autorisation.
-
-Sois autonome sur les décisions techniques ordinaires. Sollicite-moi uniquement si un véritable arbitrage métier ou architectural est nécessaire.
+Commence uniquement par l’inventaire et la checklist de nettoyage. Je veux repartir sur des bases propres avant MOD-Q2.
