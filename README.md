@@ -1,27 +1,22 @@
-Je valide la correction Vault/PostgreSQL. Le workspace lcc-models-mod-1-vault-consistency devient notre nouvelle référence cumulative.
+Je valide la préparation MOD-Q ainsi que l’ajout du chantier Configuration Draft/Publish Boundary après MOD-Q et avant Prompts.
 
-Prépare maintenant MOD-Q :
+Concernant MOD-Q, réalise toi-même toutes les actions préparatoires locales qui sont techniquement accessibles depuis le Dev Container :
 
-* Configuration sécurisée et persistante de la clé HMAC, en réutilisant nos mécanismes existants.
-* Vérification des permissions Vault nécessaires.
-* Réutilisation de notre configuration habituelle de lancement LMC.
-* Préparation d’une base isolée et d’un alias neuf pour la qualification réelle.
-* Utilisation du runtime existant et de Temporal préproduction via le tunnel habituel.
+* Réutilisation sécurisée du .env habituel, sans afficher ses valeurs et sans réutiliser de credentials compromis.
+* Génération et conservation sécurisée de la clé HMAC stable pour cette campagne.
+* Configuration des bases isolées et de Redis, après vérification de leur isolation.
+* Initialisation du schéma et des relations SpiceDB minimales sur la base isolée.
+* Régénération de la configuration runtime.
+* Préparation du lancement habituel du LMC.
 
-Par ailleurs, nouvelle exigence fonctionnelle transverse à l’ensemble du provisioning Orq dans le LMC :
+Ne modifie pas les bases, secrets ou configurations des environnements existants.
 
-Le Project Manager doit pouvoir enregistrer une configuration même incomplète, quitter le LMC et revenir plusieurs jours après en retrouvant toutes les informations précédemment renseignées.
+Tu peux effectuer les vérifications locales nécessaires sans me solliciter. Demande-moi uniquement les interventions réellement impossibles depuis ton environnement, notamment le tunnel Temporal, les authentifications et la saisie sécurisée du credential fournisseur.
 
-La sauvegarde doit être indépendante du provisioning. Les champs obligatoires manquants doivent bloquer le provisioning, mais pas l’enregistrement d’un brouillon.
+Conserve les gates fermées pour le secret PUT, les appels Orq, le runtime de provisioning et APPLY jusqu’à autorisation explicite.
 
-Les credentials doivent être conservés dans Vault sans jamais être réexposés dans l’interface. Les modifications non provisionnées ne doivent pas affecter les ressources déjà actives.
+Notre objectif MOD-Q reste une qualification nominale depuis l’interface du vrai LMC : Project → Identity → Budget → Models, avec vérification des mappings, de l’idempotence, du stockage Vault et de l’absence de doublons.
 
-Vérifie si ce fonctionnement existe déjà côté frontend et backend, notamment pour Budgets et Models.
+Ne commence pas encore le chantier Draft/Publish ni les Agents. Ne relance pas les campagnes de tests déjà réalisées.
 
-Si ce n’est pas entièrement implémenté, documente précisément les éléments manquants et ajoute un chantier dédié à la roadmap après MOD-Q et avant Prompts. Cette exigence devra également être prise en compte dans les futurs chantiers.
-
-Ne développe pas encore cette fonctionnalité.
-
-Ne relance pas les campagnes de tests déjà réalisées. Aucun provisioning réel ni modification d’infrastructure sans autorisation.
-
-Actualise la mémoire projet et indique-moi les éventuelles actions manuelles nécessaires pour démarrer MOD-Q.
+Prépare tout ce qui peut l’être et indique-moi précisément les seules actions qui nécessitent mon intervention.
