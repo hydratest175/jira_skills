@@ -1,60 +1,25 @@
-Je valide les dernières modifications. Le workspace lcc-models-draft-direct-credentials devient notre nouvelle référence cumulative.
+Petite correction concernant la convention Vault : je ne veux pas de dossiers intermédiaires projects et models.
 
-Avant de lancer MOD-Q2, je souhaite repartir d’un environnement de qualification entièrement propre.
+Le chemin exact souhaité est :
 
-Nous avons accumulé de nombreuses ressources lors des précédentes campagnes et je souhaite notamment pouvoir réutiliser les utilisateurs de test sans rencontrer de conflits avec des Identities ou Budgets existants.
+uc/lmc_models_credentials/<project_uuid>/<model_uuid>/api_key
 
-Inventaire et nettoyage
+Lorsque j’ouvre lmc_models_credentials, je dois directement retrouver les UUID des projets. Lorsque j’ouvre un projet, je dois directement retrouver les UUID de ses modèles. Lorsque j’ouvre un modèle, je retrouve son secret api_key.
 
-Reprends la mémoire projet, les rapports de qualification, les mappings PostgreSQL, les anciennes campagnes et les données du Mock LMC pour identifier exhaustivement les ressources créées exclusivement pour nos tests.
+Conserve le mount Vault existant.
 
-Recense notamment :
+Implémente cette convention dans un nouveau workspace cumulatif isolé depuis lcc-models-draft-direct-credentials.
 
-* Projets Orq.
-* Identities Orq.
-* Budgets Project et Identity.
-* Configurations Models, y compris MOD-Q0 et le dernier MOD-Q en UNKNOWN_OUTCOME.
-* Agents, Prompts ou autres ressources résiduelles de nos anciens tests, le cas échéant.
-* Clés API temporaires résiduelles.
-* Secrets Vault et anciens Credential Aliases.
-* Bases PostgreSQL, SpiceDB et données Redis de qualification.
-* Workflows Temporal éventuellement encore actifs.
+Adapte la création, la lecture, l’ownership, la réconciliation et le référencement des secrets. Préserve toutes les garanties Vault/PostgreSQL existantes et vérifie les permissions sur ce nouveau chemin.
 
-Pour chaque ressource, indique son identifiant exact, son nom, son origine, ses dépendances et la preuve qu’elle appartient exclusivement à nos tests.
+Ne modifie pas les connecteurs Jira/GitLab.
 
-Identifie également les ressources qui doivent être conservées et les éventuels risques liés à leur suppression, notamment pour les Identities globales.
+Effectue uniquement les tests ciblés nécessaires.
 
-Je souhaite effectuer moi-même les suppressions distantes. Fournis-moi une checklist précise, dans le bon ordre, avec les instructions nécessaires depuis Orq Studio et Vault ou les mécanismes autorisés si certaines ressources ne sont pas supprimables depuis l’interface.
+Vérifie également en lecture seule l’absence des anciennes ressources Orq après mon nettoyage manuel.
 
-Ne supprime rien toi-même à ce stade. Ne touche à aucune ressource appartenant à d’autres utilisateurs ou équipes.
+Prépare ensuite MOD-Q2 sur une nouvelle base isolée, en conservant notre procédure habituelle de lancement. Effectue toi-même toutes les préparations accessibles et sollicite-moi uniquement lorsque nécessaire.
 
-Préserve tous les workspaces précédents, les rapports, les preuves et la mémoire projet. Ne modifie pas les bases standards du LMC.
+Aucune mutation distante ni provisioning réel sans mon autorisation.
 
-Après mon nettoyage, nous vérifierons l’absence effective des ressources concernées via les API et non uniquement via l’interface.
-
-Nouvelle qualification MOD-Q2
-
-Prépare ensuite une campagne entièrement neuve depuis le vrai LMC, avec une base isolée et la migration 0017.
-
-Cette qualification devra couvrir :
-
-* Création d’un nouveau projet LMC.
-* Ajout des utilisateurs.
-* Sauvegarde et restauration de brouillons incomplets Models et Budgets.
-* Saisie directe de l’API Key dans le formulaire Models.
-* Création automatique du secret Vault par projet/modèle.
-* Validation des champs obligatoires.
-* Provisioning global Project → Identity → Budget → Models.
-* Vérification des ressources réelles Orq et des mappings.
-* Idempotence du second APPLY.
-* Modification d’un modèle sans affecter la configuration active avant APPLY.
-* UPDATE réel du modèle avec conservation du refId.
-* Absence de doublons et de clés temporaires résiduelles.
-
-Réutilise notre procédure habituelle de lancement et Temporal préproduction via le tunnel existant.
-
-Ne relance pas les campagnes de tests unitaires déjà réalisées.
-
-Aucune modification de code, aucune opération Git, aucun changement d’infrastructure et aucune mutation distante sans autorisation explicite.
-
-Commence uniquement par l’inventaire et la checklist de nettoyage. Je veux repartir sur des bases propres avant MOD-Q2.
+Actualise la documentation et la mémoire projet.
