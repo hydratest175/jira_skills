@@ -1,14 +1,15 @@
-Avant de commencer MOD-Q, je veux clarifier quelques éléments de ton bilan MOD-1.
+Décision finale : nous conservons l’architecture actuelle avec Vault pour le stockage persistant des credentials fournisseur. Nous considérons que les avantages justifient ce choix.
 
-• Confirme que toute la tranche verticale Models est implémentée : onglet Models, persistance, API, gateway Orq, CREATE/UPDATE/REUSE, autorisations et quatrième Child Workflow du Parent.
-• Explique précisément les modifications effectuées dans Engineering Companion concernant l’agent statique épinglé. Nous ne souhaitons pas commencer prématurément le chantier Agents.
-• Explique le blocage concernant la preuve Agent-version/modèle.
-• Explique précisément le problème de cohérence transactionnelle Vault et indique s’il nécessite une correction applicative ou uniquement une qualification réelle.
-• Clarifie ce que tu entends par déploiement du runtime existant. Notre objectif reste une qualification depuis le LMC local, avec Temporal préproduction.
-• Explique pourquoi le fichier .env est manquant et comment réutiliser notre configuration habituelle de lancement.
+Corrige maintenant le défaut de cohérence Vault/PostgreSQL identifié dans MOD-1.
 
-Distingue les véritables défauts applicatifs des simples prérequis environnementaux et des limitations pouvant être reportées au chantier Agents.
+Privilégie une intention durable dans PostgreSQL avant l’écriture Vault, une identification fiable de l’ownership du secret et une reprise idempotente après interruption.
 
-À ce stade, analyse uniquement. Aucun nouveau test exhaustif, aucune modification de code, aucun provisioning réel, aucune modification Vault ou infrastructure.
+Réutilise autant que possible les mécanismes Vault existants dans le LMC, sans modifier le fonctionnement des connecteurs Jira et GitLab.
 
-Retour concis en français.
+Je souhaite une correction simple et ciblée. Aucun nouveau Worker, Workflow, Dispatcher ou service indépendant de réconciliation, sauf nécessité technique démontrée.
+
+Travaille dans un nouveau workspace cumulatif isolé. Effectue les tests ciblés nécessaires, notamment les interruptions entre les écritures Vault et PostgreSQL, la concurrence et la reprise.
+
+Aucune modification de secrets réels, aucun provisioning réel, aucune modification d’infrastructure.
+
+Actualise la documentation et la mémoire projet, puis prépare MOD-Q.
