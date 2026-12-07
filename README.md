@@ -1,69 +1,46 @@
-Je valide CONT-Q. Nous passons maintenant à l’implémentation et à la qualification MCP.
+Je valide l’option 1. Laissons uv sync, Ruff, mypy et le build Docker complet au pipeline CI.
 
-La dernière version du repository MCP est disponible dans :
+Avant mon push sur main, effectue une dernière revue complète.
 
-/workspace/LEA_Workspace/use-case-engineering-companion/lea-alm-mcp
+1. Intégrité du déploiement existant
 
-Tu es autorisé à modifier ce repository.
+Compare la version MCP modifiée avec la version initiale que je t’ai fournie.
 
-1. Implémentation
+Je veux m’assurer qu’aucun élément lié au déploiement ou à l’infrastructure existante n’a été modifié, notamment :
 
-Reprends la mémoire projet et les analyses MCP précédentes.
+* Pipeline GitLab CI/CD.
+* Dockerfile et Docker Compose.
+* Images Docker, noms des conteneurs et services.
+* Ports, interfaces réseau et URLs.
+* Endpoints existants et health checks.
+* Variables d’environnement et paramètres de démarrage.
+* Manifests Kubernetes et configurations Helm.
+* Configuration Vault, authentification et secrets techniques.
+* Dépendances et fichiers de verrouillage.
+* Commandes de lancement du serveur.
 
-Inspecte le code existant et implémente les modifications réellement nécessaires pour garantir :
+Cette liste n’est pas exhaustive. Vérifie tous les éléments susceptibles d’affecter le déploiement automatique ou le fonctionnement de l’environnement actuel.
 
-* La réception et la validation du LMC Project ID.
-* La propagation de l’identité utilisateur.
-* La résolution dynamique des credentials personnels depuis Vault.
-* La vérification des autorisations utilisateur/projet.
-* La récupération des connecteurs et périmètres autorisés depuis le LMC.
-* L’isolation effective des ressources Jira et GitLab.
-* Le refus des accès non autorisés.
+Aucune nouvelle configuration obligatoire ne doit être nécessaire pour que le MCP démarre et continue de fonctionner comme actuellement.
 
-Réutilise au maximum les mécanismes existants. Ne réimplémente pas ce qui fonctionne déjà.
+Si une modification de cette nature a été effectuée, identifie-la précisément, justifie-la et soumets-la à mon arbitrage avant le push.
 
-Préserve impérativement le fonctionnement d’Engineering Companion actuellement en préproduction, sans introduire de contournement des contrôles d’autorisation du nouveau runtime.
+2. Validation applicative
 
-2. Tests locaux et non-régression
+* Confirme que les 275 tests ont bien exécuté le nouveau code MCP.
+* Confirme leur couverture concernant le Project ID, les autorisations, l’isolation Jira/GitLab et la rétrocompatibilité.
+* Vérifie que le runtime existant reste fonctionnel sans modification de sa configuration, sans introduire de contournement des nouvelles protections.
+* Finalise la revue de sécurité.
+* Vérifie que le pipeline bloque le déploiement en cas d’échec des contrôles ou du build.
 
-Effectue le maximum de tests avant le déploiement :
+3. Bilan avant déploiement
 
-* Exécution de la suite de tests existante du repository MCP.
-* Tests ciblés des nouvelles modifications.
-* Tests d’intégration avec lancement local du serveur MCP si possible.
-* Tests de propagation du Project ID et de l’identité utilisateur.
-* Tests d’isolation entre utilisateurs et projets.
-* Tests des accès autorisés et non autorisés.
-* Non-régression des outils Jira/GitLab.
-* Vérification de l’absence de fuite de credentials.
-* Validation du build Docker et des contrôles CI applicables localement.
+Fournis-moi la liste exhaustive des fichiers modifiés et leur justification.
 
-Tu peux utiliser Docker et des services simulés isolés pour effectuer ces qualifications.
+Distingue les modifications applicatives, les tests, la documentation et les éventuelles modifications de configuration.
 
-Identifie clairement les éléments qui ne peuvent pas être qualifiés localement, notamment la propagation réelle des variables depuis Orq et l’accessibilité du LMC/BFF depuis le MCP préproduction.
+Indique les limitations résiduelles, les smoke tests à réaliser immédiatement après le déploiement et la procédure de rollback.
 
-3. Déploiement
+Aucun nouveau changement sauf défaut réellement identifié. Aucune opération Git, aucun push ni déploiement de ta part.
 
-Le déploiement MCP en préproduction est automatique lors d’un push sur main dans GitLab. Je réaliserai moi-même les opérations Git.
-
-Conserve une copie locale du code initial et vérifie que nos modifications restent facilement réversibles par un revert Git.
-
-Ne réalise aucune opération Git, aucun push et aucun déploiement.
-
-4. Résultat attendu
-
-Je souhaite obtenir une version MCP prête à être poussée en préproduction, avec un niveau élevé de confiance grâce aux tests locaux.
-
-Présente-moi à la fin :
-
-* Les modifications effectuées et leur justification.
-* Les résultats des tests et de la non-régression.
-* Les éventuels risques ou limitations résiduels.
-* Les modifications de configuration Orq nécessaires.
-* Les tests réels à effectuer immédiatement après mon push.
-
-Sois autonome sur l’implémentation et les tests. Sollicite-moi uniquement en cas de véritable blocage ou d’arbitrage nécessaire.
-
-Ne déploie pas le LMC, ne modifie pas l’infrastructure et ne relance pas les qualifications précédentes.
-
-Actualise la documentation et la mémoire projet.
+Termine par un verdict explicite GO/NO-GO pour mon push sur main.
