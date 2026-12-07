@@ -1,47 +1,56 @@
-J’ai pris connaissance des résultats CONT-Q et MCP-Q.
+Je valide ton diagnostic et le plan d’implémentation incrémental.
 
-1. Continuité conversationnelle
+1. Diagnostic HTTP 400
 
-Ne relance pas une nouvelle campagne identique.
+Effectue le test discriminant minimal préparé, en reproduisant exactement la configuration du POC qui fonctionnait.
 
-Lors d’AGENT-Q0, une invocation réelle avec délégation aux spécialistes avait réussi. Compare précisément cette invocation réussie avec le smoke test CONT-Q ayant retourné HTTP 400.
+J’autorise cette campagne ciblée exclusivement sur les ressources jetables dédiées identifiées : un Project, un Model, un Agent, une Product Key temporaire, une invocation synthétique et leur nettoyage après vérification.
 
-Analyse notamment :
+Capture le diagnostic HTTP exact de manière sécurisée, sans divulguer de credentials.
 
-* Les configurations des modèles et Agents.
-* Les payloads d’invocation et endpoints utilisés.
-* Les permissions et scopes des Product Keys.
-* Le contrat router et les éventuels délais de disponibilité après publication.
-* Le diagnostic HTTP 400 exact, sans exposer de secrets.
-* Le fonctionnement des Agents actuellement opérationnels dans Engineering Companion.
+Si le test réussit, identifie ensuite précisément l’impact du model_id, de max_tokens et de temperature. Ne transforme pas les valeurs spécifiques au POC en paramètres obligatoires pour tous les modèles sans justification.
 
-Identifie la cause réelle ou prépare un test discriminant minimal. Ne conclus pas à une incompatibilité de continuité puisque la première invocation échoue déjà.
+Si le problème persiste, documente-le sans recommencer une campagne complète.
 
-2. MCP
+2. Implémentation AGENT-1/2
 
-L’absence de X-LMC-Project-ID correspond à une évolution que nous avions déjà identifiée dans notre roadmap.
+Nous avons suffisamment d’éléments pour commencer l’implémentation.
 
-Analyse précisément les modifications nécessaires pour transmettre le LMC Project ID et l’identité utilisateur depuis Engineering Companion jusqu’aux spécialistes et aux serveurs MCP.
+Implémente maintenant, dans un nouveau workspace cumulatif isolé, toute la tranche Agents indépendante des blocages runtime :
 
-Distingue les modifications nécessaires dans :
+* Persistance et mappings Agents/versions.
+* Deux spécialistes personnels sous clés stables et un orchestrateur personnel par utilisateur/projet.
+* Versions publiées de l’orchestrateur par modèle autorisé.
+* Injection directe des trois Markdown.
+* CREATE/UPDATE/REUSE.
+* Snapshot durable et résolution des modèles effectivement appliqués.
+* Cinquième Child Workflow AGENTS après Models.
+* Réutilisation du Worker, de la Task Queue Project et du Dispatcher existants.
+* Mécanismes existants d’idempotence, concurrence et récupération.
+* Resolver runtime structurel et statuts explicites de continuité.
 
-* Le backend Engineering Companion.
-* La configuration Orq.
-* Le LMC/BFF.
-* Les serveurs MCP Jira/GitLab.
+Conserve les gates d’activation réelle fermées et executionQualified=false.
 
-Vérifie également la route BFF attendue et les conditions réelles d’isolation Jira/GitLab.
+Ne modifie pas le comportement actuel d’Engineering Companion tant que le nouveau runtime n’est pas qualifié.
 
-Réutilise les mécanismes existants de gestion des credentials Vault. Ne reconstruis pas les connecteurs.
+3. MCP
 
-3. Suite du chantier
+Je valide le principe de propagation du LMC Project ID et de l’identité utilisateur.
 
-Le contrat CRUD, la publication des versions et la délégation des Agents sont déjà qualifiés.
+Conserve les credentials personnels Vault et les connecteurs existants. Documente les modifications précises nécessaires au BFF et à la configuration Orq.
 
-Identifie les parties d’AGENT-1/2 qui peuvent être implémentées indépendamment de ces deux blocages, afin de ne pas retarder inutilement le provisioning des Agents.
+L’isolation Jira/GitLab et la propagation complète du contexte restent des critères bloquants avant activation réelle.
 
-Je souhaite avancer sur l’implémentation tout en conservant la continuité conversationnelle et l’isolation MCP comme critères bloquants de la qualification runtime finale.
+Ne modifie pas encore les serveurs MCP ni la configuration Orq partagée.
 
-Pour l’instant, diagnostic et plan d’action concret uniquement. Aucune nouvelle campagne complète, aucune mutation distante, aucune modification d’infrastructure ou déploiement.
+4. Règles
 
-Actualise la documentation et la mémoire projet. Retour concis en français.
+Regroupe AGENT-1 et AGENT-2 dans une seule tranche verticale cohérente.
+
+Effectue les tests ciblés nécessaires avec des gateways et Activities fake, sans relancer les campagnes précédentes.
+
+Aucune mutation distante en dehors du test discriminant explicitement autorisé. Aucune opération Git, modification d’infrastructure ou déploiement préproduction.
+
+Préserve MOD-Q3 et toutes les preuves AGENT-Q0.
+
+Actualise la documentation et la mémoire projet, puis présente les résultats de l’implémentation et les blocages restant à lever avant AGENT-Q.
