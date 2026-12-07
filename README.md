@@ -1,26 +1,33 @@
-Information supplémentaire : j’ai vérifié la configuration actuelle du MCP dans Orq Studio.
+J’ai effectué la modification dans Orq Studio : le header X-LMC-Project-ID avec la valeur {{lmc_project_id}} est désormais ajouté à la configuration MCP.
 
-Le serveur mcp-test utilise :
+J’ai également confirmé l’URL actuelle d’Engineering Companion en préproduction :
 
-* Type : HTTP
-* URL : http://lea-alm-mcp-service.lea-alm-mcp/mcp
-* Authentication : Static Headers
-* Authorization : Bearer {{access_token}}
+https://agent.lea.pp.cloud.thales/eng-comp-chat
 
-L’interface permet directement d’ajouter un nouveau header. Je peux donc ajouter manuellement :
+La valeur candidate de MCP_LMC_API_BASE_URL est donc :
 
-X-LMC-Project-ID : {{lmc_project_id}}
+https://agent.lea.pp.cloud.thales/eng-comp-chat/api/mcp
 
-Vérifie qu’il s’agit bien de la configuration attendue et indique-moi les éventuelles modifications supplémentaires nécessaires au niveau des Agents et de la propagation des variables via call_sub_agent.
+Cependant, avant de considérer cette configuration comme valide, je souhaite que tu vérifies un point fondamental : la route API dont dépend le MCP existe-t-elle réellement dans la version actuellement déployée ?
 
-Concernant MCP_LMC_API_BASE_URL, retrouve sa valeur exacte, son origine et l’endroit où elle doit être configurée. Vérifie l’accessibilité de la route BFF depuis le MCP préproduction, sachant que notre LMC modifié reste local.
+Vérifie précisément :
 
-Nous acceptons une interruption temporaire du MCP préproduction pendant notre fenêtre de test nocturne, à condition de disposer d’un rollback fiable.
+* Dans quel repository et fichier est implémentée la route /api/mcp/projects/{projectId}/backends.
+* Si elle existait avant nos travaux d’intégration ou si elle a été ajoutée pendant nos modifications locales.
+* Si elle est disponible dans la version actuellement déployée en préproduction.
+* Si son contrat correspond exactement aux attentes du MCP modifié.
+* Comment le BFF préproduction pourrait accéder aux projets et configurations de notre LMC local.
 
-L’isolation fine Jira par projet est reportée. Notre priorité actuelle est l’isolation GitLab, tout en conservant les protections Jira existantes.
+Si cette route n’existe pas encore en préproduction, identifie la solution la plus simple pour qualifier notre intégration sans déployer prématurément l’ensemble du nouveau LMC.
 
-Les fichiers de déploiement doivent rester inchangés. Le push sur main déclenche automatiquement le déploiement et je réaliserai personnellement les opérations Git.
+Vérifie également où MCP_LMC_API_BASE_URL doit être configurée et comment elle sera injectée lors du déploiement automatique du MCP.
 
-Ne relance pas les tests déjà réussis. Avance de manière autonome et indique-moi précisément les dernières actions nécessaires avant mon push.
+Effectue toi-même toutes les vérifications accessibles en lecture seule. Si des commandes kubectl sont nécessaires, donne-moi les commandes exactes à exécuter depuis mon DevEnv.
 
-Aucune modification distante ou infrastructure de ta propre initiative.
+Concernant Orq, il reste uniquement à qualifier la propagation effective de access_token et lmc_project_id via call_sub_agent.
+
+L’isolation fine Jira reste reportée. Notre priorité est GitLab.
+
+Ne relance pas les 280 tests déjà réussis. Aucun changement Git, infrastructure ou déploiement de ta part.
+
+Identifie les derniers blocages réels et guide-moi concrètement jusqu’au push MCP, avec une procédure de rollback prête.
