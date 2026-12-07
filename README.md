@@ -1,36 +1,41 @@
-Je valide l’analyse et les orientations proposées.
+Je valide les deux protocoles de qualification.
 
-Concernant la continuité conversationnelle, conserve les mécanismes existants d’Engineering Companion : previous_response_id lorsque le binding est identique et replay de l’historique local lorsqu’il change.
+CONT-Q
 
-Aucun nouveau système de mémoire conversationnelle. Conserve les limites actuelles pour cette phase, mais distingue explicitement replay complet, replay tronqué et continuité bloquée.
+J’autorise l’exécution complète de la campagne A1 à A4 telle que documentée, exclusivement sur les ressources de test dédiées :
 
-Procède à la qualification ciblée préparée avec des clés Agents inédites, sans DELETE/RECREATE pendant les tests : même version, changement de version, changement de modèle, retour au modèle initial et replay depuis le store BFF.
+* Preflight.
+* Création du Project, des deux Models, de la Product Key temporaire et de l’Agent de test.
+* Publication des trois versions.
+* Invocations synthétiques et qualification de la continuité conversationnelle.
+* Nettoyage des ressources créées exclusivement pour cette campagne, après vérification de leur ownership et de leurs dépendances.
 
-Ne modifie aucune ressource Mock existante.
+Aucun DELETE/RECREATE intermédiaire ni modification des ressources Mock existantes.
 
-Concernant les MCP, je valide la conservation des credentials personnels existants et l’utilisation du LMC comme autorité concernant le projet, les URLs et les périmètres autorisés.
+MCP-Q
 
-Ne donne pas aux MCP un accès supplémentaire aux secrets projet Vault et ne réimplémente pas les connecteurs existants.
+J’autorise conditionnellement la campagne B0 à B3 telle que documentée.
 
-Qualifie le protocole préparé, notamment :
+Commence par B0 en lecture seule. Si la topologie déployée ne permet pas de prouver la propagation de l’identité utilisateur et du LMC Project ID, arrête cette campagne et explique le blocage.
 
-* Propagation de l’identité utilisateur et du LMC Project ID jusqu’aux MCP.
-* Résolution dynamique des credentials.
-* Isolation entre utilisateurs et projets.
-* Application deny-by-default de allowed_url_paths.
-* Cas négatifs et révocation des autorisations.
-* Absence de divulgation des secrets.
+Si B0 passe, poursuis avec les ressources exclusivement dédiées aux tests et les appels métier read-only, après identification des cibles et credentials de test autorisés.
 
-Clarifie particulièrement la différence entre le filtrage GitLab par chemin et l’autorisation Jira au niveau de l’instance. Indique si cette dernière satisfait réellement notre exigence d’isolation projet.
+Ne modifie aucun connecteur, PAT ou secret existant. Les créations, rotations et suppressions sont limitées aux ressources exclusivement dédiées à MCP-Q.
 
-Utilise uniquement des ressources et credentials de test dédiés pour les éventuels scénarios de rotation ou suppression.
+Concernant Jira, vérifie et documente précisément la limitation de l’autorisation au niveau de l’instance. Ne considère pas l’isolation projet comme validée si elle repose uniquement sur un PAT disposant d’un périmètre plus large.
 
-Ne relance pas les qualifications déjà réussies.
+Règles générales
 
-Présente-moi les autorisations nécessaires pour exécuter ces deux qualifications réelles, en les regroupant par campagne cohérente afin d’éviter les interruptions inutiles.
+Les deux campagnes sont indépendantes : un blocage MCP ne doit pas empêcher la qualification de la continuité conversationnelle.
 
-Aucune modification de code applicatif, Git, infrastructure ou connecteurs pour l’instant.
+Effectue toutes les opérations accessibles de manière autonome. Sollicite-moi uniquement pour les credentials à saisir de manière sécurisée, les interventions manuelles indispensables ou les véritables blocages.
 
-L’objectif est de clôturer AGENT-Q0 puis de passer directement à l’implémentation intégrée AGENT-1/2.
+Ne divulgue aucun secret dans les diagnostics, logs ou rapports.
 
-Actualise la documentation et la mémoire projet.
+Aucun retry automatique après une mutation au résultat ambigu.
+
+Aucune modification de code applicatif, de connecteurs, Git ou infrastructure. Aucun déploiement préproduction.
+
+Ne commence pas encore AGENT-1/2.
+
+Actualise la documentation et la mémoire projet, puis présente les résultats des deux campagnes.
