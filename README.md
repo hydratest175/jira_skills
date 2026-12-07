@@ -1,41 +1,47 @@
-Je valide les deux protocoles de qualification.
+J’ai pris connaissance des résultats CONT-Q et MCP-Q.
 
-CONT-Q
+1. Continuité conversationnelle
 
-J’autorise l’exécution complète de la campagne A1 à A4 telle que documentée, exclusivement sur les ressources de test dédiées :
+Ne relance pas une nouvelle campagne identique.
 
-* Preflight.
-* Création du Project, des deux Models, de la Product Key temporaire et de l’Agent de test.
-* Publication des trois versions.
-* Invocations synthétiques et qualification de la continuité conversationnelle.
-* Nettoyage des ressources créées exclusivement pour cette campagne, après vérification de leur ownership et de leurs dépendances.
+Lors d’AGENT-Q0, une invocation réelle avec délégation aux spécialistes avait réussi. Compare précisément cette invocation réussie avec le smoke test CONT-Q ayant retourné HTTP 400.
 
-Aucun DELETE/RECREATE intermédiaire ni modification des ressources Mock existantes.
+Analyse notamment :
 
-MCP-Q
+* Les configurations des modèles et Agents.
+* Les payloads d’invocation et endpoints utilisés.
+* Les permissions et scopes des Product Keys.
+* Le contrat router et les éventuels délais de disponibilité après publication.
+* Le diagnostic HTTP 400 exact, sans exposer de secrets.
+* Le fonctionnement des Agents actuellement opérationnels dans Engineering Companion.
 
-J’autorise conditionnellement la campagne B0 à B3 telle que documentée.
+Identifie la cause réelle ou prépare un test discriminant minimal. Ne conclus pas à une incompatibilité de continuité puisque la première invocation échoue déjà.
 
-Commence par B0 en lecture seule. Si la topologie déployée ne permet pas de prouver la propagation de l’identité utilisateur et du LMC Project ID, arrête cette campagne et explique le blocage.
+2. MCP
 
-Si B0 passe, poursuis avec les ressources exclusivement dédiées aux tests et les appels métier read-only, après identification des cibles et credentials de test autorisés.
+L’absence de X-LMC-Project-ID correspond à une évolution que nous avions déjà identifiée dans notre roadmap.
 
-Ne modifie aucun connecteur, PAT ou secret existant. Les créations, rotations et suppressions sont limitées aux ressources exclusivement dédiées à MCP-Q.
+Analyse précisément les modifications nécessaires pour transmettre le LMC Project ID et l’identité utilisateur depuis Engineering Companion jusqu’aux spécialistes et aux serveurs MCP.
 
-Concernant Jira, vérifie et documente précisément la limitation de l’autorisation au niveau de l’instance. Ne considère pas l’isolation projet comme validée si elle repose uniquement sur un PAT disposant d’un périmètre plus large.
+Distingue les modifications nécessaires dans :
 
-Règles générales
+* Le backend Engineering Companion.
+* La configuration Orq.
+* Le LMC/BFF.
+* Les serveurs MCP Jira/GitLab.
 
-Les deux campagnes sont indépendantes : un blocage MCP ne doit pas empêcher la qualification de la continuité conversationnelle.
+Vérifie également la route BFF attendue et les conditions réelles d’isolation Jira/GitLab.
 
-Effectue toutes les opérations accessibles de manière autonome. Sollicite-moi uniquement pour les credentials à saisir de manière sécurisée, les interventions manuelles indispensables ou les véritables blocages.
+Réutilise les mécanismes existants de gestion des credentials Vault. Ne reconstruis pas les connecteurs.
 
-Ne divulgue aucun secret dans les diagnostics, logs ou rapports.
+3. Suite du chantier
 
-Aucun retry automatique après une mutation au résultat ambigu.
+Le contrat CRUD, la publication des versions et la délégation des Agents sont déjà qualifiés.
 
-Aucune modification de code applicatif, de connecteurs, Git ou infrastructure. Aucun déploiement préproduction.
+Identifie les parties d’AGENT-1/2 qui peuvent être implémentées indépendamment de ces deux blocages, afin de ne pas retarder inutilement le provisioning des Agents.
 
-Ne commence pas encore AGENT-1/2.
+Je souhaite avancer sur l’implémentation tout en conservant la continuité conversationnelle et l’isolation MCP comme critères bloquants de la qualification runtime finale.
 
-Actualise la documentation et la mémoire projet, puis présente les résultats des deux campagnes.
+Pour l’instant, diagnostic et plan d’action concret uniquement. Aucune nouvelle campagne complète, aucune mutation distante, aucune modification d’infrastructure ou déploiement.
+
+Actualise la documentation et la mémoire projet. Retour concis en français.
