@@ -1,20 +1,31 @@
-Je valide la correction et les résultats des tests ciblés.
+Je valide MOD-Q3. Nous allons désormais clôturer le chantier Models et passer aux Prompts.
 
-Passons directement à MOD-Q3.
+Avant cela, confirme dans le rapport final la couverture des critères Draft/Publish, de la restauration des brouillons et de la nouvelle hiérarchie Vault. Distingue clairement les éléments qualifiés réellement de ceux uniquement couverts par des tests locaux.
 
-Avant de commencer, indique-moi précisément les ressources résiduelles de MOD-Q2 que je dois supprimer manuellement dans Orq et Vault, notamment le modèle candidat désormais identifié. Vérifie ensuite leur absence via les API.
+Fige la baseline lcc-models-list-equivalence-correction et préserve toutes les preuves MOD-Q3.
 
-Réutilise l’environnement MOD-Q3 déjà préparé et notre procédure habituelle de qualification depuis l’interface du vrai LMC.
+Commence ensuite le chantier Prompts dans un nouveau workspace cumulatif isolé.
 
-Effectue toutes les préparations accessibles de manière autonome et sollicite-moi uniquement pour les interventions nécessaires.
+Analyse précisément le fonctionnement du Mock LMC :
 
-Ne relance pas les campagnes de tests précédentes.
+* Les trois prompts partagés par projet, leur contenu, leur origine et leur rôle.
+* Leur création, leur mise à jour et leur organisation dans Orq.
+* Leur référencement futur par les Agents.
+* Le contrat API/SDK Orq correspondant.
+* Les mécanismes de persistance et de mapping nécessaires dans le vrai LMC.
 
-Par ailleurs, ajoute deux exigences à la roadmap et à la mémoire projet, dans une phase de finition UX avant la qualification globale :
+Propose une intégration fidèle au Mock, avec CREATE/UPDATE/REUSE lorsque le contrat Orq le permet, sans recréation systématique.
 
-* Supprimer la mention « Optional » du champ API Key dans le formulaire Models. Le credential est obligatoire pour provisionner un nouveau modèle, mais la sauvegarde d’un brouillon incomplet reste autorisée.
-* Reproduire le suivi dynamique du provisioning du Mock LMC : chargement, actualisation automatique des statuts et validation visuelle progressive de chaque étape, sans devoir cliquer manuellement sur Refresh status. Utiliser les véritables états du Parent et des Children Temporal.
+Intègre cette réflexion dans notre architecture Parent/Child existante, après Models, en privilégiant la réutilisation des Workers, Task Queues et mécanismes existants.
 
-Ne développe pas ces deux améliorations maintenant.
+Prends en compte notre exigence Draft/Publish lorsqu’elle est applicable. Ne crée pas d’interface de configuration supplémentaire si le besoin métier ne le justifie pas.
 
-Concentrons-nous exclusivement sur la réussite de MOD-Q3, avec les autorisations habituelles avant les mutations distantes.
+Je souhaite une architecture simple, sans sur-ingénierie.
+
+Présente-moi les résultats de ton analyse, les éventuels arbitrages et un plan d’implémentation en quelques étapes cohérentes.
+
+Ne commence pas encore l’implémentation ni les mutations réelles.
+
+Ne modifie pas les composants déjà qualifiés. Ne commence pas Agents, Connectors ou Skills/EAL.
+
+Actualise la documentation et la mémoire projet.
