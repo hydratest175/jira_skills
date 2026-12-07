@@ -1,22 +1,17 @@
-Je valide la préparation MOD-Q ainsi que l’ajout du chantier Configuration Draft/Publish Boundary après MOD-Q et avant Prompts.
+Lors d’ORCH-Q, SDA était hors périmètre de qualification. Vérifie si son échec bloque réellement le provisioning Orq ou si nous pouvons poursuivre MOD-Q indépendamment, comme précédemment.
 
-Concernant MOD-Q, réalise toi-même toutes les actions préparatoires locales qui sont techniquement accessibles depuis le Dev Container :
+Si SDA ne constitue pas un blocage technique, documente cette limitation et ne lance aucun Repair SDA.
 
-* Réutilisation sécurisée du .env habituel, sans afficher ses valeurs et sans réutiliser de credentials compromis.
-* Génération et conservation sécurisée de la clé HMAC stable pour cette campagne.
-* Configuration des bases isolées et de Redis, après vérification de leur isolation.
-* Initialisation du schéma et des relations SpiceDB minimales sur la base isolée.
-* Régénération de la configuration runtime.
-* Préparation du lancement habituel du LMC.
+Poursuivons maintenant MOD-Q depuis le projet LMC déjà créé.
 
-Ne modifie pas les bases, secrets ou configurations des environnements existants.
+Guide-moi pour :
 
-Tu peux effectuer les vérifications locales nécessaires sans me solliciter. Demande-moi uniquement les interventions réellement impossibles depuis ton environnement, notamment le tunnel Temporal, les authentifications et la saisie sécurisée du credential fournisseur.
+* Enregistrer le credential fournisseur dans Vault via le mécanisme prévu.
+* Configurer le modèle depuis l’onglet Models.
+* Vérifier la persistance PostgreSQL et Vault.
+* Préparer le démarrage du runtime Temporal.
+* Effectuer le preflight Orq puis le provisioning réel après autorisation explicite.
 
-Conserve les gates fermées pour le secret PUT, les appels Orq, le runtime de provisioning et APPLY jusqu’à autorisation explicite.
+Effectue toi-même toutes les vérifications accessibles et sollicite-moi uniquement pour les interventions nécessaires.
 
-Notre objectif MOD-Q reste une qualification nominale depuis l’interface du vrai LMC : Project → Identity → Budget → Models, avec vérification des mappings, de l’idempotence, du stockage Vault et de l’absence de doublons.
-
-Ne commence pas encore le chantier Draft/Publish ni les Agents. Ne relance pas les campagnes de tests déjà réalisées.
-
-Prépare tout ce qui peut l’être et indique-moi précisément les seules actions qui nécessitent mon intervention.
+Aucune modification de code, aucune nouvelle campagne de tests, aucun changement d’infrastructure. Ne recommence pas la préparation déjà réalisée.
