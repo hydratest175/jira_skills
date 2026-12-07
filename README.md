@@ -1,15 +1,27 @@
-Décision finale : nous conservons l’architecture actuelle avec Vault pour le stockage persistant des credentials fournisseur. Nous considérons que les avantages justifient ce choix.
+Je valide la correction Vault/PostgreSQL. Le workspace lcc-models-mod-1-vault-consistency devient notre nouvelle référence cumulative.
 
-Corrige maintenant le défaut de cohérence Vault/PostgreSQL identifié dans MOD-1.
+Prépare maintenant MOD-Q :
 
-Privilégie une intention durable dans PostgreSQL avant l’écriture Vault, une identification fiable de l’ownership du secret et une reprise idempotente après interruption.
+* Configuration sécurisée et persistante de la clé HMAC, en réutilisant nos mécanismes existants.
+* Vérification des permissions Vault nécessaires.
+* Réutilisation de notre configuration habituelle de lancement LMC.
+* Préparation d’une base isolée et d’un alias neuf pour la qualification réelle.
+* Utilisation du runtime existant et de Temporal préproduction via le tunnel habituel.
 
-Réutilise autant que possible les mécanismes Vault existants dans le LMC, sans modifier le fonctionnement des connecteurs Jira et GitLab.
+Par ailleurs, nouvelle exigence fonctionnelle transverse à l’ensemble du provisioning Orq dans le LMC :
 
-Je souhaite une correction simple et ciblée. Aucun nouveau Worker, Workflow, Dispatcher ou service indépendant de réconciliation, sauf nécessité technique démontrée.
+Le Project Manager doit pouvoir enregistrer une configuration même incomplète, quitter le LMC et revenir plusieurs jours après en retrouvant toutes les informations précédemment renseignées.
 
-Travaille dans un nouveau workspace cumulatif isolé. Effectue les tests ciblés nécessaires, notamment les interruptions entre les écritures Vault et PostgreSQL, la concurrence et la reprise.
+La sauvegarde doit être indépendante du provisioning. Les champs obligatoires manquants doivent bloquer le provisioning, mais pas l’enregistrement d’un brouillon.
 
-Aucune modification de secrets réels, aucun provisioning réel, aucune modification d’infrastructure.
+Les credentials doivent être conservés dans Vault sans jamais être réexposés dans l’interface. Les modifications non provisionnées ne doivent pas affecter les ressources déjà actives.
 
-Actualise la documentation et la mémoire projet, puis prépare MOD-Q.
+Vérifie si ce fonctionnement existe déjà côté frontend et backend, notamment pour Budgets et Models.
+
+Si ce n’est pas entièrement implémenté, documente précisément les éléments manquants et ajoute un chantier dédié à la roadmap après MOD-Q et avant Prompts. Cette exigence devra également être prise en compte dans les futurs chantiers.
+
+Ne développe pas encore cette fonctionnalité.
+
+Ne relance pas les campagnes de tests déjà réalisées. Aucun provisioning réel ni modification d’infrastructure sans autorisation.
+
+Actualise la mémoire projet et indique-moi les éventuelles actions manuelles nécessaires pour démarrer MOD-Q.
