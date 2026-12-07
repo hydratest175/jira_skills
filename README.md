@@ -1,25 +1,18 @@
-Petite correction concernant la convention Vault : je ne veux pas de dossiers intermédiaires projects et models.
+Je valide la nouvelle hiérarchie Vault et les résultats des tests ciblés.
 
-Le chemin exact souhaité est :
+Nous allons maintenant passer à MOD-Q2.
 
-uc/lmc_models_credentials/<project_uuid>/<model_uuid>/api_key
+Concernant les derniers points :
 
-Lorsque j’ouvre lmc_models_credentials, je dois directement retrouver les UUID des projets. Lorsque j’ouvre un projet, je dois directement retrouver les UUID de ses modèles. Lorsque j’ouvre un modèle, je retrouve son secret api_key.
+• Pour les Identities invérifiables avec la Management Key (403), reprends le mécanisme de vérification déjà qualifié lors des précédentes campagnes avec les permissions appropriées. Si une clé temporaire réelle est nécessaire, demande mon autorisation avant sa création.
+• Les deux Projects Routing Rules résiduels ne doivent pas bloquer MOD-Q2 s’ils sont indépendants de notre campagne.
 
-Conserve le mount Vault existant.
+Une fois ces prérequis levés, reprends directement la qualification MOD-Q2 selon le plan validé, depuis l’interface du vrai LMC.
 
-Implémente cette convention dans un nouveau workspace cumulatif isolé depuis lcc-models-draft-direct-credentials.
+Je veux notamment tester les brouillons incomplets, leur restauration, la saisie directe de l’API Key, la nouvelle hiérarchie Vault, le provisioning global, l’idempotence et l’UPDATE d’un modèle avec conservation du refId.
 
-Adapte la création, la lecture, l’ownership, la réconciliation et le référencement des secrets. Préserve toutes les garanties Vault/PostgreSQL existantes et vérifie les permissions sur ce nouveau chemin.
+Réutilise l’environnement isolé déjà préparé. Ne recommence pas sa préparation et ne relance pas les campagnes de tests déjà réalisées.
 
-Ne modifie pas les connecteurs Jira/GitLab.
+Sois autonome pour les vérifications accessibles et guide-moi uniquement pour les interventions manuelles nécessaires.
 
-Effectue uniquement les tests ciblés nécessaires.
-
-Vérifie également en lecture seule l’absence des anciennes ressources Orq après mon nettoyage manuel.
-
-Prépare ensuite MOD-Q2 sur une nouvelle base isolée, en conservant notre procédure habituelle de lancement. Effectue toi-même toutes les préparations accessibles et sollicite-moi uniquement lorsque nécessaire.
-
-Aucune mutation distante ni provisioning réel sans mon autorisation.
-
-Actualise la documentation et la mémoire projet.
+Aucune mutation distante sans autorisation explicite.
