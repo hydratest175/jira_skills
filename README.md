@@ -1,27 +1,69 @@
-Je valide les travaux locaux, le cycle de vie des Product Keys, les modifications BFF et la qualification PostgreSQL 0019.
+Je valide CONT-Q. Nous passons maintenant à l’implémentation et à la qualification MCP.
 
-Concentrons-nous maintenant sur les qualifications réelles restantes.
+La dernière version du repository MCP est disponible dans :
 
-Commence par le smoke test avec le message utilisateur naturel proposé : « Hello, how are you today? ».
+/workspace/LEA_Workspace/use-case-engineering-companion/lea-alm-mcp
 
-Utilise une ressource de test dédiée, conserve le Guardrail actif et les protections existantes.
+Tu es autorisé à modifier ce repository.
 
-Si cette invocation réussit, poursuis CONT-Q avec des échanges naturels permettant de vérifier :
+1. Implémentation
 
-* La continuité sur une même version.
-* Le changement de version.
-* Le changement de modèle.
-* Le retour au modèle initial.
-* Le replay de l’historique BFF.
+Reprends la mémoire projet et les analyses MCP précédentes.
 
-Si le message naturel est également bloqué, arrête la campagne et collecte le diagnostic expurgé nécessaire à une investigation avec Orq. Ne multiplie pas les tentatives et ne contourne aucune protection.
+Inspecte le code existant et implémente les modifications réellement nécessaires pour garantir :
 
-Prépare également la prochaine qualification MCP avec les modifications BFF désormais implémentées. Identifie les changements de configuration Orq encore nécessaires pour transmettre le LMC Project ID jusqu’aux spécialistes et MCP.
+* La réception et la validation du LMC Project ID.
+* La propagation de l’identité utilisateur.
+* La résolution dynamique des credentials personnels depuis Vault.
+* La vérification des autorisations utilisateur/projet.
+* La récupération des connecteurs et périmètres autorisés depuis le LMC.
+* L’isolation effective des ressources Jira et GitLab.
+* Le refus des accès non autorisés.
 
-Réutilise les protocoles et mécanismes déjà préparés.
+Réutilise au maximum les mécanismes existants. Ne réimplémente pas ce qui fonctionne déjà.
 
-Ne relance aucun test local déjà réussi. Ne développe pas de nouvelle fonctionnalité à ce stade.
+Préserve impérativement le fonctionnement d’Engineering Companion actuellement en préproduction, sans introduire de contournement des contrôles d’autorisation du nouveau runtime.
 
-Sollicite-moi uniquement pour les credentials, les autorisations de mutations réelles et les interventions manuelles indispensables.
+2. Tests locaux et non-régression
+
+Effectue le maximum de tests avant le déploiement :
+
+* Exécution de la suite de tests existante du repository MCP.
+* Tests ciblés des nouvelles modifications.
+* Tests d’intégration avec lancement local du serveur MCP si possible.
+* Tests de propagation du Project ID et de l’identité utilisateur.
+* Tests d’isolation entre utilisateurs et projets.
+* Tests des accès autorisés et non autorisés.
+* Non-régression des outils Jira/GitLab.
+* Vérification de l’absence de fuite de credentials.
+* Validation du build Docker et des contrôles CI applicables localement.
+
+Tu peux utiliser Docker et des services simulés isolés pour effectuer ces qualifications.
+
+Identifie clairement les éléments qui ne peuvent pas être qualifiés localement, notamment la propagation réelle des variables depuis Orq et l’accessibilité du LMC/BFF depuis le MCP préproduction.
+
+3. Déploiement
+
+Le déploiement MCP en préproduction est automatique lors d’un push sur main dans GitLab. Je réaliserai moi-même les opérations Git.
+
+Conserve une copie locale du code initial et vérifie que nos modifications restent facilement réversibles par un revert Git.
+
+Ne réalise aucune opération Git, aucun push et aucun déploiement.
+
+4. Résultat attendu
+
+Je souhaite obtenir une version MCP prête à être poussée en préproduction, avec un niveau élevé de confiance grâce aux tests locaux.
+
+Présente-moi à la fin :
+
+* Les modifications effectuées et leur justification.
+* Les résultats des tests et de la non-régression.
+* Les éventuels risques ou limitations résiduels.
+* Les modifications de configuration Orq nécessaires.
+* Les tests réels à effectuer immédiatement après mon push.
+
+Sois autonome sur l’implémentation et les tests. Sollicite-moi uniquement en cas de véritable blocage ou d’arbitrage nécessaire.
+
+Ne déploie pas le LMC, ne modifie pas l’infrastructure et ne relance pas les qualifications précédentes.
 
 Actualise la documentation et la mémoire projet.
