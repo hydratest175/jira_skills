@@ -1,54 +1,119 @@
-Informations importantes qui nécessitent de compléter tes recherches avant de conclure à l’absence de la route BFF en préproduction.
+Je valide la cartographie et le principe de réutilisation du LMC préproduction historique, sans déployer notre nouvelle intégration LMC.
 
-1. Repositories Engineering Companion
+J’ai exécuté depuis mon DevEnv :
 
-Il existe actuellement deux versions d’Engineering Companion déployées en préproduction :
+* kubectl config current-context
+* kubectl get httproute -A
+* kubectl get deployment -A
 
-* L’ancienne version, dont l’URL ne contient pas le sous-domaine agent, avec des repositories frontend et backend distincts.
-* La nouvelle version utilisant Orq, accessible via le sous-domaine agent.
+Informations confirmées sur le cluster préproduction
 
-Le repository UI de cette nouvelle version se trouve directement à la racine de /workspace/LEA_Workspace, probablement sous un nom proche de engineering-companion-ui.
+Nouvel Engineering Companion utilisant Orq :
 
-Je ne suis pas certain que tu aies inspecté le bon repository. Recherche dans l’ensemble du workspace les repositories Engineering Companion pertinents, y compris les éventuels backends séparés.
+* Namespace : wip-eng-comp-chat
+* HTTPRoute : wip-eng-comp-chat-route
+* Deployment : wip-eng-comp-chat
+* Deployment OAuth2 : wip-eng-comp-chat-oauth2-proxy
+* Deployment Worker : wip-eng-comp-chat-temporal-worker
+* Host : agent.lea.pp.cloud.thales
+* URL navigateur : /eng-comp-chat
 
-Identifie précisément :
+Ancien Engineering Companion :
 
-* Quel repository correspond à chaque version.
-* Quel code est responsable du frontend, du backend et du BFF de chaque version.
-* Si le backend de la nouvelle version est intégré au repository Next.js ou séparé.
-* Les routes API existantes permettant de récupérer les connecteurs, URLs et périmètres autorisés d’un projet LMC.
-* Si une route équivalente à celle que nous avons ajoutée existe déjà, éventuellement sous un autre chemin ou contrat.
+* Namespace UI : eng-comp-chat
+* Deployment UI : eng-comp-chat
+* HTTPRoute : eng-comp-chat-route
+* Namespace backend : eng-companion
+* Deployment backend : eng-companion
 
-Ne limite pas tes recherches au repository use-case-engineering-companion/engineering-companion-ui.
+MCP :
 
-2. LMC préproduction
+* Namespace : lea-alm-mcp
+* Deployment : lea-alm-mcp
 
-Le LMC est déjà déployé en préproduction dans sa version historique, sans nos modifications locales de provisioning Orq.
+LMC historique :
 
-Analyse les communications existantes entre Engineering Companion, LMC, SDA, Vault et MCP dans cet environnement.
+* Namespace : lmc
+* Deployment : lmc
+* HTTPRoute : lmc-route
 
-Vérifie si nous pouvons réutiliser les API existantes du LMC préproduction pour qualifier l’isolation GitLab et la transmission du Project ID, indépendamment de notre nouveau LMC local.
+Ces déploiements sont présents et leurs replicas applicatifs principaux sont disponibles.
 
-Je souhaite éviter de devoir déployer notre intégration LMC complète uniquement pour tester le MCP.
+1. Identifier précisément le repository Engineering Companion déployé
 
-3. Architecture MCP
+Nous savons maintenant que le nouvel Engineering Companion correspond au namespace wip-eng-comp-chat.
 
-Challenge la nécessité de la nouvelle route BFF et de MCP_LMC_API_BASE_URL au regard de l’ensemble des repositories et mécanismes existants.
+Identifie le repository source exact en comparant les configurations CI/CD, les noms d’images et les manifests disponibles dans les différents repositories locaux.
 
-Si une solution équivalente existe déjà, privilégie sa réutilisation, sans affaiblir les contrôles d’autorisation.
+Si tu as besoin d’informations Kubernetes supplémentaires, donne-moi les commandes exactes à exécuter depuis mon DevEnv. Je te copierai directement les résultats.
 
-Si cette nouvelle route reste réellement nécessaire, explique pourquoi et identifie précisément le repository qui devra être modifié et éventuellement déployé.
+Limite les commandes aux composants concernés et évite toute exposition de secrets.
 
-Pour rappel, j’ai déjà ajouté le header X-LMC-Project-ID dans Orq Studio.
+2. Modification ciblée du BFF
 
-4. Règles
+Une fois le repository réellement déployé identifié, tu es autorisé à implémenter localement les modifications strictement nécessaires :
 
-Effectue uniquement les recherches et vérifications en lecture seule pour l’instant.
+* Route MCP sécurisée permettant de récupérer les backends et périmètres autorisés d’un projet.
+* Propagation de l’identité utilisateur et du LMC Project ID vers Orq.
+* Réutilisation des API et mécanismes d’échange de token du LMC préproduction historique.
+* Compatibilité avec le nouveau MCP.
 
-Aucune modification de code, Git, infrastructure ou déploiement.
+Réutilise les modifications déjà implémentées et testées dans lcc-agents-integrated-foundation/engineering-companion-ui.
 
-Ne relance pas les tests précédents.
+Ne porte pas l’ensemble de notre intégration Models/Agents dans ce repository.
 
-Donne-moi une cartographie claire des composants existants, leurs repositories respectifs, leurs communications et la solution minimale recommandée pour poursuivre MCP-Q.
+Conserve une copie locale de référence avant modification.
 
-Actualise la mémoire projet avec ces nouvelles informations.
+3. Configuration MCP
+
+La valeur candidate de MCP_LMC_API_BASE_URL est :
+
+https://agent.lea.pp.cloud.thales/eng-comp-chat/api/mcp
+
+Vérifie le contrat exact de la route, son accessibilité depuis le MCP et le mécanisme permettant d’injecter cette variable dans le déploiement.
+
+Identifie la modification minimale nécessaire si cette variable n’est pas encore présente. Soumets-la à mon arbitrage avant de toucher aux configurations de déploiement.
+
+Le header suivant est déjà ajouté manuellement dans Orq Studio :
+
+X-LMC-Project-ID: {{lmc_project_id}}
+
+Il reste à qualifier l’héritage effectif de access_token et lmc_project_id via call_sub_agent.
+
+4. Tests et déploiement
+
+Effectue le maximum de tests locaux ciblés sur Engineering Companion et la compatibilité avec le LMC historique.
+
+Préserve impérativement les configurations existantes de déploiement : ports, services, images, Dockerfile, pipeline, manifests, URLs et commandes de lancement.
+
+Prépare la procédure de rollback pour Engineering Companion, le MCP et la configuration Orq.
+
+L’ordre envisagé est :
+
+1. Identifier et modifier le bon repository Engineering Companion.
+2. Qualifier localement les modifications.
+3. Déployer la modification ciblée d’Engineering Companion.
+4. Qualifier sa route BFF contre le LMC historique.
+5. Configurer MCP_LMC_API_BASE_URL.
+6. Déployer le MCP.
+7. Réaliser MCP-Q avec GitLab et un projet de test préproduction dédié.
+
+L’isolation fine Jira reste reportée. Conserve les protections existantes.
+
+Une interruption temporaire pendant notre fenêtre de test nocturne est acceptable, sous réserve d’un rollback fiable.
+
+5. Règles de travail
+
+Avance de manière autonome sur toutes les recherches, modifications applicatives et qualifications locales accessibles.
+
+Ne me sollicite que pour les commandes DevEnv indispensables, les véritables arbitrages ou les autorisations distantes.
+
+Je réaliserai personnellement toutes les opérations Git, les push et les déploiements.
+
+Aucune modification Kubernetes ou infrastructure de ta propre initiative. Aucun déploiement de notre nouveau LMC.
+
+Ne relance pas les 280 tests MCP déjà réussis, sauf si une nouvelle modification le justifie.
+
+Actualise la documentation et la mémoire projet.
+
+L’objectif est désormais d’avancer concrètement vers MCP-Q, et non de recommencer une nouvelle phase d’analyse générale.
