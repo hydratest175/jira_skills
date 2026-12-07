@@ -1,31 +1,39 @@
-Je valide MOD-Q3. Nous allons désormais clôturer le chantier Models et passer aux Prompts.
+Changement de décision architecturale : nous abandonnons entièrement le provisioning des ressources Prompts dans Orq.
 
-Avant cela, confirme dans le rapport final la couverture des critères Draft/Publish, de la restauration des brouillons et de la nouvelle hiérarchie Vault. Distingue clairement les éléments qualifiés réellement de ceux uniquement couverts par des tests locaux.
+Nous souhaitons conserver le fonctionnement effectif du Mock LMC : utiliser directement le contenu des fichiers Markdown lors du provisioning des Agents, dans leurs instructions et system_prompt selon le contrat Orq.
 
-Fige la baseline lcc-models-list-equivalence-correction et préserve toutes les preuves MOD-Q3.
+En conséquence :
 
-Commence ensuite le chantier Prompts dans un nouveau workspace cumulatif isolé.
+* Aucun provisioning de ressource Prompt dans Orq.
+* Aucun Child Workflow Prompts.
+* Aucune table, migration Alembic, gateway, API ou mapping dédié aux Prompts.
+* Aucun éditeur ou système de versionnement spécifique aux Prompts.
+* Conservation des trois Markdown centralement gouvernés : Engineering Companion, Jira Specialist et GitLab Specialist.
+* Le contenu utilisé doit être figé dans le snapshot de provisioning Agents afin de garantir une exécution déterministe et une reprise cohérente.
 
-Analyse précisément le fonctionnement du Mock LMC :
+Actualise la roadmap, les décisions architecturales et la mémoire projet. Archive l’analyse Prompts sans implémenter son plan.
 
-* Les trois prompts partagés par projet, leur contenu, leur origine et leur rôle.
-* Leur création, leur mise à jour et leur organisation dans Orq.
-* Leur référencement futur par les Agents.
-* Le contrat API/SDK Orq correspondant.
-* Les mécanismes de persistance et de mapping nécessaires dans le vrai LMC.
+Nous passons directement au chantier Agents depuis la baseline qualifiée MOD-Q3 : lcc-models-list-equivalence-correction.
 
-Propose une intégration fidèle au Mock, avec CREATE/UPDATE/REUSE lorsque le contrat Orq le permet, sans recréation systématique.
+Commence par analyser précisément l’implémentation du Mock LMC concernant :
 
-Intègre cette réflexion dans notre architecture Parent/Child existante, après Models, en privilégiant la réutilisation des Workers, Task Queues et mécanismes existants.
+* Les Agents spécialistes Jira et GitLab.
+* Les orchestrateurs personnels par utilisateur et par projet.
+* L’organisation des Agents dans les folders Orq.
+* Les versions d’orchestrateurs épinglées par modèle autorisé.
+* La sélection des modèles et la continuité conversationnelle.
+* Les relations entre orchestrateurs et spécialistes.
+* L’injection des instructions Markdown.
+* Le référencement et l’attachement des connecteurs existants.
+* Le CREATE/UPDATE/REUSE des Agents et la publication de leurs versions.
+* Les incohérences d’instructions et de noms d’outils déjà identifiées pendant l’analyse Prompts.
 
-Prends en compte notre exigence Draft/Publish lorsqu’elle est applicable. Ne crée pas d’interface de configuration supplémentaire si le besoin métier ne le justifie pas.
+Propose une architecture fidèle au Mock et compatible avec notre architecture Temporal Parent/Child, nos configurations Models appliquées et nos mécanismes existants d’autorisation, de persistance et d’idempotence.
 
-Je souhaite une architecture simple, sans sur-ingénierie.
+Privilégie la simplicité et la réutilisation de l’existant. Justifie chaque écart avec le Mock.
 
-Présente-moi les résultats de ton analyse, les éventuels arbitrages et un plan d’implémentation en quelques étapes cohérentes.
+Présente-moi les arbitrages nécessaires et un plan d’implémentation en quelques grandes étapes cohérentes.
 
-Ne commence pas encore l’implémentation ni les mutations réelles.
+Travaille dans un nouveau workspace cumulatif isolé. Analyse uniquement pour l’instant, sans implémentation ni mutation distante.
 
-Ne modifie pas les composants déjà qualifiés. Ne commence pas Agents, Connectors ou Skills/EAL.
-
-Actualise la documentation et la mémoire projet.
+Ne commence pas Skills/EAL. Ne modifie pas les connecteurs Jira/GitLab existants ni les composants déjà qualifiés.
