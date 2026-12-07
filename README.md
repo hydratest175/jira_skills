@@ -1,20 +1,27 @@
-Rectification : le problème Guardrail n’est pas encore résolu, mais j’ai identifié que c’est spécifiquement le Guardrail Prompt Injection qui bloque les invocations.
+Je valide les travaux locaux, le cycle de vie des Product Keys, les modifications BFF et la qualification PostgreSQL 0019.
 
-Avant toute nouvelle investigation, donne-moi :
+Concentrons-nous maintenant sur les qualifications réelles restantes.
 
-* Le contenu exact des messages utilisateur envoyés lors des différents tests échoués.
-* Les instructions et system_prompt de l’Agent de test.
-* Le payload d’invocation expurgé de tout credential.
-* Le message utilisé lors de l’invocation AGENT-Q0 qui avait réussi.
+Commence par le smoke test avec le message utilisateur naturel proposé : « Hello, how are you today? ».
 
-Il est possible que nos messages synthétiques déclenchent un faux positif du Guardrail Prompt Injection.
+Utilise une ressource de test dédiée, conserve le Guardrail actif et les protections existantes.
 
-Je souhaite commencer par une invocation fonctionnelle avec un message utilisateur naturel et très simple, par exemple « Hello, how are you today? », avant de tester la continuité conversationnelle avec des échanges naturels.
+Si cette invocation réussit, poursuis CONT-Q avec des échanges naturels permettant de vérifier :
 
-Ne désactive ni ne contourne le Guardrail.
+* La continuité sur une même version.
+* Le changement de version.
+* Le changement de modèle.
+* Le retour au modèle initial.
+* Le replay de l’historique BFF.
 
-Présente-moi d’abord les messages précédemment utilisés avant de lancer un nouveau test.
+Si le message naturel est également bloqué, arrête la campagne et collecte le diagnostic expurgé nécessaire à une investigation avec Orq. Ne multiplie pas les tentatives et ne contourne aucune protection.
 
-Pour le reste, poursuis les travaux locaux prévus : cycle de vie des Product Keys Agents, propagation du contexte MCP et qualification PostgreSQL de la migration 0019.
+Prépare également la prochaine qualification MCP avec les modifications BFF désormais implémentées. Identifie les changements de configuration Orq encore nécessaires pour transmettre le LMC Project ID jusqu’aux spécialistes et MCP.
 
-Conserve les gates d’activation réelle fermées et actualise la mémoire projet.
+Réutilise les protocoles et mécanismes déjà préparés.
+
+Ne relance aucun test local déjà réussi. Ne développe pas de nouvelle fonctionnalité à ce stade.
+
+Sollicite-moi uniquement pour les credentials, les autorisations de mutations réelles et les interventions manuelles indispensables.
+
+Actualise la documentation et la mémoire projet.
