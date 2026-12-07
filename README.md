@@ -1,119 +1,29 @@
-Je valide la cartographie et le principe de réutilisation du LMC préproduction historique, sans déployer notre nouvelle intégration LMC.
+J’ai effectué les deux comparaisons dans GitLab.
 
-J’ai exécuté depuis mon DevEnv :
+Résultats :
 
-* kubectl config current-context
-* kubectl get httproute -A
-* kubectl get deployment -A
+* Source 052de128 vers Target 6fec1c48 : 0 commit, 0 fichier.
+* Source 6fec1c48 vers Target 052de128 : 2 commits, 67 fichiers, +2065/-1126 lignes.
 
-Informations confirmées sur le cluster préproduction
+Commits manquants dans notre baseline locale :
 
-Nouvel Engineering Companion utilisant Orq :
+* ae14f5e3 : fix(sonar): fix 161 sonar issues
+* 6fec1c48 : Merge origin/main into main
 
-* Namespace : wip-eng-comp-chat
-* HTTPRoute : wip-eng-comp-chat-route
-* Deployment : wip-eng-comp-chat
-* Deployment OAuth2 : wip-eng-comp-chat-oauth2-proxy
-* Deployment Worker : wip-eng-comp-chat-temporal-worker
-* Host : agent.lea.pp.cloud.thales
-* URL navigateur : /eng-comp-chat
+Notre baseline locale est donc en retard de deux commits sur la version déployée, sans divergence apparente.
 
-Ancien Engineering Companion :
+Les modifications amont concernent notamment app/api/chat/route.ts et plusieurs autres routes API.
 
-* Namespace UI : eng-comp-chat
-* Deployment UI : eng-comp-chat
-* HTTPRoute : eng-comp-chat-route
-* Namespace backend : eng-companion
-* Deployment backend : eng-companion
+Je souhaite impérativement préserver l’intégralité des corrections de mon collègue.
 
-MCP :
+Indique-moi comment récupérer la dernière version de main dans un nouveau dossier isolé, sans perdre les modifications BFF que tu viens d’implémenter.
 
-* Namespace : lea-alm-mcp
-* Deployment : lea-alm-mcp
+Ensuite, reporte uniquement nos modifications nécessaires au contexte MCP et au Project ID sur cette nouvelle baseline, en les adaptant au code actualisé plutôt qu’en écrasant les fichiers.
 
-LMC historique :
+Effectue les tests ciblés et de non-régression nécessaires. Vérifie également que toutes les configurations de déploiement restent identiques à cette nouvelle baseline.
 
-* Namespace : lmc
-* Deployment : lmc
-* HTTPRoute : lmc-route
+Ne recommence pas toute l’implémentation et ne relance pas les qualifications MCP précédentes.
 
-Ces déploiements sont présents et leurs replicas applicatifs principaux sont disponibles.
+Je réaliserai personnellement les opérations Git. Donne-moi les commandes exactes nécessaires.
 
-1. Identifier précisément le repository Engineering Companion déployé
-
-Nous savons maintenant que le nouvel Engineering Companion correspond au namespace wip-eng-comp-chat.
-
-Identifie le repository source exact en comparant les configurations CI/CD, les noms d’images et les manifests disponibles dans les différents repositories locaux.
-
-Si tu as besoin d’informations Kubernetes supplémentaires, donne-moi les commandes exactes à exécuter depuis mon DevEnv. Je te copierai directement les résultats.
-
-Limite les commandes aux composants concernés et évite toute exposition de secrets.
-
-2. Modification ciblée du BFF
-
-Une fois le repository réellement déployé identifié, tu es autorisé à implémenter localement les modifications strictement nécessaires :
-
-* Route MCP sécurisée permettant de récupérer les backends et périmètres autorisés d’un projet.
-* Propagation de l’identité utilisateur et du LMC Project ID vers Orq.
-* Réutilisation des API et mécanismes d’échange de token du LMC préproduction historique.
-* Compatibilité avec le nouveau MCP.
-
-Réutilise les modifications déjà implémentées et testées dans lcc-agents-integrated-foundation/engineering-companion-ui.
-
-Ne porte pas l’ensemble de notre intégration Models/Agents dans ce repository.
-
-Conserve une copie locale de référence avant modification.
-
-3. Configuration MCP
-
-La valeur candidate de MCP_LMC_API_BASE_URL est :
-
-https://agent.lea.pp.cloud.thales/eng-comp-chat/api/mcp
-
-Vérifie le contrat exact de la route, son accessibilité depuis le MCP et le mécanisme permettant d’injecter cette variable dans le déploiement.
-
-Identifie la modification minimale nécessaire si cette variable n’est pas encore présente. Soumets-la à mon arbitrage avant de toucher aux configurations de déploiement.
-
-Le header suivant est déjà ajouté manuellement dans Orq Studio :
-
-X-LMC-Project-ID: {{lmc_project_id}}
-
-Il reste à qualifier l’héritage effectif de access_token et lmc_project_id via call_sub_agent.
-
-4. Tests et déploiement
-
-Effectue le maximum de tests locaux ciblés sur Engineering Companion et la compatibilité avec le LMC historique.
-
-Préserve impérativement les configurations existantes de déploiement : ports, services, images, Dockerfile, pipeline, manifests, URLs et commandes de lancement.
-
-Prépare la procédure de rollback pour Engineering Companion, le MCP et la configuration Orq.
-
-L’ordre envisagé est :
-
-1. Identifier et modifier le bon repository Engineering Companion.
-2. Qualifier localement les modifications.
-3. Déployer la modification ciblée d’Engineering Companion.
-4. Qualifier sa route BFF contre le LMC historique.
-5. Configurer MCP_LMC_API_BASE_URL.
-6. Déployer le MCP.
-7. Réaliser MCP-Q avec GitLab et un projet de test préproduction dédié.
-
-L’isolation fine Jira reste reportée. Conserve les protections existantes.
-
-Une interruption temporaire pendant notre fenêtre de test nocturne est acceptable, sous réserve d’un rollback fiable.
-
-5. Règles de travail
-
-Avance de manière autonome sur toutes les recherches, modifications applicatives et qualifications locales accessibles.
-
-Ne me sollicite que pour les commandes DevEnv indispensables, les véritables arbitrages ou les autorisations distantes.
-
-Je réaliserai personnellement toutes les opérations Git, les push et les déploiements.
-
-Aucune modification Kubernetes ou infrastructure de ta propre initiative. Aucun déploiement de notre nouveau LMC.
-
-Ne relance pas les 280 tests MCP déjà réussis, sauf si une nouvelle modification le justifie.
-
-Actualise la documentation et la mémoire projet.
-
-L’objectif est désormais d’avancer concrètement vers MCP-Q, et non de recommencer une nouvelle phase d’analyse générale.
+Actualise la documentation et la mémoire projet, puis prépare la version BFF finale pour le déploiement.
