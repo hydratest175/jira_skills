@@ -1,39 +1,74 @@
-Changement de décision architecturale : nous abandonnons entièrement le provisioning des ressources Prompts dans Orq.
+Je valide globalement l’analyse Agents, avec quelques modifications architecturales.
 
-Nous souhaitons conserver le fonctionnement effectif du Mock LMC : utiliser directement le contenu des fichiers Markdown lors du provisioning des Agents, dans leurs instructions et system_prompt selon le contrat Orq.
+Architecture Agents
 
-En conséquence :
+* Deux spécialistes personnels Jira/GitLab par utilisateur et par projet.
+* Un orchestrateur personnel sous une clé stable.
+* Une version publiée de l’orchestrateur par modèle autorisé et appliqué.
+* Les spécialistes sont communs aux différentes variantes de l’orchestrateur.
+* Injection directe des trois Markdown dans les Agents.
+* Aucun provisioning de ressources Prompts.
 
-* Aucun provisioning de ressource Prompt dans Orq.
-* Aucun Child Workflow Prompts.
-* Aucune table, migration Alembic, gateway, API ou mapping dédié aux Prompts.
-* Aucun éditeur ou système de versionnement spécifique aux Prompts.
-* Conservation des trois Markdown centralement gouvernés : Engineering Companion, Jira Specialist et GitLab Specialist.
-* Le contenu utilisé doit être figé dans le snapshot de provisioning Agents afin de garantir une exécution déterministe et une reprise cohérente.
+Spécialistes et versionnement
 
-Actualise la roadmap, les décisions architecturales et la mémoire projet. Archive l’analyse Prompts sans implémenter son plan.
+Je ne souhaite pas introduire de spécialistes immuables par release ni multiplier les Agents pour garantir une reproductibilité historique absolue.
 
-Nous passons directement au chantier Agents depuis la baseline qualifiée MOD-Q3 : lcc-models-list-equivalence-correction.
+Privilégie des clés stables et CREATE/UPDATE/REUSE pour les spécialistes, conformément au Mock.
 
-Commence par analyser précisément l’implémentation du Mock LMC concernant :
+Qualifie réellement la limitation concernant child-key@version dans team_of_agents et documente les conséquences de l’utilisation du spécialiste latest. Si cette limitation constitue un véritable blocage pour notre besoin, expose-le avant toute implémentation.
 
-* Les Agents spécialistes Jira et GitLab.
-* Les orchestrateurs personnels par utilisateur et par projet.
-* L’organisation des Agents dans les folders Orq.
-* Les versions d’orchestrateurs épinglées par modèle autorisé.
-* La sélection des modèles et la continuité conversationnelle.
-* Les relations entre orchestrateurs et spécialistes.
-* L’injection des instructions Markdown.
-* Le référencement et l’attachement des connecteurs existants.
-* Le CREATE/UPDATE/REUSE des Agents et la publication de leurs versions.
-* Les incohérences d’instructions et de noms d’outils déjà identifiées pendant l’analyse Prompts.
+Conserve les versions natives Orq pour les orchestrateurs.
 
-Propose une architecture fidèle au Mock et compatible avec notre architecture Temporal Parent/Child, nos configurations Models appliquées et nos mécanismes existants d’autorisation, de persistance et d’idempotence.
+Modèles et continuité conversationnelle
 
-Privilégie la simplicité et la réutilisation de l’existant. Justifie chaque écart avec le Mock.
+Conserve le comportement exact du Mock concernant le modèle par défaut effectif des spécialistes. Clarifie la distinction entre préférence utilisateur et sélection ponctuelle du modèle de l’orchestrateur.
 
-Présente-moi les arbitrages nécessaires et un plan d’implémentation en quelques grandes étapes cohérentes.
+Le changement de modèle ne doit pas nécessiter de reprovisionner les Agents.
 
-Travaille dans un nouveau workspace cumulatif isolé. Analyse uniquement pour l’instant, sans implémentation ni mutation distante.
+Ne crée pas systématiquement un nouveau namespace conversationnel lors d’un changement de version ou de release. Qualifie la réutilisation de previous_response_id et les alternatives permettant de préserver le contexte de la conversation.
 
-Ne commence pas Skills/EAL. Ne modifie pas les connecteurs Jira/GitLab existants ni les composants déjà qualifiés.
+Aucune perte silencieuse de contexte.
+
+Temporal et persistance
+
+Je valide le cinquième Child AGENTS après Models, avec réutilisation du Worker, de la Task Queue Project et du Dispatcher existants.
+
+Le snapshot doit figer les intentions, les utilisateurs éligibles et les Markdown. Les références Orq nécessaires aux Agents doivent être résolues depuis les résultats effectivement appliqués du Child Models, notamment lors du premier provisioning global.
+
+Réutilise les mécanismes existants de persistance, concurrence, idempotence et récupération.
+
+En cas d’échec de publication, ne promeus pas une nouvelle configuration partielle. Vérifie néanmoins que la configuration précédente reste cohérente et autorisée avant de la maintenir active.
+
+Connecteurs et Markdown
+
+Les connecteurs Jira/GitLab existants doivent rester inchangés.
+
+Qualifie la résolution dynamique des credentials, le credential bridge, la propagation du LMC Project ID, l’identité utilisateur et allowed_url_paths.
+
+Aligne les Markdown sur les outils réellement disponibles. Corrige les incohérences identifiées et analyse l’overlay de sécurité sans affaiblir les protections existantes.
+
+Ne commence pas Skills/EAL.
+
+Prochaine étape
+
+Commence AGENT-Q0 : qualification du contrat Orq réel.
+
+Vérifie notamment :
+
+* LIST/GET/CREATE/UPDATE des Agents.
+* Publication et immutabilité des versions.
+* Stabilité des ID et clés.
+* Invocation par agent/key@version.
+* Team of agents et référencement des spécialistes.
+* Folders et outils MCP.
+* Sélection effective du modèle.
+* Continuité conversationnelle entre versions.
+* Formats réels des réponses API et normalisations.
+
+Commence par les vérifications statiques et le preflight en lecture seule. Demande mon autorisation avant toute mutation ou invocation réelle.
+
+Travaille dans un nouveau workspace cumulatif isolé. Préserve la baseline MOD-Q3. Aucun changement Git, infrastructure ou déploiement préproduction.
+
+Ne commence pas encore AGENT-1/2.
+
+Actualise la documentation et la mémoire projet.
