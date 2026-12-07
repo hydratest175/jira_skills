@@ -1,46 +1,26 @@
-Je valide l’option 1. Laissons uv sync, Ruff, mypy et le build Docker complet au pipeline CI.
+Information supplémentaire : j’ai vérifié la configuration actuelle du MCP dans Orq Studio.
 
-Avant mon push sur main, effectue une dernière revue complète.
+Le serveur mcp-test utilise :
 
-1. Intégrité du déploiement existant
+* Type : HTTP
+* URL : http://lea-alm-mcp-service.lea-alm-mcp/mcp
+* Authentication : Static Headers
+* Authorization : Bearer {{access_token}}
 
-Compare la version MCP modifiée avec la version initiale que je t’ai fournie.
+L’interface permet directement d’ajouter un nouveau header. Je peux donc ajouter manuellement :
 
-Je veux m’assurer qu’aucun élément lié au déploiement ou à l’infrastructure existante n’a été modifié, notamment :
+X-LMC-Project-ID : {{lmc_project_id}}
 
-* Pipeline GitLab CI/CD.
-* Dockerfile et Docker Compose.
-* Images Docker, noms des conteneurs et services.
-* Ports, interfaces réseau et URLs.
-* Endpoints existants et health checks.
-* Variables d’environnement et paramètres de démarrage.
-* Manifests Kubernetes et configurations Helm.
-* Configuration Vault, authentification et secrets techniques.
-* Dépendances et fichiers de verrouillage.
-* Commandes de lancement du serveur.
+Vérifie qu’il s’agit bien de la configuration attendue et indique-moi les éventuelles modifications supplémentaires nécessaires au niveau des Agents et de la propagation des variables via call_sub_agent.
 
-Cette liste n’est pas exhaustive. Vérifie tous les éléments susceptibles d’affecter le déploiement automatique ou le fonctionnement de l’environnement actuel.
+Concernant MCP_LMC_API_BASE_URL, retrouve sa valeur exacte, son origine et l’endroit où elle doit être configurée. Vérifie l’accessibilité de la route BFF depuis le MCP préproduction, sachant que notre LMC modifié reste local.
 
-Aucune nouvelle configuration obligatoire ne doit être nécessaire pour que le MCP démarre et continue de fonctionner comme actuellement.
+Nous acceptons une interruption temporaire du MCP préproduction pendant notre fenêtre de test nocturne, à condition de disposer d’un rollback fiable.
 
-Si une modification de cette nature a été effectuée, identifie-la précisément, justifie-la et soumets-la à mon arbitrage avant le push.
+L’isolation fine Jira par projet est reportée. Notre priorité actuelle est l’isolation GitLab, tout en conservant les protections Jira existantes.
 
-2. Validation applicative
+Les fichiers de déploiement doivent rester inchangés. Le push sur main déclenche automatiquement le déploiement et je réaliserai personnellement les opérations Git.
 
-* Confirme que les 275 tests ont bien exécuté le nouveau code MCP.
-* Confirme leur couverture concernant le Project ID, les autorisations, l’isolation Jira/GitLab et la rétrocompatibilité.
-* Vérifie que le runtime existant reste fonctionnel sans modification de sa configuration, sans introduire de contournement des nouvelles protections.
-* Finalise la revue de sécurité.
-* Vérifie que le pipeline bloque le déploiement en cas d’échec des contrôles ou du build.
+Ne relance pas les tests déjà réussis. Avance de manière autonome et indique-moi précisément les dernières actions nécessaires avant mon push.
 
-3. Bilan avant déploiement
-
-Fournis-moi la liste exhaustive des fichiers modifiés et leur justification.
-
-Distingue les modifications applicatives, les tests, la documentation et les éventuelles modifications de configuration.
-
-Indique les limitations résiduelles, les smoke tests à réaliser immédiatement après le déploiement et la procédure de rollback.
-
-Aucun nouveau changement sauf défaut réellement identifié. Aucune opération Git, aucun push ni déploiement de ta part.
-
-Termine par un verdict explicite GO/NO-GO pour mon push sur main.
+Aucune modification distante ou infrastructure de ta propre initiative.
