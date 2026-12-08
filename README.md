@@ -1,12 +1,24 @@
-Je souhaite simplifier le processus Git pour cette correction. Je suis actuellement le seul à travailler sur ce repository.
+Nous reprenons maintenant le chantier de provisioning Orq dans le LMC, avec pour priorité exclusive de le terminer intégralement.
 
-* Utilise le répertoire de travail existant si son HEAD correspond bien au dernier commit de main, dc5b5c42, et qu’aucune modification locale étrangère au correctif ne risque d’être incluse.
-* Ne crée pas de nouveau worktree ni de nouvelle branche si ce n’est pas nécessaire.
-* Corrige directement la cause de l’échec du déploiement HTTPRoute.
-* Exécute les tests ciblés nécessaires et conserve les garanties de sécurité et de rollback précédemment établies.
-* Donne-moi ensuite les commandes exactes pour commit et push directement sur main, sans Merge Request intermédiaire.
-* Vérifie simplement la synchronisation avec origin/main avant le push. Aucun force push.
+Suite à un point avec mon collègue, tous les chantiers MCP, isolation par projet, BFF, HTTPRoute, synchronisation des connecteurs et intégration runtime des Identities sont reportés. Mon collègue a demandé de revenir aux commits précédant certaines de nos modifications externes au LMC. Nous n’intervenons plus sur ces repositories pour le moment.
 
-Je réaliserai moi-même le commit, le push et le déploiement WIP.
+Mets à jour la mémoire projet avec cette décision.
 
-L’objectif est d’avancer rapidement sans sacrifier la sécurité ni la qualification du correctif.
+Reprends là où nous nous étions arrêtés sur le provisioning des agents :
+
+* Identifie la dernière baseline cumulative pertinente et l’état exact de l’implémentation.
+* Identifie ce qu’il reste à faire pour terminer le provisioning des Agents.
+* Vérifie et découple les éventuels blocages artificiels liés à la qualification MCP, sans affaiblir les protections de sécurité.
+* Vérifie la conformité avec le périmètre du Mock LMC et les décisions d’architecture validées.
+* Finalise les éléments manquants dans un nouvel espace de travail cumulatif isolé, en conservant les travaux précédents.
+* Effectue les tests ciblés nécessaires, sans relancer inutilement les anciennes campagnes de qualification.
+
+Notre objectif final est de pouvoir créer un nouveau projet depuis l’interface du vrai LMC, configurer toutes ses ressources, déclencher un seul provisioning et obtenir l’ensemble des ressources Orq attendues : Project, Identities, Budgets, Models, Prompts, Agents, Versions et dépendances.
+
+Respecte toutes nos contraintes de travail précédentes, notamment concernant Temporal, Git, l’infrastructure, les migrations Alembic et le lancement du LMC.
+
+Avance de manière autonome sur les corrections locales. Aucune mutation distante sans mon autorisation.
+
+Donne-moi ensuite un bilan précis de l’état du chantier, des corrections réalisées, des tests et des étapes restantes jusqu’à la qualification globale.
+
+Nous ne commencerons aucun autre chantier avant d’avoir terminé celui-ci.
