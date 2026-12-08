@@ -1,11 +1,28 @@
-Plutôt que de préparer un patch, je souhaite mettre directement la dernière version du repository à ta disposition dans le Dev Container.
+Je valide les modifications BFF et la nouvelle baseline 6fec1c48.
 
-Donne-moi la commande git clone exacte à exécuter depuis mon terminal VS Code dans le Dev Container, afin de récupérer le repository dans :
+Nous allons maintenant procéder au déploiement ciblé d’Engineering Companion WIP.
 
-/workspace/LEA_Workspace/engineering-companion-ui-latest
+Avant mon push :
 
-Si l’accès GitLab depuis le Dev Container est impossible, identifie un moyen de transférer le clone existant depuis mon DevEnv vers le workspace partagé, sans modifier l’infrastructure ni transférer de credentials.
+* Essaie d’exécuter le typecheck complet dans le nouveau workspace avec ses propres dépendances, sans modifier les fichiers de dépendances.
+* Confirme la liste exacte des fichiers à pousser.
+* Vérifie que le main distant n’a pas évolué depuis notre baseline, en me donnant les commandes nécessaires.
+* Confirme la procédure de rollback vers l’image WIP actuellement déployée, tag 777955.
 
-Une fois le repository accessible, vérifie son SHA et reporte nos modifications BFF sur cette nouvelle baseline en préservant toutes les corrections SonarQube de mon collègue.
+Donne-moi ensuite les commandes Git exactes, depuis le bon dossier, pour commiter et pousser uniquement nos modifications.
 
-Conserve les anciens workspaces intacts. Effectue les tests ciblés nécessaires et poursuis le plan prévu.
+Vérifie si le déploiement Engineering Companion WIP nécessite une action manuelle dans le pipeline GitLab, contrairement au MCP.
+
+Après le déploiement, accompagne-moi étape par étape pour :
+
+* Vérifier le démarrage et le fonctionnement d’Engineering Companion.
+* Qualifier la nouvelle route BFF avec le LMC préproduction historique.
+* Vérifier les autorisations et le périmètre GitLab retourné.
+* Configurer MCP_LMC_API_BASE_URL.
+* Préparer le push MCP et MCP-Q.
+
+Ne relance pas les campagnes précédentes.
+
+Je réalise personnellement toutes les opérations Git et les déploiements. Aucun changement d’infrastructure ni déploiement du nouveau LMC.
+
+Actualise la mémoire projet.
