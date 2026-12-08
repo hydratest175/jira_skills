@@ -1,70 +1,45 @@
-Je valide les conclusions de ton investigation. Nous allons désormais passer à la résolution des problèmes identifiés.
+Avant d’autoriser la modification de MCP_OIDC_AUDIENCE, je souhaite une analyse d’impact ciblée, exclusivement en lecture seule.
 
-Chantier 1 — Authentification MCP, priorité immédiate
+1. Analyse d’impact
 
-Identifie la cause profonde du 401 invalid_token.
+* Identifier tous les consommateurs du secret Vault uc/lea-alm-mcp/oidc et de la variable MCP_OIDC_AUDIENCE. Vérifier si d’autres applications, environnements ou déploiements utilisent cette configuration.
+* Identifier le rôle des trois audiences existantes, notamment pour les deux versions d’Engineering Companion.
+* Confirmer que l’ajout d’une quatrième audience est supporté par le parser et le vérificateur JWT actuels, sans modifier le comportement des audiences existantesj ni.
+* Confirmer que l’access token transmis par le BFF est légitimement destiné au flux MCP. Ne pas élargir la confiance OIDC uniquement pour résoudre le 401. Vérifier si une audience MCP dédiée ou un token exchange serait plus conforme à l’architecture existante.
+* Analyser les conséquences sur l’authentification, les autorisations utilisateur/Project, les connecteurs et les autres consommateurs du MCP.
+* Comparer avec l’ancien MCP fonctionnel pour expliquer pourquoi les appels fonctionnaient avant nos modifications.
 
-* Vérifie la résolution et la transmission effective de access_token depuis le BFF vers Orq, puis via call_sub_agent jusqu’au MCP.
-* Compare précisément les configurations et chemins d’exécution historiques et actuels.
-* Distingue variable non résolue, token absent, expiré, malformé, audience et signature/JWKS.
-* Exploite les traces et diagnostics disponibles sans afficher, persister ou transmettre les tokens.
-* Ne modifie pas Vault OIDC tant que la nécessité de cette modification n’est pas démontrée.
-* Si une intervention manuelle est nécessaire, donne-moi les actions exactes à effectuer.
+2. Vérification réelle des capacités de rollback Vault
 
-L’objectif prioritaire est de rétablir le fonctionnement réel des requêtes GitLab.
+Ne présume pas que notre environnement Vault supporte la restauration des anciennes versions.
 
-Chantier 2 — Autorisations LMC / Engineering Companion
+* Identifier le produit et la version réellement déployés en préproduction.
+* Identifier le moteur de secrets effectivement utilisé par le mount et le chemin concernés : KV v1 ou KV v2.
+* Vérifier que le versionnement est actif, que les anciennes versions sont conservées et que la version actuelle restera récupérable après modification.
+* Vérifier nos permissions effectives de lecture des anciennes versions et de restauration.
+* Identifier la procédure exacte de restauration disponible dans notre environnement, depuis l’UI Vault ou via un mécanisme approuvé.
+* Vérifier qu’une restauration complète du secret ne risque pas d’écraser d’autres modifications concurrentes.
 
-Je valide le principe suivant : un rôle administratif, y compris Super Admin, ne doit pas à lui seul donner le droit d’utiliser Engineering Companion dans un projet.
+3. Plan de secours indépendant du versionnement
 
-Le droit effectif ENG_COMP/USE doit être vérifié indépendamment des autres rôles et Product Access.
+Même si le rollback natif est disponible, préparer une méthode alternative :
 
-Corrige les défauts confirmés concernant :
+* Sauvegarde sécurisée et exacte de la valeur actuelle de MCP_OIDC_AUDIENCE avant modification, dans un emplacement approuvé.
+* Conservation de son format et de toutes les audiences existantes.
+* Empreinte SHA-256 permettant de confirmer la restauration exacte.
+* Procédure permettant de restaurer uniquement cette variable sans écraser les autres champs du secret.
+* Synchronisation Kubernetes, redémarrage MCP et vérification de la configuration effective après restauration.
 
-* La liste des projets utilisables dans Engineering Companion.
-* La création et la sélection des threads.
-* L’exécution du chat.
-* L’autorisation BFF/MCP.
-* La lecture des conversations et messages après révocation des droits.
-* La distinction entre visibilité administrative et utilisation effective.
+Aucune sauvegarde en clair dans Git, les logs, la documentation ou la mémoire projet. Une empreinte seule ne constitue pas un backup restaurable.
 
-Ne modifie pas les droits légitimes d’administration du LMC.
+4. Qualification
 
-Chantier 3 — Architecture des connecteurs
+Préparer les tests positifs et négatifs minimaux pour confirmer l’absence de régression et d’élargissement non souhaité des accès.
 
-Le LMC doit être l’unique source de vérité des connecteurs.
+Si des vérifications Kubernetes ou Vault sont nécessaires et que tu ne peux pas les effectuer, donne-moi les commandes exactes à exécuter depuis mon DevEnv ou les manipulations dans l’UI.
 
-Le comportement attendu est :
+Ne modifie rien dans Vault, Keycloak, Kubernetes, Orq ou les repositories pendant cette analyse. N’affiche aucun secret ni token. Ne relance pas les campagnes précédentes.
 
-* Création et administration des connecteurs exclusivement dans le LMC.
-* Tous les connecteurs supportés du projet sont affichés dans Engineering Companion, et pas uniquement le premier de chaque type.
-* Identification par référence stable du connecteur LMC, pas uniquement par type/URL.
-* Paramètres hérités du LMC non modifiables depuis Engineering Companion.
-* Seule la configuration personnelle du PAT et sa validité sont modifiables.
-* Aucun connecteur indépendant créé ou administré depuis Engineering Companion.
-* Résolution dynamique des credentials personnels.
-* Prise en compte des ajouts, modifications et suppressions côté LMC.
-* Isolation GitLab exacte par projet.
-* Retrait de vault_secret_ref du contrat inter-service d’intégration, après vérification de ses consommateurs.
+Je veux un verdict GO/NO-GO argumenté, les risques résiduels, le périmètre exact des composants impactés et deux procédures de rollback réalisables.
 
-Prévois une stratégie de traitement des connecteurs historiques sans suppression automatique ni perte de PAT légitimes. Identifie notamment la provenance du connecteur inconnu observé dans mon projet.
-
-L’isolation fine Jira reste reportée.
-
-Intégration et méthode
-
-Ces corrections doivent être prises en compte aussi bien dans les composants destinés à la préproduction que dans notre dernière version cumulative de l’intégration LMC/Engineering Companion. Nous ne devons pas conserver des défauts historiques dans notre nouvelle architecture.
-
-Tu peux avancer sur les corrections locales indépendantes du diagnostic JWT, dans des workspaces isolés, en préservant les baselines qualifiées et les travaux précédents.
-
-Réutilise les mécanismes existants, sans introduire de complexité architecturale inutile.
-
-Exécute les tests ciblés et de non-régression nécessaires. Ne relance pas systématiquement toutes les campagnes précédentes.
-
-Aucun push, commit, déploiement, changement Kubernetes, mutation Vault ou configuration Orq distante sans mon autorisation. Ne déploie pas notre nouveau LMC complet.
-
-Conserve les mécanismes de rollback BFF/MCP et réévalue le maintien du service actuel en préproduction si le blocage persiste.
-
-Mets à jour la documentation et la mémoire projet.
-
-Nous reprendrons MCP-Q puis AGENT-Q après résolution de ces problèmes et validation des prérequis réels.
+Aucune modification de configuration ne sera autorisée tant que nous n’aurons pas confirmé notre capacité réelle à revenir à l’état précédent.
