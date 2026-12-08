@@ -1,47 +1,70 @@
-Avant toute modification Vault, je souhaite compléter ton diagnostic avec plusieurs informations importantes.
+Je valide les conclusions de ton investigation. Nous allons désormais passer à la résolution des problèmes identifiés.
 
-Avant nos modifications BFF et MCP en préproduction, Engineering Companion fonctionnait correctement lorsque je posais des questions GitLab. Depuis nos déploiements, ce n’est plus le cas.
+Chantier 1 — Authentification MCP, priorité immédiate
 
-Cependant, j’avais déjà observé les incohérences suivantes avant nos modifications.
+Identifie la cause profonde du 401 invalid_token.
 
-Architecture des connecteurs
+* Vérifie la résolution et la transmission effective de access_token depuis le BFF vers Orq, puis via call_sub_agent jusqu’au MCP.
+* Compare précisément les configurations et chemins d’exécution historiques et actuels.
+* Distingue variable non résolue, token absent, expiré, malformé, audience et signature/JWKS.
+* Exploite les traces et diagnostics disponibles sans afficher, persister ou transmettre les tokens.
+* Ne modifie pas Vault OIDC tant que la nécessité de cette modification n’est pas démontrée.
+* Si une intervention manuelle est nécessaire, donne-moi les actions exactes à effectuer.
 
-Depuis les récents changements d’architecture, tous les connecteurs sont exclusivement créés dans le LMC, au niveau du projet.
+L’objectif prioritaire est de rétablir le fonctionnement réel des requêtes GitLab.
 
-Le Project Manager renseigne le backend, l’endpoint, la sensibilité, l’access token, la validity date, le delivery stage et le production branch pattern.
+Chantier 2 — Autorisations LMC / Engineering Companion
 
-Dans Engineering Companion, l’utilisateur doit retrouver les connecteurs associés au projet sélectionné. Il ne peut plus créer de connecteur directement. Via Edit, il doit uniquement pouvoir renseigner son PAT personnel, les paramètres hérités du LMC restant verrouillés.
+Je valide le principe suivant : un rôle administratif, y compris Super Admin, ne doit pas à lui seul donner le droit d’utiliser Engineering Companion dans un projet.
 
-Or, dans mon projet test_ibr :
+Le droit effectif ENG_COMP/USE doit être vérifié indépendamment des autres rôles et Product Access.
 
-* Deux connecteurs existent dans le LMC.
-* Je ne retrouve pas ces deux connecteurs dans Engineering Companion.
-* Engineering Companion affiche un connecteur GitLab dont je ne connais pas la provenance, avec une expiration au 03/01/2027.
-* Ce connecteur apparaît uniquement dans ce projet.
-* Malgré cette incohérence, les requêtes GitLab fonctionnaient avant nos modifications.
+Corrige les défauts confirmés concernant :
 
-Autorisations Super Admin
+* La liste des projets utilisables dans Engineering Companion.
+* La création et la sélection des threads.
+* L’exécution du chat.
+* L’autorisation BFF/MCP.
+* La lecture des conversations et messages après révocation des droits.
+* La distinction entre visibilité administrative et utilisation effective.
 
-Je suis Super Admin du LMC préproduction. Il semble que je puisse sélectionner dans Engineering Companion des projets auxquels je n’appartiens pas nécessairement et pour lesquels je ne dispose potentiellement pas du Product Access Engineering Companion.
+Ne modifie pas les droits légitimes d’administration du LMC.
 
-Ce comportement existait également avant nos modifications.
+Chantier 3 — Architecture des connecteurs
 
-Travail demandé
+Le LMC doit être l’unique source de vérité des connecteurs.
 
-1. Priorité : identifier la cause exacte de la régression actuelle. Compare le chemin d’exécution avant et après nos changements BFF/MCP et identifie l’étape précise du rejet.
-2. Vérifie ta piste JWT/JWKS/audience. Détermine pourquoi l’ancienne configuration fonctionnait et pourquoi la nouvelle ne fonctionne plus. Distingue une incompatibilité de configuration préexistante désormais révélée d’une régression introduite par notre code.
-3. Vérifie si le rejet intervient avant ou après la résolution du projet, la récupération de la politique BFF, la découverte des connecteurs et la résolution du PAT personnel.
-4. Analyse l’architecture réelle des connecteurs LMC/Engineering Companion : création, découverte, synchronisation, mapping, stockage Vault, PAT personnel, filtrage et données historiques. Vérifie si le fonctionnement attendu décrit ci-dessus est réellement implémenté.
-5. Analyse les droits Super Admin, notamment la distinction entre visibilité administrative, membership, Product Access et autorisation effective d’utiliser Engineering Companion.
-6. Pour chaque anomalie identifiée, vérifie également si elle existe dans notre dernière version cumulative du LMC et de l’intégration Engineering Companion. Les défauts historiques hérités devront aussi être corrigés dans notre nouvelle version.
-7. Détermine si les modifications Vault proposées sont réellement nécessaires. Si oui, justifie-les, vérifie le contrat de confiance OIDC, les audiences légitimes et prépare la restauration des valeurs précédentes.
+Le comportement attendu est :
 
-Pour l’instant, investigation en lecture seule. Aucun changement Vault, aucune mutation distante, aucun push, aucun déploiement et aucun affaiblissement des contrôles de sécurité.
+* Création et administration des connecteurs exclusivement dans le LMC.
+* Tous les connecteurs supportés du projet sont affichés dans Engineering Companion, et pas uniquement le premier de chaque type.
+* Identification par référence stable du connecteur LMC, pas uniquement par type/URL.
+* Paramètres hérités du LMC non modifiables depuis Engineering Companion.
+* Seule la configuration personnelle du PAT et sa validité sont modifiables.
+* Aucun connecteur indépendant créé ou administré depuis Engineering Companion.
+* Résolution dynamique des credentials personnels.
+* Prise en compte des ajouts, modifications et suppressions côté LMC.
+* Isolation GitLab exacte par projet.
+* Retrait de vault_secret_ref du contrat inter-service d’intégration, après vérification de ses consommateurs.
 
-Ne relance pas les campagnes précédentes. Réutilise les preuves disponibles.
+Prévois une stratégie de traitement des connecteurs historiques sans suppression automatique ni perte de PAT légitimes. Identifie notamment la provenance du connecteur inconnu observé dans mon projet.
 
-Si tu as besoin de commandes kubectl ou de manipulations manuelles, donne-les-moi précisément, sans exposition de secrets.
+L’isolation fine Jira reste reportée.
 
-Évalue également si un rollback temporaire est nécessaire pour rétablir le service.
+Intégration et méthode
 
-Actualise la mémoire projet et présente la cause racine de la régression si elle est démontrée, les anomalies indépendantes, les corrections nécessaires et leur ordre d’implémentation.
+Ces corrections doivent être prises en compte aussi bien dans les composants destinés à la préproduction que dans notre dernière version cumulative de l’intégration LMC/Engineering Companion. Nous ne devons pas conserver des défauts historiques dans notre nouvelle architecture.
+
+Tu peux avancer sur les corrections locales indépendantes du diagnostic JWT, dans des workspaces isolés, en préservant les baselines qualifiées et les travaux précédents.
+
+Réutilise les mécanismes existants, sans introduire de complexité architecturale inutile.
+
+Exécute les tests ciblés et de non-régression nécessaires. Ne relance pas systématiquement toutes les campagnes précédentes.
+
+Aucun push, commit, déploiement, changement Kubernetes, mutation Vault ou configuration Orq distante sans mon autorisation. Ne déploie pas notre nouveau LMC complet.
+
+Conserve les mécanismes de rollback BFF/MCP et réévalue le maintien du service actuel en préproduction si le blocage persiste.
+
+Mets à jour la documentation et la mémoire projet.
+
+Nous reprendrons MCP-Q puis AGENT-Q après résolution de ces problèmes et validation des prérequis réels.
