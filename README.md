@@ -1,18 +1,23 @@
-La branche fix/mcp-bff-policy-route a été poussée correctement sur GitLab.
+Je n’ai pas encore effectué le rollback. Je souhaite privilégier un roll forward afin d’éviter un redéploiement intermédiaire inutile, si l’état actuel le permet.
 
-Cependant, je constate une différence importante entre les pipelines :
+Avant toute modification :
 
-* Pipeline main #780539 : 12 jobs, incluant validation, scans de sécurité, SonarQube, build et déploiement.
-* Pipeline de notre branche #780630 : seulement 4 jobs : build-workload, pp-helm-deploy, pp-helm-deploy-wip et pp-propagate-workload-image.
+* Vérifie que les révisions Helm actuelles 46/44/46 sont opérationnelles et qu’aucune release n’est bloquée en pending-upgrade ou pending-rollback.
+* Vérifie la santé du BFF, d’OAuth2 Proxy et de Redis.
+* Confirme que la nouvelle HTTPRoute a effectivement été supprimée et qu’aucune ressource résiduelle ne risque de créer un conflit.
+* Confirme que les points de rollback initiaux 45/43/45 et leurs images restent disponibles.
+* Vérifie qu’un nouveau déploiement depuis cet état est compatible avec le pipeline existant.
 
-Avant tout déploiement :
+Donne-moi les commandes DevEnv en lecture seule nécessaires pour obtenir les preuves manquantes.
 
-* Compare précisément le .gitlab-ci.yml initial et celui que nous avons modifié.
-* Vérifie les rules, workflow, includes et conditions de déclenchement des pipelines selon la branche et les Merge Requests.
-* Détermine si l’absence des 8 jobs est un comportement historique normal ou une régression introduite par nos modifications.
-* Vérifie qu’après intégration dans main, tous les contrôles historiques seront toujours exécutés.
-* Vérifie que le déploiement préproduction historique reste strictement inchangé et qu’aucun déploiement non souhaité ne peut être déclenché depuis notre branche.
-* Confirme que nos modifications CI/CD concernent uniquement le périmètre WIP nécessaire à la nouvelle route BFF.
-* Si des contrôles de sécurité sont effectivement réservés à main ou aux Merge Requests, indique comment les exécuter avant le déploiement WIP sans contourner les règles existantes.
+Si l’état actuel permet un roll forward, identifie précisément la cause du timeout Accepted de la HTTPRoute, notamment en comparant son manifeste avec celui de la route historique, les parentRefs, les listeners, les conditions d’acceptation et les contraintes du Gateway.
 
-Ne modifie rien pour l’instant. Aucun commit, push ou déploiement. Donne-moi un diagnostic précis et un verdict GO/NO-GO.
+Corrige ensuite localement la cause racine et réalise les tests ciblés nécessaires. Ne contourne pas les contrôles d’acceptation ou de sécurité et ne te contente pas d’augmenter le timeout sans justification.
+
+Préserve le mécanisme fail-safe et les possibilités de rollback. Ne modifie pas les autres composants, Vault, Keycloak, Orq, le LMC ou le MCP.
+
+Si le roll forward présente un risque réel, explique précisément pourquoi le rollback est nécessaire.
+
+Aucun commit, push, changement Kubernetes distant ou déploiement de ta part. Je réaliserai moi-même ces opérations après validation.
+
+L’objectif est de corriger le problème et de redéployer directement si cela est techniquement sûr, sans multiplier inutilement les déploiements et les campagnes de tests.
