@@ -1,83 +1,58 @@
-Corrige les problèmes identifiés en respectant les points suivants.
+Corrige les défauts identifiés, mais je souhaite cette fois-ci une qualification complète du mécanisme de confirmation des Agents avant tout nouveau test UI.
 
-1. Attachement des tools MCP
+Confirmation read-after-write
 
-Je souhaite clarifier notre précédente décision concernant le MCP.
+* Réutilise la boucle de readiness déjà qualifiée dans CONT-Q.
+* Applique-la après CREATE, PATCH et lors des opérations de récupération.
+* Effectue des lectures GET espacées avec un nombre de tentatives et un délai total bornés.
+* Ne rejoue jamais une mutation simplement parce que sa confirmation n’est pas immédiatement disponible.
+* Confirme l’identité exacte, le projet, la version et la configuration attendue.
 
-Nous avons décidé de reporter les modifications du serveur MCP, la propagation du Project ID, l’isolation par projet, le BFF et la qualification runtime.
+Comparaison des manifests
 
-Cependant, cela ne signifie pas que les agents doivent être provisionnés sans leurs tools MCP.
+* Rends la comparaison des tools indépendante de leur ordre, lorsque le contrat fournisseur confirme que celui-ci est sans importance.
+* Préserve la comparaison exacte de leurs identifiants, configurations et dépendances.
+* Normalise uniquement les différences de représentation des prompts dont l’équivalence est démontrée, notamment les retours à la ligne.
+* Ne masque aucune véritable divergence fonctionnelle.
 
-Dans le Mock LMC, les spécialistes Jira et GitLab étaient déjà provisionnés avec leurs outils respectifs.
+Diagnostics
 
-Je souhaite retrouver ce comportement :
+Ne réduis plus toutes les divergences à AGENT_CONFIRMATION_MISSING sans conserver de détails exploitables.
 
-* Spécialiste Jira avec les tools MCP Jira existants.
-* Spécialiste GitLab avec les tools MCP GitLab existants.
-* Orchestrateur avec les deux spécialistes et leurs versions correspondantes.
+Conserve les versions attendues et observées, les hashes des prompts, les différences de tools, les champs divergents, le nombre de lectures et les erreurs fournisseur filtrées.
 
-Inspecte et réutilise la logique fonctionnelle du Mock LMC ainsi que les contrats fournisseurs déjà qualifiés.
+Aucun secret ni contenu sensible dans les logs.
 
-Remplace le catalogue MCP différé vide par le catalogue réel lorsque son attachement peut être effectué de manière sûre avec les configurations MCP existantes.
+Reprise de mon projet actuel
 
-Vérifie également que la présence des tools dans les manifests est correctement confirmée après provisioning.
+Les mutations de la génération 9 ont été acceptées.
 
-Ne modifie ni le serveur MCP, ni le BFF, ni Engineering Companion, ni la configuration du serveur MCP partagé dans Orq.
+Commence par relire les agents existants dans Orq, notamment GitLab 1.0.1 et Jira 1.0.2, pour déterminer si leur configuration est désormais conforme.
 
-N’implémente aucune isolation par projet, aucune propagation supplémentaire du Project ID et aucune nouvelle HTTPRoute.
+Si elle l’est, réconcilie leurs mappings sans effectuer de nouveau PATCH et sans générer de nouvelle version.
 
-Maintiens executionQualified=false et les protections empêchant l’activation runtime non qualifiée.
+Le prochain APPLY doit uniquement effectuer les opérations réellement manquantes, notamment la création de l’orchestrateur.
 
-Si l’attachement des tools nécessite réellement de reprendre un chantier externe, identifie précisément cette dépendance sans bloquer artificiellement la création des agents.
+Qualification
 
-Ne modifie pas les Guardrails ou Evaluators.
+Vérifie l’intégralité du mécanisme de confirmation, y compris celui de l’orchestrateur, ses versions et ses dépendances.
 
-2. Contrat API Agents
+Teste notamment :
 
-Reprends la logique fonctionnelle du Mock LMC :
+* Une mutation acceptée mais visible seulement après plusieurs lectures.
+* Des tools retournés dans un ordre différent.
+* Une normalisation fournisseur équivalente des prompts.
+* Une véritable divergence de configuration.
+* Une confirmation impossible après expiration du délai.
+* La reprise d’une mutation déjà effectuée.
+* L’absence de versions supplémentaires inutiles.
 
-* Distinguer les parsers des réponses POST/PATCH des parsers GET/LIST.
-* Persister les informations candidates retournées par les mutations.
-* Effectuer ensuite un GET de confirmation.
-* Valider le manifest complet à partir de cette lecture.
-* Vérifier tous les champs des spécialistes, de l’orchestrateur, des tools, des versions et des dépendances.
+Réutilise les preuves réelles du Mock LMC, AGENT-Q0 et CONT-Q.
 
-Compare intégralement notre implémentation avec le Mock LMC et les preuves réelles AGENT-Q0 et CONT-Q.
+Challenge également les mécanismes de confirmation des autres ressources pour vérifier que ce même défaut n’existe pas ailleurs.
 
-Adapte les fixtures pour reproduire fidèlement les réponses du fournisseur.
+Ne me demande pas de refaire un APPLY avant d’avoir corrigé et qualifié ces comportements.
 
-3. Product Keys
+Préserve les ressources existantes, les protections contre les doublons, le lancement autonome et toutes nos contraintes précédentes.
 
-Identifie la cause du 403 INSUFFICIENT_SCOPE rencontré sur le spécialiste GitLab.
-
-Compare les permissions effectives, le scope, le workspace et le cycle de vie des Product Keys.
-
-Challenge la nécessité de créer une Product Key par item plutôt que par opération Agents, en comparant notamment avec le Mock LMC.
-
-Préserve les garanties de sécurité et de nettoyage. N’élargis pas arbitrairement les permissions.
-
-4. Reprise du projet actuel
-
-Le PATCH Jira a réussi dans Orq.
-
-Réconcilie son état et sa version lorsque les preuves sont suffisantes. Vérifie également l’état réel du spécialiste GitLab.
-
-Réutilise les agents existants et applique uniquement les modifications nécessaires, notamment l’attachement des tools et la mise à jour des versions lorsque la configuration le nécessite.
-
-Provisionne ensuite l’orchestrateur avec les dépendances exactes.
-
-Aucun CREATE à l’aveugle, aucun doublon et aucune version supplémentaire inutile.
-
-5. Qualification
-
-Qualifie l’intégralité du cycle Agents : CREATE, GET, PATCH, REUSE, attachement des tools, confirmation des manifests, versions et dépendances.
-
-Ne me demande pas de refaire un APPLY pour découvrir une nouvelle incompatibilité de parsing.
-
-Corrige directement les défauts locaux identifiés et effectue les tests ciblés nécessaires.
-
-Préserve mon projet actuel, les ressources existantes, le lancement autonome du LMC et toutes nos contraintes précédentes.
-
-Aucune mutation distante sans autorisation.
-
-Mets à jour la mémoire projet et indique-moi lorsque je peux relancer le LMC et terminer le provisioning du même projet avec un seul APPLY.
+Aucune mutation distante sans autorisation. Aucun nouveau chantier. Mets à jour la mémoire projet.
