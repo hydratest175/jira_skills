@@ -1,83 +1,30 @@
-J’ai effectué un nouveau test réel entièrement autonome depuis l’UI du LMC.
+Corrige le défaut identifié concernant le plan AGENTS_ONLY, pour lequel le Parent est créé sans enfant Agents préattaché, provoquant TEMPORAL_DISPATCH_STATE_INVALID.
 
-Très bonne avancée : j’ai réussi à lancer seul le LMC, créer mon projet, ajouter mon utilisateur, configurer les budgets et le modèle, puis déclencher le provisioning sans aucune intervention de ta part.
+Ne te limite pas à ce scénario : vérifie que tous les plans de provisioning partiel respectent correctement les préconditions du Dispatcher, notamment lorsqu’une phase intermédiaire ou finale constitue la première phase à exécuter.
 
-Résultat constaté directement dans Orq :
+Vérifie également la cohérence entre la planification, l’attachement du premier child, la création du Parent et la livraison de l’outbox.
 
-* Project créé.
-* Identity créée.
-* Project Budget créé.
-* Identity Budget créé.
-* Model créé.
-* Folders présents.
-* Aucun agent dans mon folder utilisateur.
+Qualifie réellement le scénario AGENTS_ONLY jusqu’au démarrage du workflow Temporal et à l’exécution des Activities contre Orq simulé avant de me demander de refaire un APPLY.
 
-Cependant, je n’ai pas ouvert manuellement le tunnel Temporal avant ce test et je ne retrouve pas le workflow correspondant dans l’interface Temporal.
+Concernant la génération 2 actuellement bloquée, prépare sa récupération automatique et sûre, en exploitant les preuves qu’aucune tentative Temporal ni mutation Orq n’a eu lieu. Préserve l’historique et les protections existantes.
 
-J’ai également identifié deux anciens workflows encore Running, dont un démarré vers 05h14 GMT+2, alors que mon dernier test a été réalisé vers 06h30 GMT+2.
+Je veux pouvoir reprendre le même projet LMC depuis l’UI sans recréer les ressources déjà provisionnées.
 
-Je souhaite que tu investigues précisément les points suivants.
+Profite également de cette correction pour améliorer l’UI :
 
-1. Vérification de l’utilisation réelle de Temporal
+* Ajouter Agents dans le panneau Orq project provisioning, au même niveau que Project, Identity, Budget et Models.
+* Afficher son véritable statut à partir des données backend.
+* Vérifier que le statut Overall tient correctement compte de la phase Agents.
+* Mettre à jour la description du panneau pour inclure les Agents.
+* Distinguer une phase non démarrée, en cours, réussie, réutilisée, échouée ou nécessitant une réconciliation.
+* Afficher un diagnostic compréhensible lorsque le Dispatcher n’a pas pu démarrer le workflow.
 
-Retrace intégralement mon dernier APPLY à partir des preuves PostgreSQL, outbox, logs, opérations, mappings et historiques Temporal.
+Ne crée pas d’onglet Agents dédié pour le moment. Nous déciderons ultérieurement de son contenu lorsque les fonctionnalités de personnalisation des agents seront définies.
 
-Identifie le Parent Workflow ID, son Run ID, son namespace, ses children, leurs task queues et leurs statuts.
+Ne commence aucun chantier Connectors, MCP, Skills ou autre intégration externe.
 
-Détermine si Temporal a effectivement été utilisé et, si oui, comment la connexion a été établie alors que je n’avais pas ouvert manuellement le tunnel.
+Préserve la nouvelle UI, le lancement autonome avec ./lmc-full-dev et toutes nos contraintes précédentes.
 
-Vérifie notamment :
+Effectue les corrections et les tests ciblés nécessaires de manière autonome. Aucune mutation distante sans autorisation.
 
-* Les éventuels tunnels encore actifs.
-* Les endpoints réellement utilisés.
-* Les processus Worker et Dispatcher actifs.
-* Les anciennes instances du LMC ou du runtime.
-* Le comportement du nouveau lanceur.
-* L’existence éventuelle d’un chemin de provisioning contournant Temporal.
-
-Notre architecture doit conserver Temporal comme moteur d’orchestration. Aucun fallback de provisioning direct ne doit contourner silencieusement Temporal.
-
-2. Anciens workflows Running
-
-Identifie précisément les anciens workflows toujours actifs, leurs projets associés, leurs Activities en attente et les raisons pour lesquelles ils ne sont pas terminés.
-
-Vérifie s’ils peuvent interférer avec le dernier provisioning.
-
-Détermine la procédure de cancellation ou de termination appropriée lorsqu’elle est nécessaire et sûre.
-
-Ne les annule pas et ne les termine pas sans mon autorisation. Vérifie auparavant les éventuelles mutations en cours et leurs conséquences.
-
-3. Agents non provisionnés
-
-Identifie la cause racine exacte de l’absence des agents malgré la création des autres ressources.
-
-Vérifie notamment :
-
-* L’inclusion effective du stage Agents dans le plan du Parent.
-* Les feature flags et la composition du runtime.
-* L’enregistrement des workflows et Activities Agents.
-* L’éligibilité de mon utilisateur ENG_COMP/USE.
-* Les configurations des modèles et préférences.
-* Les snapshots et mappings.
-* Les Product Keys.
-* Les statuts, erreurs et dépendances de la phase Agents.
-
-Distingue bien l’activation du provisioning Agents de l’activation de leur exécution runtime. Le provisioning doit fonctionner tout en conservant executionQualified=false et sans outils MCP.
-
-4. Corrections et reprise
-
-Corrige directement les défauts locaux identifiés, dans un nouvel espace cumulatif si nécessaire, en préservant la baseline actuelle.
-
-Ne recrée pas mon projet LMC et ne supprime pas les ressources déjà provisionnées.
-
-Je veux pouvoir reprendre exactement ce projet, cliquer à nouveau sur APPLY et obtenir les agents manquants, tout en réutilisant les ressources existantes.
-
-Vérifie également qu’en l’absence réelle de connexion à Temporal, aucune nouvelle mutation de provisioning ne peut contourner le workflow attendu.
-
-Réalise les tests de régression ciblés nécessaires. Ne relance pas inutilement les anciennes campagnes de qualification.
-
-Aucune mutation Orq distante, annulation de workflow distant, opération Git, modification d’infrastructure ou intervention sur les autres repositories sans autorisation.
-
-Mets à jour la mémoire projet et donne-moi un bilan précis des causes, corrections et preuves, puis indique-moi lorsque je peux reprendre le provisioning du même projet depuis l’UI.
-
-Nous sommes désormais très proches de la fin. Ne rouvre aucun autre chantier.
+Mets à jour la mémoire projet et indique-moi lorsque je peux relancer le LMC et reprendre le provisioning du même projet avec un seul APPLY.
