@@ -1,81 +1,83 @@
-Avant de poursuivre les corrections, je souhaite que tu vérifies une hypothèse importante.
+J’ai effectué un nouveau test réel entièrement autonome depuis l’UI du LMC.
 
-Nous avons réalisé de nombreuses campagnes de test depuis le début du chantier, avec des créations et suppressions de ressources Orq, différentes versions du LMC, des mappings persistants et des opérations échouées.
+Très bonne avancée : j’ai réussi à lancer seul le LMC, créer mon projet, ajouter mon utilisateur, configurer les budgets et le modèle, puis déclencher le provisioning sans aucune intervention de ta part.
 
-Est-ce que les blocages actuels sont principalement causés par des données résiduelles et des incohérences provenant de ces anciennes campagnes, ou par de véritables défauts de l’implémentation actuelle ?
+Résultat constaté directement dans Orq :
 
-1. Identifier précisément l’origine des blocages
+* Project créé.
+* Identity créée.
+* Project Budget créé.
+* Identity Budget créé.
+* Model créé.
+* Folders présents.
+* Aucun agent dans mon folder utilisateur.
 
-Analyse et distingue :
+Cependant, je n’ai pas ouvert manuellement le tunnel Temporal avant ce test et je ne retrouve pas le workflow correspondant dans l’interface Temporal.
 
-* Les mappings obsolètes issus des anciennes campagnes.
-* Les ressources supprimées manuellement dans Orq.
-* Les anciennes opérations retenues dans l’outbox.
-* Les états NEEDS_RECONCILIATION historiques.
-* Les éventuelles incohérences entre les différents workspaces et bases utilisés.
-* Les problèmes de configuration du .env.
-* Les véritables défauts du système de provisioning actuel.
+J’ai également identifié deux anciens workflows encore Running, dont un démarré vers 05h14 GMT+2, alors que mon dernier test a été réalisé vers 06h30 GMT+2.
 
-Je veux comprendre précisément ce qui nous empêche aujourd’hui de réaliser un test nominal.
+Je souhaite que tu investigues précisément les points suivants.
 
-2. Préparer un environnement propre
+1. Vérification de l’utilisation réelle de Temporal
 
-Si les données historiques contaminent notre environnement de test, je souhaite repartir d’un environnement local propre.
+Retrace intégralement mon dernier APPLY à partir des preuves PostgreSQL, outbox, logs, opérations, mappings et historiques Temporal.
 
-Utilise comme référence les données initiales du LMC, avant notre chantier de provisioning Orq.
+Identifie le Parent Workflow ID, son Run ID, son namespace, ses children, leurs task queues et leurs statuts.
 
-Prépare une nouvelle base PostgreSQL et un état SpiceDB isolés et cohérents, contenant les données légitimes nécessaires au fonctionnement du LMC, avec les migrations jusqu’à 0020.
+Détermine si Temporal a effectivement été utilisé et, si oui, comment la connexion a été établie alors que je n’avais pas ouvert manuellement le tunnel.
 
-N’importe pas les anciens mappings Orq, sagas, opérations, outbox, leases ou autres données résiduelles de provisioning.
+Vérifie notamment :
 
-Préserve intégralement l’environnement actuel et ses preuves pour diagnostic.
+* Les éventuels tunnels encore actifs.
+* Les endpoints réellement utilisés.
+* Les processus Worker et Dispatcher actifs.
+* Les anciennes instances du LMC ou du runtime.
+* Le comportement du nouveau lanceur.
+* L’existence éventuelle d’un chemin de provisioning contournant Temporal.
 
-Ne supprime aucune ressource distante ni aucune donnée légitime. Vérifie également les ressources encore présentes dans Orq, notamment les Identities globales et leurs budgets, afin d’éviter les collisions et les doublons.
+Notre architecture doit conserver Temporal comme moteur d’orchestration. Aucun fallback de provisioning direct ne doit contourner silencieusement Temporal.
 
-3. Préparer le lancement nominal
+2. Anciens workflows Running
 
-Je veux pouvoir ouvrir mon tunnel Temporal habituel, lancer le LMC complet avec ./lmc-full-dev et effectuer le provisioning uniquement depuis l’UI.
+Identifie précisément les anciens workflows toujours actifs, leurs projets associés, leurs Activities en attente et les raisons pour lesquelles ils ne sont pas terminés.
 
-Prépare une configuration nominale de qualification activant correctement les Workers, le Dispatcher et les phases de provisioning nécessaires.
+Vérifie s’ils peuvent interférer avec le dernier provisioning.
 
-Il ne doit plus être nécessaire de modifier manuellement les feature flags entre chaque test.
+Détermine la procédure de cancellation ou de termination appropriée lorsqu’elle est nécessaire et sûre.
 
-N’utilise pas –resume-retained-outbox pour réactiver aveuglément les anciennes opérations.
+Ne les annule pas et ne les termine pas sans mon autorisation. Vérifie auparavant les éventuelles mutations en cours et leurs conséquences.
 
-Préserve le mode de développement classique et les protections des environnements non configurés pour le provisioning.
+3. Agents non provisionnés
 
-4. Corriger les véritables défauts
+Identifie la cause racine exacte de l’absence des agents malgré la création des autres ressources.
 
-Si tu identifies des problèmes qui peuvent également se produire dans un environnement propre ou lors d’une utilisation normale du LMC, corrige-les.
+Vérifie notamment :
 
-Le nettoyage de l’environnement ne doit pas servir à masquer des défauts d’implémentation.
+* L’inclusion effective du stage Agents dans le plan du Parent.
+* Les feature flags et la composition du runtime.
+* L’enregistrement des workflows et Activities Agents.
+* L’éligibilité de mon utilisateur ENG_COMP/USE.
+* Les configurations des modèles et préférences.
+* Les snapshots et mappings.
+* Les Product Keys.
+* Les statuts, erreurs et dépendances de la phase Agents.
 
-Vérifie notamment l’idempotence, la convergence, la gestion des ressources existantes, la récupération après erreur et la poursuite des phases indépendantes.
+Distingue bien l’activation du provisioning Agents de l’activation de leur exécution runtime. Le provisioning doit fonctionner tout en conservant executionQualified=false et sans outils MCP.
 
-Vérifie également que la qualification intégrée couvre réellement les cinq phases Project, Identities, Budgets, Models et Agents, sans injecter artificiellement des états SUCCEEDED.
+4. Corrections et reprise
 
-Réutilise les preuves existantes lorsqu’elles sont suffisantes.
+Corrige directement les défauts locaux identifiés, dans un nouvel espace cumulatif si nécessaire, en préservant la baseline actuelle.
 
-Concernant les 72 failures et 7 errors de la suite backend globale, distingue les problèmes historiques des éventuelles régressions introduites par nos modifications.
+Ne recrée pas mon projet LMC et ne supprime pas les ressources déjà provisionnées.
 
-5. Objectif final
+Je veux pouvoir reprendre exactement ce projet, cliquer à nouveau sur APPLY et obtenir les agents manquants, tout en réutilisant les ressources existantes.
 
-Prépare réellement l’environnement pour que mon prochain test puisse se dérouler sans aucune intervention de ta part :
+Vérifie également qu’en l’absence réelle de connexion à Temporal, aucune nouvelle mutation de provisioning ne peut contourner le workflow attendu.
 
-* Lancement du LMC.
-* Création d’un projet.
-* Configuration des utilisateurs, budgets et modèles.
-* Un seul APPLY.
-* Provisioning automatique de toutes les ressources jusqu’aux Agents.
+Réalise les tests de régression ciblés nécessaires. Ne relance pas inutilement les anciennes campagnes de qualification.
 
-Je ne veux pas simplement un nouveau rapport expliquant pourquoi ce n’est pas encore possible. Je veux que tu résolves tous les blocages locaux et opérationnels qui peuvent être résolus dans le périmètre autorisé.
+Aucune mutation Orq distante, annulation de workflow distant, opération Git, modification d’infrastructure ou intervention sur les autres repositories sans autorisation.
 
-Avance de manière autonome.
+Mets à jour la mémoire projet et donne-moi un bilan précis des causes, corrections et preuves, puis indique-moi lorsque je peux reprendre le provisioning du même projet depuis l’UI.
 
-Ne remplace pas la Management Key sans preuve de sa nécessité.
-
-Aucune mutation Orq distante, suppression de ressources distantes, opération Git, modification d’infrastructure ou intervention sur les autres repositories sans autorisation.
-
-Conserve toutes nos décisions précédentes et mets à jour la mémoire projet.
-
-À la fin, explique précisément quels problèmes provenaient des anciennes campagnes, quels défauts ont été corrigés et si l’environnement est réellement prêt pour un test nominal autonome.
+Nous sommes désormais très proches de la fin. Ne rouvre aucun autre chantier.
