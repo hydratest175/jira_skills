@@ -1,29 +1,29 @@
-Le provisioning complet a enfin fonctionné sur mon précédent projet. En revanche, ce nouveau test révèle un défaut de récupération après indisponibilité de Temporal.
+Nous avons déjà rencontré ce problème de confirmation des capabilities Models lors d’une précédente campagne et demandé sa correction.
 
-Corrige ce problème de manière générique, et pas uniquement pour mon nouveau projet de test.
+Il se reproduit désormais lors de la création d’un nouveau modèle.
 
-* La déduplication doit tenir compte à la fois du statut métier du Parent et du statut de livraison de son outbox.
-* Un Parent PENDING dont l’outbox est définitivement FAILED ne doit pas être considéré comme une opération normalement réutilisable.
-* Implémente une reprise sûre après TEMPORAL_START_ATTEMPTS_EXHAUSTED, en privilégiant la relivraison idempotente avec le même Workflow ID lorsque cela est possible.
-* Si une nouvelle génération est nécessaire, préserve l’historique et démontre préalablement l’absence de workflow actif ou de mutation engagée.
-* Distingue une indisponibilité avant démarrage d’un résultat inconnu après une tentative de démarrage.
-* Vérifie que le runtime détecte automatiquement le retour de Temporal après une interruption de connexion.
-* Vérifie que l’UI affiche clairement l’indisponibilité de Temporal et l’état réel de la livraison.
+Je veux que tu corriges définitivement l’ensemble du contrat Models, et non uniquement la combinaison de capabilities utilisée dans ce test.
 
-Challenge également notre mécanisme de déduplication pour tous les autres états d’échec de livraison, afin d’éviter de découvrir le même défaut sous un autre code d’erreur.
+* Identifie pourquoi la correction précédente ne couvre pas ce scénario.
+* Vérifie l’intégralité des chemins CREATE, UPDATE, REUSE, confirmation et recovery.
+* Mutualise leur logique de parsing et de comparaison lorsque cela est pertinent.
+* Vérifie la représentation exacte de chaque capability dans les réponses Orq, notamment les champs top-level et metadata.
+* Identifie une source fournisseur fiable permettant de confirmer Vision et Reasoning lorsque ces champs sont absents du LIST.
+* Ne considère jamais arbitrairement un champ absent comme false ou comme conforme à la configuration demandée.
+* Vérifie également les autres paramètres du modèle pour anticiper d’éventuels problèmes similaires.
 
-Qualifie les scénarios suivants :
+Utilise les véritables réponses Orq, le SDK existant, les preuves des qualifications précédentes et l’implémentation du Mock LMC.
 
-* Temporal indisponible au démarrage du LMC.
-* Temporal indisponible au moment du premier APPLY.
-* Temporal redevenu disponible après épuisement des tentatives.
-* Réponse de démarrage perdue alors que le workflow existe.
-* Second APPLY après échec de livraison.
-* Plusieurs APPLY concurrents.
-* Redémarrage du runtime pendant une livraison.
+Qualifie toutes les combinaisons des quatre capabilities, aussi bien en création qu’en modification, avec des fixtures représentatives du fournisseur réel.
 
-Je veux pouvoir conserver mon nouveau projet, relancer le LMC et terminer son provisioning sans intervention manuelle en base.
+Si certaines capabilities ne sont pas vérifiables via les APIs disponibles, identifie précisément cette limitation et propose un traitement fiable, sans masquer une divergence ni affaiblir la validation.
 
-Ne remets pas en question les mécanismes de provisioning Orq qui viennent enfin de fonctionner.
+Concernant mon projet actuel, le modèle existe déjà dans Orq et son candidat est persisté. Réconcilie-le lorsque sa conformité est démontrée, sans le recréer ni effectuer de PATCH inutile.
 
-Préserve toutes nos contraintes précédentes, effectue les corrections et tests ciblés, puis mets à jour la mémoire projet. Aucune mutation distante sans autorisation.
+Je veux ensuite que le provisioning puisse reprendre automatiquement jusqu’aux Agents sur le même projet.
+
+Ne modifie pas les mécanismes Temporal et Agents qui ont enfin fonctionné lors des précédentes campagnes.
+
+Effectue les corrections et qualifications nécessaires avant de me demander un nouveau test. Préserve toutes nos contraintes précédentes et mets à jour la mémoire projet.
+
+Aucune nouvelle mutation distante sans autorisation.
