@@ -1,23 +1,34 @@
-Le scénario AGENTS_ONLY fonctionne désormais correctement jusqu’à l’exécution des Activities. Le blocage restant concerne les POST /v2/agents.
+En complément de la correction actuellement en cours, je souhaite que tu alignes la configuration des modèles dans le LMC avec celle d’Orq, en te référant aux captures fournies.
 
-Nous avons pourtant déjà qualifié la création réelle des agents lors d’AGENT-Q0 et CONT-Q, et le Mock LMC disposait également d’une implémentation fonctionnelle.
+Capabilities
 
-Je souhaite donc que tu :
+Les options actuellement proposées dans le LMC ne correspondent pas exactement à celles d’Orq.
 
-* Comparaisons à l’appui, identifies les différences exactes entre les payloads précédemment qualifiés et les payloads actuellement envoyés.
-* Vérifies notamment les références Models, les IDs, les folders, les noms, instructions, system_prompt, paramètres obligatoires, permissions et scopes des Product Keys.
-* Exploites les rapports, scripts et preuves des qualifications réelles précédentes avant toute nouvelle expérimentation.
-* Corriges le mécanisme de diagnostic pour conserver le statut HTTP exact, le code d’erreur fournisseur, un message filtré et les identifiants de corrélation disponibles, sans exposer de secrets ni de données sensibles.
-* Vérifies que cette insuffisance de diagnostic ne concerne pas également les autres phases du provisioning.
+Orq expose :
 
-Ne conclus pas à un rejet déterministe du payload sans preuve suffisante. Le statut HTTP exact et la réponse fournisseur n’ont actuellement pas été conservés.
+* Function calling
+* Vision
+* Structured Output
+* Reasoning
 
-Corrige les causes démontrées et qualifie les corrections localement.
+Vérifie la correspondance exacte entre les champs du LMC et le contrat API Orq.
 
-Si une observation réelle supplémentaire est indispensable, prépare un test fournisseur minimal, ciblé exclusivement sur la création d’un spécialiste, et demande-moi l’autorisation de l’exécuter. Ne me demande pas de refaire une campagne complète depuis l’UI pour obtenir un simple message d’erreur.
+Aligne les options affichées dans le LMC avec celles réellement supportées par Orq. Vérifie toute la chaîne : frontend, backend, persistance, snapshots, payloads CREATE/PATCH et confirmation distante.
 
-Préserve mon projet LMC actuel et toutes les ressources déjà provisionnées. Vérifie l’absence réelle des agents avant toute nouvelle tentative afin d’éviter les doublons.
+Une capacité cochée ou décochée dans le LMC doit être correctement répercutée dans Orq.
 
-L’objectif est que je puisse ensuite relancer le LMC et cliquer une seule fois sur APPLY pour terminer le provisioning des agents.
+Ne considère pas un champ absent de la réponse LIST comme une valeur false. Utilise le mécanisme de confirmation fournisseur approprié.
 
-Aucun nouveau chantier, aucune modification d’infrastructure, aucune mutation distante sans autorisation. Mets à jour la mémoire projet.
+Conserve Project default séparément, puisqu’il s’agit d’une configuration propre au LMC et non d’une capability Orq.
+
+Modifications UI supplémentaires
+
+* Remplacer « Provider API key (optional) » par « Provider API key ». Conserver le comportement actuel permettant de laisser le champ vide lors d’une modification pour conserver la clé existante.
+* Remplacer « Provider model » par « Model ID », dans les formulaires de création et de modification.
+* Harmoniser les libellés des capabilities avec ceux d’Orq.
+
+Intègre ces modifications à la correction actuellement en cours, sans créer un nouveau chantier.
+
+Vérifie que la modification des capabilities fonctionne également sur un modèle déjà provisionné, sans recréer le modèle ni bloquer inutilement le provisioning des agents.
+
+Préserve toutes nos protections et contraintes précédentes.
