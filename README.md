@@ -1,30 +1,23 @@
-Corrige le défaut identifié concernant le plan AGENTS_ONLY, pour lequel le Parent est créé sans enfant Agents préattaché, provoquant TEMPORAL_DISPATCH_STATE_INVALID.
+Le scénario AGENTS_ONLY fonctionne désormais correctement jusqu’à l’exécution des Activities. Le blocage restant concerne les POST /v2/agents.
 
-Ne te limite pas à ce scénario : vérifie que tous les plans de provisioning partiel respectent correctement les préconditions du Dispatcher, notamment lorsqu’une phase intermédiaire ou finale constitue la première phase à exécuter.
+Nous avons pourtant déjà qualifié la création réelle des agents lors d’AGENT-Q0 et CONT-Q, et le Mock LMC disposait également d’une implémentation fonctionnelle.
 
-Vérifie également la cohérence entre la planification, l’attachement du premier child, la création du Parent et la livraison de l’outbox.
+Je souhaite donc que tu :
 
-Qualifie réellement le scénario AGENTS_ONLY jusqu’au démarrage du workflow Temporal et à l’exécution des Activities contre Orq simulé avant de me demander de refaire un APPLY.
+* Comparaisons à l’appui, identifies les différences exactes entre les payloads précédemment qualifiés et les payloads actuellement envoyés.
+* Vérifies notamment les références Models, les IDs, les folders, les noms, instructions, system_prompt, paramètres obligatoires, permissions et scopes des Product Keys.
+* Exploites les rapports, scripts et preuves des qualifications réelles précédentes avant toute nouvelle expérimentation.
+* Corriges le mécanisme de diagnostic pour conserver le statut HTTP exact, le code d’erreur fournisseur, un message filtré et les identifiants de corrélation disponibles, sans exposer de secrets ni de données sensibles.
+* Vérifies que cette insuffisance de diagnostic ne concerne pas également les autres phases du provisioning.
 
-Concernant la génération 2 actuellement bloquée, prépare sa récupération automatique et sûre, en exploitant les preuves qu’aucune tentative Temporal ni mutation Orq n’a eu lieu. Préserve l’historique et les protections existantes.
+Ne conclus pas à un rejet déterministe du payload sans preuve suffisante. Le statut HTTP exact et la réponse fournisseur n’ont actuellement pas été conservés.
 
-Je veux pouvoir reprendre le même projet LMC depuis l’UI sans recréer les ressources déjà provisionnées.
+Corrige les causes démontrées et qualifie les corrections localement.
 
-Profite également de cette correction pour améliorer l’UI :
+Si une observation réelle supplémentaire est indispensable, prépare un test fournisseur minimal, ciblé exclusivement sur la création d’un spécialiste, et demande-moi l’autorisation de l’exécuter. Ne me demande pas de refaire une campagne complète depuis l’UI pour obtenir un simple message d’erreur.
 
-* Ajouter Agents dans le panneau Orq project provisioning, au même niveau que Project, Identity, Budget et Models.
-* Afficher son véritable statut à partir des données backend.
-* Vérifier que le statut Overall tient correctement compte de la phase Agents.
-* Mettre à jour la description du panneau pour inclure les Agents.
-* Distinguer une phase non démarrée, en cours, réussie, réutilisée, échouée ou nécessitant une réconciliation.
-* Afficher un diagnostic compréhensible lorsque le Dispatcher n’a pas pu démarrer le workflow.
+Préserve mon projet LMC actuel et toutes les ressources déjà provisionnées. Vérifie l’absence réelle des agents avant toute nouvelle tentative afin d’éviter les doublons.
 
-Ne crée pas d’onglet Agents dédié pour le moment. Nous déciderons ultérieurement de son contenu lorsque les fonctionnalités de personnalisation des agents seront définies.
+L’objectif est que je puisse ensuite relancer le LMC et cliquer une seule fois sur APPLY pour terminer le provisioning des agents.
 
-Ne commence aucun chantier Connectors, MCP, Skills ou autre intégration externe.
-
-Préserve la nouvelle UI, le lancement autonome avec ./lmc-full-dev et toutes nos contraintes précédentes.
-
-Effectue les corrections et les tests ciblés nécessaires de manière autonome. Aucune mutation distante sans autorisation.
-
-Mets à jour la mémoire projet et indique-moi lorsque je peux relancer le LMC et reprendre le provisioning du même projet avec un seul APPLY.
+Aucun nouveau chantier, aucune modification d’infrastructure, aucune mutation distante sans autorisation. Mets à jour la mémoire projet.
