@@ -1,58 +1,40 @@
-Corrige les défauts identifiés, mais je souhaite cette fois-ci une qualification complète du mécanisme de confirmation des Agents avant tout nouveau test UI.
+Corrige les deux défauts identifiés.
 
-Confirmation read-after-write
+1. Confirmation de l’orchestrateur
 
-* Réutilise la boucle de readiness déjà qualifiée dans CONT-Q.
-* Applique-la après CREATE, PATCH et lors des opérations de récupération.
-* Effectue des lectures GET espacées avec un nombre de tentatives et un délai total bornés.
-* Ne rejoue jamais une mutation simplement parce que sa confirmation n’est pas immédiatement disponible.
-* Confirme l’identité exacte, le projet, la version et la configuration attendue.
+L’orchestrateur 1.0.0 existe déjà dans Orq. Aucun nouveau CREATE ou PATCH ne doit être effectué tant que sa configuration réelle n’a pas été comparée précisément avec le manifest attendu.
 
-Comparaison des manifests
+* Relis le candidat existant et identifie la divergence exacte entre les objets tools attendus et observés.
+* Rends leur comparaison indépendante de l’ordre si celui-ci n’a effectivement aucune incidence fonctionnelle.
+* Vérifie précisément le champ requires_approval et les autres propriétés. Ne masque aucune divergence réelle de configuration ou de sécurité.
+* Applique une comparaison canonique cohérente aux tools natifs et MCP, conformément à leurs contrats respectifs.
+* Vérifie les dépendances réelles vers les spécialistes GitLab 1.0.1 et Jira 1.0.2.
+* Réconcilie l’orchestrateur existant lorsque sa conformité est démontrée, puis persiste correctement son mapping, sa version et ses dépendances.
 
-* Rends la comparaison des tools indépendante de leur ordre, lorsque le contrat fournisseur confirme que celui-ci est sans importance.
-* Préserve la comparaison exacte de leurs identifiants, configurations et dépendances.
-* Normalise uniquement les différences de représentation des prompts dont l’équivalence est démontrée, notamment les retours à la ligne.
-* Ne masque aucune véritable divergence fonctionnelle.
+Aucune nouvelle version ne doit être créée si la configuration actuelle est conforme.
 
-Diagnostics
+2. Runtime resolver
 
-Ne réduis plus toutes les divergences à AGENT_CONFIRMATION_MISSING sans conserver de détails exploitables.
+Corrige l’incohérence concernant les spécialistes issus d’une opération PARTIAL.
 
-Conserve les versions attendues et observées, les hashes des prompts, les différences de tools, les champs divergents, le nombre de lectures et les erreurs fournisseur filtrées.
+Une ressource individuellement confirmée, publiée, disposant d’un mapping ACTIVE et d’une version valide doit pouvoir constituer une dépendance, même si son opération d’origine est globalement PARTIAL.
 
-Aucun secret ni contenu sensible dans les logs.
+Préserve les vérifications d’ownership, d’autorisation, de version et de validité des mappings.
 
-Reprise de mon projet actuel
+Maintiens executionQualified=false et l’exécution runtime désactivée.
 
-Les mutations de la génération 9 ont été acceptées.
+3. Qualification finale
 
-Commence par relire les agents existants dans Orq, notamment GitLab 1.0.1 et Jira 1.0.2, pour déterminer si leur configuration est désormais conforme.
+Vérifie intégralement le manifest réel des trois agents désormais existants, ainsi que leurs tools, modèles, prompts, versions et dépendances.
 
-Si elle l’est, réconcilie leurs mappings sans effectuer de nouveau PATCH et sans générer de nouvelle version.
+Utilise ces véritables réponses Orq comme fixtures de régression, après assainissement des informations sensibles.
 
-Le prochain APPLY doit uniquement effectuer les opérations réellement manquantes, notamment la création de l’orchestrateur.
+Ne me demande pas de refaire un APPLY uniquement pour découvrir une nouvelle divergence de représentation.
 
-Qualification
+Si toutes les ressources distantes sont déjà conformes, je souhaite que le prochain APPLY soit exclusivement une opération de convergence et de réutilisation, sans aucune création ou modification d’agent.
 
-Vérifie l’intégralité du mécanisme de confirmation, y compris celui de l’orchestrateur, ses versions et ses dépendances.
+Vérifie que le statut global peut enfin atteindre SUCCEEDED et qu’un second APPLY inchangé ne provoque aucune mutation supplémentaire.
 
-Teste notamment :
+Préserve mon projet actuel, toutes les ressources existantes et nos contraintes précédentes. Aucune nouvelle mutation Orq sans autorisation.
 
-* Une mutation acceptée mais visible seulement après plusieurs lectures.
-* Des tools retournés dans un ordre différent.
-* Une normalisation fournisseur équivalente des prompts.
-* Une véritable divergence de configuration.
-* Une confirmation impossible après expiration du délai.
-* La reprise d’une mutation déjà effectuée.
-* L’absence de versions supplémentaires inutiles.
-
-Réutilise les preuves réelles du Mock LMC, AGENT-Q0 et CONT-Q.
-
-Challenge également les mécanismes de confirmation des autres ressources pour vérifier que ce même défaut n’existe pas ailleurs.
-
-Ne me demande pas de refaire un APPLY avant d’avoir corrigé et qualifié ces comportements.
-
-Préserve les ressources existantes, les protections contre les doublons, le lancement autonome et toutes nos contraintes précédentes.
-
-Aucune mutation distante sans autorisation. Aucun nouveau chantier. Mets à jour la mémoire projet.
+Mets à jour la mémoire projet et fournis les preuves de conformité avant le prochain test UI.
