@@ -1,29 +1,83 @@
-Corrige le problème identifié concernant le parser Agents et le champ model retourné sous forme d’objet par Orq.
+Corrige les problèmes identifiés en respectant les points suivants.
 
-Ne te limite cependant pas à ce champ.
+1. Attachement des tools MCP
 
-Compare intégralement les parsers Agents CREATE, GET, LIST, PATCH et Versions avec les réponses réelles conservées dans les preuves AGENT-Q0, CONT-Q et le Mock LMC.
+Je souhaite clarifier notre précédente décision concernant le MCP.
 
-Vérifie tous les champs, leurs types, leur structure, les champs optionnels, les identifiants, les versions et les dépendances orchestrateur/spécialistes.
+Nous avons décidé de reporter les modifications du serveur MCP, la propagation du Project ID, l’isolation par projet, le BFF et la qualification runtime.
 
-Adapte les fixtures et les tests pour qu’ils reproduisent fidèlement les véritables réponses Orq. Je ne veux pas découvrir une nouvelle erreur de parsing au prochain APPLY.
+Cependant, cela ne signifie pas que les agents doivent être provisionnés sans leurs tools MCP.
 
-Vérifie également que l’identifiant candidat d’une ressource créée peut être conservé de manière sûre même si la validation complète de son manifest échoue, sans promouvoir prématurément son mapping comme valide.
+Dans le Mock LMC, les spécialistes Jira et GitLab étaient déjà provisionnés avec leurs outils respectifs.
 
-Concernant mon projet actuel :
+Je souhaite retrouver ce comportement :
 
-* Recherche en lecture seule les deux spécialistes potentiellement déjà créés.
-* Vérifie leur ownership, leur identité exacte et leur configuration.
-* Réconcilie leurs mappings lorsque les preuves sont suffisantes.
-* Ne rejoue aucun CREATE à l’aveugle.
-* Prépare la reprise automatique permettant de réutiliser les spécialistes existants et de provisionner uniquement les ressources et versions manquantes.
+* Spécialiste Jira avec les tools MCP Jira existants.
+* Spécialiste GitLab avec les tools MCP GitLab existants.
+* Orchestrateur avec les deux spécialistes et leurs versions correspondantes.
 
-Qualifie également la création et la confirmation de l’orchestrateur contre les véritables contrats de réponse Orq avant de me demander de refaire un test.
+Inspecte et réutilise la logique fonctionnelle du Mock LMC ainsi que les contrats fournisseurs déjà qualifiés.
 
-Préserve l’ensemble des ressources déjà provisionnées, le lancement autonome du LMC et toutes nos contraintes précédentes.
+Remplace le catalogue MCP différé vide par le catalogue réel lorsque son attachement peut être effectué de manière sûre avec les configurations MCP existantes.
 
-Corrige directement les défauts locaux, effectue les tests ciblés nécessaires et mets à jour la mémoire projet.
+Vérifie également que la présence des tools dans les manifests est correctement confirmée après provisioning.
 
-Aucune nouvelle mutation Orq distante sans autorisation.
+Ne modifie ni le serveur MCP, ni le BFF, ni Engineering Companion, ni la configuration du serveur MCP partagé dans Orq.
 
-Je veux ensuite pouvoir relancer le LMC et cliquer sur APPLY depuis le même projet, sans intervention intermédiaire de ta part.
+N’implémente aucune isolation par projet, aucune propagation supplémentaire du Project ID et aucune nouvelle HTTPRoute.
+
+Maintiens executionQualified=false et les protections empêchant l’activation runtime non qualifiée.
+
+Si l’attachement des tools nécessite réellement de reprendre un chantier externe, identifie précisément cette dépendance sans bloquer artificiellement la création des agents.
+
+Ne modifie pas les Guardrails ou Evaluators.
+
+2. Contrat API Agents
+
+Reprends la logique fonctionnelle du Mock LMC :
+
+* Distinguer les parsers des réponses POST/PATCH des parsers GET/LIST.
+* Persister les informations candidates retournées par les mutations.
+* Effectuer ensuite un GET de confirmation.
+* Valider le manifest complet à partir de cette lecture.
+* Vérifier tous les champs des spécialistes, de l’orchestrateur, des tools, des versions et des dépendances.
+
+Compare intégralement notre implémentation avec le Mock LMC et les preuves réelles AGENT-Q0 et CONT-Q.
+
+Adapte les fixtures pour reproduire fidèlement les réponses du fournisseur.
+
+3. Product Keys
+
+Identifie la cause du 403 INSUFFICIENT_SCOPE rencontré sur le spécialiste GitLab.
+
+Compare les permissions effectives, le scope, le workspace et le cycle de vie des Product Keys.
+
+Challenge la nécessité de créer une Product Key par item plutôt que par opération Agents, en comparant notamment avec le Mock LMC.
+
+Préserve les garanties de sécurité et de nettoyage. N’élargis pas arbitrairement les permissions.
+
+4. Reprise du projet actuel
+
+Le PATCH Jira a réussi dans Orq.
+
+Réconcilie son état et sa version lorsque les preuves sont suffisantes. Vérifie également l’état réel du spécialiste GitLab.
+
+Réutilise les agents existants et applique uniquement les modifications nécessaires, notamment l’attachement des tools et la mise à jour des versions lorsque la configuration le nécessite.
+
+Provisionne ensuite l’orchestrateur avec les dépendances exactes.
+
+Aucun CREATE à l’aveugle, aucun doublon et aucune version supplémentaire inutile.
+
+5. Qualification
+
+Qualifie l’intégralité du cycle Agents : CREATE, GET, PATCH, REUSE, attachement des tools, confirmation des manifests, versions et dépendances.
+
+Ne me demande pas de refaire un APPLY pour découvrir une nouvelle incompatibilité de parsing.
+
+Corrige directement les défauts locaux identifiés et effectue les tests ciblés nécessaires.
+
+Préserve mon projet actuel, les ressources existantes, le lancement autonome du LMC et toutes nos contraintes précédentes.
+
+Aucune mutation distante sans autorisation.
+
+Mets à jour la mémoire projet et indique-moi lorsque je peux relancer le LMC et terminer le provisioning du même projet avec un seul APPLY.
