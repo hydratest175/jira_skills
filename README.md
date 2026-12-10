@@ -1,29 +1,33 @@
-Nous avons déjà rencontré ce problème de confirmation des capabilities Models lors d’une précédente campagne et demandé sa correction.
+Je valide les deux améliorations proposées :
 
-Il se reproduit désormais lors de la création d’un nouveau modèle.
+* Réconciliation automatique et bornée des leases CREATE_UNCERTAIN, avec preuve suffisante d’absence ou d’ownership avant toute suppression ou recréation de Product Key.
+* Clé d’idempotence de bout en bout pour le POST APPLY, générée côté navigateur et persistée côté backend. Une nouvelle intention de provisioning doit disposer d’une nouvelle clé, tandis qu’une retransmission de la même demande doit conserver sa clé.
 
-Je veux que tu corriges définitivement l’ensemble du contrat Models, et non uniquement la combinaison de capabilities utilisée dans ce test.
+Cependant, j’ai retenté plusieurs APPLY sans modifier la configuration et aucun n’a fonctionné. Il ne s’agit donc pas simplement d’un clic isolé ayant échoué.
 
-* Identifie pourquoi la correction précédente ne couvre pas ce scénario.
-* Vérifie l’intégralité des chemins CREATE, UPDATE, REUSE, confirmation et recovery.
-* Mutualise leur logique de parsing et de comparaison lorsque cela est pertinent.
-* Vérifie la représentation exacte de chaque capability dans les réponses Orq, notamment les champs top-level et metadata.
-* Identifie une source fournisseur fiable permettant de confirmer Vision et Reasoning lorsque ces champs sont absents du LIST.
-* Ne considère jamais arbitrairement un champ absent comme false ou comme conforme à la configuration demandée.
-* Vérifie également les autres paramètres du modèle pour anticiper d’éventuels problèmes similaires.
+Je veux que tu identifies précisément pourquoi les APPLY successifs ne permettent pas de reprendre le provisioning.
 
-Utilise les véritables réponses Orq, le SDK existant, les preuves des qualifications précédentes et l’implémentation du Mock LMC.
+Vérifie toute la chaîne :
 
-Qualifie toutes les combinaisons des quatre capabilities, aussi bien en création qu’en modification, avec des fixtures représentatives du fournisseur réel.
+* Gestion du clic et de l’état du bouton APPLY.
+* Envoi effectif de la requête HTTP.
+* Gestion des erreurs réseau côté frontend.
+* Polling, états React et éventuels verrous persistants.
+* Réception et traitement de la requête côté backend.
+* Déduplication des opérations précédemment échouées.
+* Leases incertaines et autres barrières de reprise.
+* Planification et livraison du nouveau workflow Temporal.
 
-Si certaines capabilities ne sont pas vérifiables via les APIs disponibles, identifie précisément cette limitation et propose un traitement fiable, sans masquer une divergence ni affaiblir la validation.
+Reproduis le scénario actuel dans tes tests : premier provisioning partiellement réussi, GitLab confirmé, erreur réseau pendant la création de la Product Key Jira, puis plusieurs APPLY successifs.
 
-Concernant mon projet actuel, le modèle existe déjà dans Orq et son candidat est persisté. Réconcilie-le lorsque sa conformité est démontrée, sans le recréer ni effectuer de PATCH inutile.
+Le comportement attendu est que le système puisse reprendre automatiquement les opérations manquantes, lorsque la reprise est sûre, sans recréer les ressources existantes.
 
-Je veux ensuite que le provisioning puisse reprendre automatiquement jusqu’aux Agents sur le même projet.
+Ne te contente pas d’ajouter la clé d’idempotence : identifie et corrige la cause racine du blocage des APPLY successifs.
 
-Ne modifie pas les mécanismes Temporal et Agents qui ont enfin fonctionné lors des précédentes campagnes.
+Qualifie également le scénario où le backend reçoit un APPLY mais où le navigateur ne reçoit pas sa réponse.
 
-Effectue les corrections et qualifications nécessaires avant de me demander un nouveau test. Préserve toutes nos contraintes précédentes et mets à jour la mémoire projet.
+Je veux pouvoir reprendre mon projet actuel sans le recréer, sans manipulation manuelle en base et sans intervention de ta part pendant le provisioning.
 
-Aucune nouvelle mutation distante sans autorisation.
+Préserve les mécanismes qui fonctionnent déjà. Aucun refactoring inutile, aucune mutation Orq distante sans autorisation.
+
+Effectue les corrections et les tests ciblés nécessaires, puis mets à jour la mémoire projet.
