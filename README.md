@@ -1,67 +1,118 @@
-Le provisioning de mon dernier projet a finalement réussi intégralement.
+La baseline fonctionnelle lcc-orq-provisioning-final-reliability à Alembic 0038 est désormais figée et validée.
 
-Nous entrons désormais dans la phase de qualification finale et de préparation à la livraison du LMC.
+Nous passons à la qualification multi-utilisateurs, multi-modèles, incrémentale et d’idempotence, conformément à notre roadmap.
 
-Pour cette première étape, je souhaite figer la baseline fonctionnelle lcc-orq-provisioning-final-reliability à Alembic 0038 et conserver toutes les preuves de réussite.
+1. Préparation des données utilisateurs
 
-1. Vérification du dernier provisioning
+Actuellement, je suis le seul utilisateur disponible dans notre environnement local, alors que le LMC d’origine dispose de nombreux utilisateurs.
 
-Vérifie en lecture seule :
+Avant de commencer la campagne :
 
-* Le statut global du Parent et de ses children Temporal.
-* Les historiques, Workflow IDs et Run IDs.
-* Le Project Orq.
-* Les Identities.
-* Les Project et Identity Budgets.
-* Les Models et leurs capabilities.
-* Les spécialistes Jira et GitLab.
-* L’orchestrateur, ses versions et ses dépendances.
-* Les tools MCP attachés.
-* La cohérence des mappings PostgreSQL.
+* Récupère l’ensemble des utilisateurs disponibles dans les données initiales du LMC, en privilégiant les sources de développement et les mécanismes de synchronisation existants autorisés.
+* Préserve leurs identifiants Keycloak, noms et e-mails.
+* Assure la cohérence entre PostgreSQL, Keycloak et SpiceDB.
+* Récupère les éventuelles données organisationnelles nécessaires.
+* Vérifie que je peux sélectionner ces utilisateurs normalement depuis l’UI.
+
+Il n’est pas nécessaire de récupérer les anciens projets.
+
+Ne réimporte aucun ancien mapping Orq, saga, outbox, lease ou historique de provisioning. Préserve nos projets actuels, leurs mappings et nos preuves de qualification.
+
+Cette récupération ne doit déclencher aucun provisioning Orq automatique ni attribuer de nouveaux droits aux utilisateurs.
+
+2. Qualification multi-utilisateurs et multi-modèles
+
+Une fois les utilisateurs disponibles, prépare la campagne de qualification réelle sur un nouveau projet LMC.
+
+Configuration initiale :
+
+* Deux utilisateurs éligibles ENG_COMP/USE.
+* Deux modèles différents.
+* Un modèle par défaut au niveau du projet.
+* Des préférences de modèle différentes pour les deux utilisateurs.
+* Un budget projet.
+* Deux budgets Identity.
+
+Sélectionne des utilisateurs autorisés pour les tests et vérifie leurs éventuelles Identities et budgets globaux existants afin de ne pas affecter d’autres projets.
+
+3. Scénarios à qualifier
+
+T1 — Provisioning nominal complet
+
+Un seul APPLY doit provisionner :
+
+* 1 Project.
+* 2 Identities, avec réutilisation si elles existent déjà.
+* 1 Project Budget.
+* 2 Identity Budgets.
+* 2 Models.
+* 2 spécialistes Jira.
+* 2 spécialistes GitLab.
+* 2 orchestrateurs personnels.
+* 4 versions orchestrateurs au total, soit une version par modèle et par utilisateur.
+* Les tools MCP et dépendances correspondantes.
+
+T2 — Idempotence
+
+Second APPLY sans modification. Aucune nouvelle ressource, aucun doublon et aucune version supplémentaire inutile.
+
+T3 — Ajout d’un troisième utilisateur
+
+Provisionner uniquement les ressources nécessaires au nouvel utilisateur.
+
+T4 — Modification du budget projet
+
+Mettre à jour le budget existant sans le recréer.
+
+T5 — Ajout d’un troisième modèle
+
+Provisionner le nouveau modèle et les versions Agents nécessaires.
+
+T6 — Modification d’un modèle existant
+
+Vérifier la mise à jour du modèle et la propagation cohérente aux agents concernés.
+
+T7 — Modification de la préférence de modèle d’un utilisateur
+
+Vérifier l’adaptation des agents concernés sans modification inutile des autres utilisateurs.
+
+T8 — Idempotence finale
+
+Dernier APPLY sans modification pour confirmer la convergence globale.
+
+4. Méthode de qualification
+
+Pour chaque scénario, vérifie :
+
+* Les ressources réelles dans Orq.
+* Les mappings PostgreSQL.
+* Les workflows Temporal.
+* Les versions et dépendances Agents.
+* Les tools MCP.
+* La cohérence des statuts UI.
 * L’absence de doublons.
-* L’absence de Product Keys résiduelles liées à nos opérations.
-* La résolution effective de l’ancienne lease CREATE_UNCERTAIN.
-* La reprise réussie du provisioning partiel.
+* L’absence de Product Keys résiduelles.
 
-Vérifie que les statuts affichés dans l’UI correspondent à l’état réel des ressources.
+Appuie-toi sur la mémoire projet et sur les documents LMC_FUNCTIONAL_BASELINE_0038.md et LMC_FINAL_QUALIFICATION_PLAN.md.
 
-2. Figer la baseline
+Je réaliserai personnellement les configurations et les APPLY depuis l’UI. Aucune intervention technique manuelle ne doit être nécessaire pendant le provisioning nominal.
 
-Documente précisément :
+5. Contraintes
 
-* Le workspace de référence.
-* La version Alembic.
-* La configuration de lancement.
-* L’architecture finale du provisioning.
-* Les fonctionnalités implémentées et réellement qualifiées.
-* Les limitations restantes.
-* Les preuves de réussite des dernières campagnes.
+* Préserve la baseline fonctionnelle figée.
+* Prépare les données dans un environnement local isolé et cohérent.
+* Aucune modification préventive du code.
+* Si un défaut est découvert, identifie sa cause et préserve la baseline avant toute correction.
+* Aucun nouveau chantier MCP, BFF, Documents, Skills ou GET Profile.
+* Maintiens executionQualified=false.
+* Aucune mutation distante hors des APPLY explicitement déclenchés ou des opérations que j’aurai autorisées.
+* Aucun Git, déploiement ou changement d’infrastructure.
+* Aucun audit ou consolidation Alembic à cette étape.
 
-Préserve cette baseline pour tous nos prochains travaux.
+Commence directement par récupérer les utilisateurs et préparer l’environnement.
 
-3. Préparation de la qualification finale
+Ensuite, donne-moi la procédure précise pour réaliser le premier scénario depuis l’UI avec ./lmc-full-dev.
 
-Prépare un plan de qualification concis couvrant :
+Nous avancerons progressivement dans les scénarios de qualification, puis dans le reste de notre roadmap.
 
-* Un projet entièrement neuf.
-* Plusieurs utilisateurs.
-* Plusieurs modèles.
-* Un provisioning complet avec un seul APPLY.
-* Un second APPLY sans modification.
-* L’ajout d’un utilisateur.
-* L’ajout ou la modification d’un modèle.
-* La modification des budgets.
-
-Ne lance pas encore cette campagne.
-
-Contraintes
-
-Cette étape est exclusivement consacrée à la vérification, à la documentation et à la préservation de notre baseline.
-
-Aucune modification du code, aucune nouvelle migration, aucun refactoring, aucune mutation Orq, aucune opération Git et aucun déploiement.
-
-Ne relance pas les campagnes de tests précédentes si les preuves existent déjà.
-
-Mets à jour la mémoire projet et fournis-moi un bilan synthétique de ce qui est réellement validé, des limitations restantes et du plan de qualification finale.
-
-Nous traiterons l’audit Alembic et la revue du code ultérieurement.
+Mets à jour la mémoire projet.
