@@ -1,118 +1,93 @@
-La baseline fonctionnelle lcc-orq-provisioning-final-reliability à Alembic 0038 est désormais figée et validée.
+Le scénario T4 échoue toujours malgré ta précédente correction.
 
-Nous passons à la qualification multi-utilisateurs, multi-modèles, incrémentale et d’idempotence, conformément à notre roadmap.
+J’ai modifié le montant, la période et le RPM du Project Budget, sauvegardé la configuration locale puis cliqué sur APPLY.
 
-1. Préparation des données utilisateurs
+L’UI continue d’afficher la génération 3 en SUCCEEDED, qui correspond à l’ancienne opération. Le budget reste CHANGES_PENDING avec une version synchronisée obsolète. L’interface affiche également “Submitting one global Orq provisioning request…”.
 
-Actuellement, je suis le seul utilisateur disponible dans notre environnement local, alors que le LMC d’origine dispose de nombreux utilisateurs.
+Je ne veux plus enchaîner les corrections ponctuelles suivies de tests manuels infructueux.
 
-Avant de commencer la campagne :
+1. Identifier la véritable cause
 
-* Récupère l’ensemble des utilisateurs disponibles dans les données initiales du LMC, en privilégiant les sources de développement et les mécanismes de synchronisation existants autorisés.
-* Préserve leurs identifiants Keycloak, noms et e-mails.
-* Assure la cohérence entre PostgreSQL, Keycloak et SpiceDB.
-* Récupère les éventuelles données organisationnelles nécessaires.
-* Vérifie que je peux sélectionner ces utilisateurs normalement depuis l’UI.
+Retrace mon dernier APPLY de bout en bout :
 
-Il n’est pas nécessaire de récupérer les anciens projets.
+* Gestion du clic et état React.
+* Détection des modifications sauvegardées.
+* État dirty du formulaire.
+* Génération et persistance de l’Idempotency Key.
+* Réutilisation éventuelle d’une ancienne intention terminale.
+* Émission effective du POST APPLY.
+* Réception backend et réponse HTTP.
+* Comparaison des snapshots désirés et appliqués.
+* Déduplication du Parent.
+* Création éventuelle d’une nouvelle génération.
+* Outbox et livraison Temporal.
 
-Ne réimporte aucun ancien mapping Orq, saga, outbox, lease ou historique de provisioning. Préserve nos projets actuels, leurs mappings et nos preuves de qualification.
+Détermine précisément pourquoi aucune nouvelle opération n’est visible malgré la configuration CHANGES_PENDING.
 
-Cette récupération ne doit déclencher aucun provisioning Orq automatique ni attribuer de nouveaux droits aux utilisateurs.
+Ne présume pas que la précédente correction du formulaire a résolu le problème.
 
-2. Qualification multi-utilisateurs et multi-modèles
+2. Corriger le mécanisme générique
 
-Une fois les utilisateurs disponibles, prépare la campagne de qualification réelle sur un nouveau projet LMC.
+Le mécanisme Save puis APPLY doit fonctionner uniformément pour toutes les modifications :
 
-Configuration initiale :
+* Project Budget.
+* Identity Budget.
+* Ajout ou modification de Model.
+* Ajout d’utilisateur.
 
-* Deux utilisateurs éligibles ENG_COMP/USE.
-* Deux modèles différents.
-* Un modèle par défaut au niveau du projet.
-* Des préférences de modèle différentes pour les deux utilisateurs.
-* Un budget projet.
-* Deux budgets Identity.
+Une configuration sauvegardée et différente de l’état appliqué doit permettre une nouvelle intention de provisioning.
 
-Sélectionne des utilisateurs autorisés pour les tests et vérifie leurs éventuelles Identities et budgets globaux existants afin de ne pas affecter d’autres projets.
+Une ancienne opération SUCCEEDED ne doit jamais bloquer une nouvelle intention valide ni être présentée comme le résultat de celle-ci.
 
-3. Scénarios à qualifier
+Préserve l’idempotence HTTP : retransmettre une même intention doit retrouver son opération exacte, tandis qu’une nouvelle intention doit utiliser une nouvelle clé.
 
-T1 — Provisioning nominal complet
+3. Corriger la visibilité dans l’UI
 
-Un seul APPLY doit provisionner :
+Distingue clairement :
 
-* 1 Project.
-* 2 Identities, avec réutilisation si elles existent déjà.
-* 1 Project Budget.
-* 2 Identity Budgets.
-* 2 Models.
-* 2 spécialistes Jira.
-* 2 spécialistes GitLab.
-* 2 orchestrateurs personnels.
-* 4 versions orchestrateurs au total, soit une version par modèle et par utilisateur.
-* Les tools MCP et dépendances correspondantes.
+* Le résultat du dernier provisioning terminé.
+* Les modifications locales en attente.
+* La soumission d’un nouvel APPLY.
+* L’opération actuellement exécutée.
+* Un éventuel échec de soumission.
 
-T2 — Idempotence
+Ne laisse pas indéfiniment l’interface dans l’état Submitting.
 
-Second APPLY sans modification. Aucune nouvelle ressource, aucun doublon et aucune version supplémentaire inutile.
+Le Project Manager doit comprendre immédiatement si sa nouvelle configuration a réellement été appliquée dans Orq.
 
-T3 — Ajout d’un troisième utilisateur
+4. Qualification avant mon prochain test
 
-Provisionner uniquement les ressources nécessaires au nouvel utilisateur.
+Reproduis réellement le parcours frontend/backend complet : projet provisionné, opération SUCCEEDED, modification du budget, Save, puis APPLY.
 
-T4 — Modification du budget projet
+Ne te limite pas à des tests unitaires du formulaire ou du backend indépendamment.
 
-Mettre à jour le budget existant sans le recréer.
+Vérifie notamment :
 
-T5 — Ajout d’un troisième modèle
+* Montants équivalents représentés différemment, par exemple 90 et 90.00.
+* Modification du montant seul.
+* Modification du RPM seul.
+* Modification de la période seule.
+* Modification simultanée des trois paramètres.
+* Nouvelle intention après une opération terminale.
+* Réponse HTTP perdue.
+* APPLY successifs.
+* Rechargement de la page.
+* Déclenchement effectif du plan BUDGET_ONLY.
 
-Provisionner le nouveau modèle et les versions Agents nécessaires.
+Vérifie également les mécanismes communs utilisés par les Models et les Users pour éviter que les prochains scénarios de qualification échouent pour les mêmes raisons.
 
-T6 — Modification d’un modèle existant
+5. Résultat attendu
 
-Vérifier la mise à jour du modèle et la propagation cohérente aux agents concernés.
+Je veux conserver lmc_test_7 et toutes ses ressources existantes.
 
-T7 — Modification de la préférence de modèle d’un utilisateur
+Le prochain APPLY doit mettre à jour le Project Budget existant dans Orq, conserver son ID et synchroniser les nouvelles valeurs.
 
-Vérifier l’adaptation des agents concernés sans modification inutile des autres utilisateurs.
+Aucune mutation inutile des Identities, Models ou Agents.
 
-T8 — Idempotence finale
+Préserve la baseline fonctionnelle 0038 et les qualifications déjà acquises.
 
-Dernier APPLY sans modification pour confirmer la convergence globale.
+Corrige les défauts dans la baseline cumulative de qualification actuelle, sans refactoring inutile.
 
-4. Méthode de qualification
+Aucune mutation Orq distante sans autorisation, aucun Git, aucun déploiement et aucun nouveau chantier.
 
-Pour chaque scénario, vérifie :
-
-* Les ressources réelles dans Orq.
-* Les mappings PostgreSQL.
-* Les workflows Temporal.
-* Les versions et dépendances Agents.
-* Les tools MCP.
-* La cohérence des statuts UI.
-* L’absence de doublons.
-* L’absence de Product Keys résiduelles.
-
-Appuie-toi sur la mémoire projet et sur les documents LMC_FUNCTIONAL_BASELINE_0038.md et LMC_FINAL_QUALIFICATION_PLAN.md.
-
-Je réaliserai personnellement les configurations et les APPLY depuis l’UI. Aucune intervention technique manuelle ne doit être nécessaire pendant le provisioning nominal.
-
-5. Contraintes
-
-* Préserve la baseline fonctionnelle figée.
-* Prépare les données dans un environnement local isolé et cohérent.
-* Aucune modification préventive du code.
-* Si un défaut est découvert, identifie sa cause et préserve la baseline avant toute correction.
-* Aucun nouveau chantier MCP, BFF, Documents, Skills ou GET Profile.
-* Maintiens executionQualified=false.
-* Aucune mutation distante hors des APPLY explicitement déclenchés ou des opérations que j’aurai autorisées.
-* Aucun Git, déploiement ou changement d’infrastructure.
-* Aucun audit ou consolidation Alembic à cette étape.
-
-Commence directement par récupérer les utilisateurs et préparer l’environnement.
-
-Ensuite, donne-moi la procédure précise pour réaliser le premier scénario depuis l’UI avec ./lmc-full-dev.
-
-Nous avancerons progressivement dans les scénarios de qualification, puis dans le reste de notre roadmap.
-
-Mets à jour la mémoire projet.
+Mets à jour la mémoire projet et ne me demande de refaire un test réel qu’après avoir démontré le fonctionnement complet du parcours Save → APPLY → BUDGET_ONLY.
