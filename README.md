@@ -1,93 +1,37 @@
-Le scénario T4 échoue toujours malgré ta précédente correction.
+Je souhaite auditer et qualifier l’isolation des projets LMC lors de l’utilisation des MCP depuis l’Engineering Companion.
 
-J’ai modifié le montant, la période et le RPM du Project Budget, sauvegardé la configuration locale puis cliqué sur APPLY.
+L’objectif est de vérifier qu’un utilisateur ne peut accéder, via les agents et leurs tools MCP, qu’aux ressources autorisées dans le projet LMC actif, notamment lorsqu’il change de projet dans l’Engineering Companion.
 
-L’UI continue d’afficher la génération 3 en SUCCEEDED, qui correspond à l’ancienne opération. Le budget reste CHANGES_PENDING avec une version synchronisée obsolète. L’interface affiche également “Submitting one global Orq provisioning request…”.
+Inspecte l’ensemble des repositories que tu juges nécessaires (Engineering Companion frontend/backend, LMC, ALM MCP Jira/GitLab, intégration Orq, etc.). Ne pars pas du principe que l’implémentation existante garantit déjà cette isolation.
 
-Je ne veux plus enchaîner les corrections ponctuelles suivies de tests manuels infructueux.
+Points à vérifier :
 
-1. Identifier la véritable cause
+* Propagation du LMC Project ID de bout en bout, jusqu’à l’exécution des tools MCP.
+* Validation du projet actif et des droits de l’utilisateur côté serveur.
+* Sélection des connecteurs, des credentials et du périmètre de ressources associés au projet actif.
+* Application effective des restrictions par les serveurs MCP, indépendamment du comportement du LLM.
+* Absence de fuite cross-project via les conversations, sessions, caches ou agents.
 
-Retrace mon dernier APPLY de bout en bout :
+Effectue des tests concrets, notamment :
 
-* Gestion du clic et état React.
-* Détection des modifications sauvegardées.
-* État dirty du formulaire.
-* Génération et persistance de l’Idempotency Key.
-* Réutilisation éventuelle d’une ancienne intention terminale.
-* Émission effective du POST APPLY.
-* Réception backend et réponse HTTP.
-* Comparaison des snapshots désirés et appliqués.
-* Déduplication du Parent.
-* Création éventuelle d’une nouvelle génération.
-* Outbox et livraison Temporal.
+* Utilisation des MCP depuis deux projets LMC distincts ayant des périmètres de ressources différents.
+* Switch du projet A vers le projet B, puis retour vers le projet A.
+* Tentative d’accès depuis le projet A à une ressource exclusivement autorisée dans le projet B, y compris lorsque l’utilisateur possède des droits sur les deux projets.
+* Appel MCP avec un project_id absent, invalide ou volontairement modifié.
+* Utilisation d’un connecteur non autorisé dans le projet actif.
+* Vérification qu’aucun fallback ne permet de contourner l’isolation.
 
-Détermine précisément pourquoi aucune nouvelle opération n’est visible malgré la configuration CHANGES_PENDING.
+Analyse séparément Jira et GitLab.
 
-Ne présume pas que la précédente correction du formulaire a résolu le problème.
+Tu es libre de déterminer le périmètre technique et la méthodologie de test. Tu peux effectuer des tests non destructifs et créer des tests automatisés locaux si nécessaire. En revanche, ne modifie pas le code applicatif, les configurations de déploiement ou l’infrastructure sans mon accord.
 
-2. Corriger le mécanisme générique
+À la fin, fournis-moi :
 
-Le mécanisme Save puis APPLY doit fonctionner uniformément pour toutes les modifications :
+* Le fonctionnement réel de l’isolation actuelle.
+* Les mécanismes de sécurité effectivement implémentés.
+* Les tests exécutés, leurs résultats et les preuves associées.
+* Les éventuelles failles, limitations ou parties non testables.
+* Un verdict explicite pour chaque MCP : isolation garantie, partiellement garantie, non garantie ou non vérifiable.
+* Les corrections nécessaires si l’isolation n’est pas garantie.
 
-* Project Budget.
-* Identity Budget.
-* Ajout ou modification de Model.
-* Ajout d’utilisateur.
-
-Une configuration sauvegardée et différente de l’état appliqué doit permettre une nouvelle intention de provisioning.
-
-Une ancienne opération SUCCEEDED ne doit jamais bloquer une nouvelle intention valide ni être présentée comme le résultat de celle-ci.
-
-Préserve l’idempotence HTTP : retransmettre une même intention doit retrouver son opération exacte, tandis qu’une nouvelle intention doit utiliser une nouvelle clé.
-
-3. Corriger la visibilité dans l’UI
-
-Distingue clairement :
-
-* Le résultat du dernier provisioning terminé.
-* Les modifications locales en attente.
-* La soumission d’un nouvel APPLY.
-* L’opération actuellement exécutée.
-* Un éventuel échec de soumission.
-
-Ne laisse pas indéfiniment l’interface dans l’état Submitting.
-
-Le Project Manager doit comprendre immédiatement si sa nouvelle configuration a réellement été appliquée dans Orq.
-
-4. Qualification avant mon prochain test
-
-Reproduis réellement le parcours frontend/backend complet : projet provisionné, opération SUCCEEDED, modification du budget, Save, puis APPLY.
-
-Ne te limite pas à des tests unitaires du formulaire ou du backend indépendamment.
-
-Vérifie notamment :
-
-* Montants équivalents représentés différemment, par exemple 90 et 90.00.
-* Modification du montant seul.
-* Modification du RPM seul.
-* Modification de la période seule.
-* Modification simultanée des trois paramètres.
-* Nouvelle intention après une opération terminale.
-* Réponse HTTP perdue.
-* APPLY successifs.
-* Rechargement de la page.
-* Déclenchement effectif du plan BUDGET_ONLY.
-
-Vérifie également les mécanismes communs utilisés par les Models et les Users pour éviter que les prochains scénarios de qualification échouent pour les mêmes raisons.
-
-5. Résultat attendu
-
-Je veux conserver lmc_test_7 et toutes ses ressources existantes.
-
-Le prochain APPLY doit mettre à jour le Project Budget existant dans Orq, conserver son ID et synchroniser les nouvelles valeurs.
-
-Aucune mutation inutile des Identities, Models ou Agents.
-
-Préserve la baseline fonctionnelle 0038 et les qualifications déjà acquises.
-
-Corrige les défauts dans la baseline cumulative de qualification actuelle, sans refactoring inutile.
-
-Aucune mutation Orq distante sans autorisation, aucun Git, aucun déploiement et aucun nouveau chantier.
-
-Mets à jour la mémoire projet et ne me demande de refaire un test réel qu’après avoir démontré le fonctionnement complet du parcours Save → APPLY → BUDGET_ONLY.
+Ne conclus pas que l’isolation est garantie uniquement sur la base de la propagation du Project ID ou de tests unitaires avec des mocks. Je veux une qualification de bout en bout reposant sur des preuves concrètes.
