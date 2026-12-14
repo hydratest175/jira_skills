@@ -1,37 +1,72 @@
-Je souhaite auditer et qualifier l’isolation des projets LMC lors de l’utilisation des MCP depuis l’Engineering Companion.
+Tous les scénarios de qualification T1 à T7 sont désormais validés.
 
-L’objectif est de vérifier qu’un utilisateur ne peut accéder, via les agents et leurs tools MCP, qu’aux ressources autorisées dans le projet LMC actif, notamment lorsqu’il change de projet dans l’Engineering Companion.
+Avant de poursuivre notre roadmap, je souhaite effectuer une dernière amélioration visuelle, exclusivement sur le panneau « Orq project provisioning » du LMC.
 
-Inspecte l’ensemble des repositories que tu juges nécessaires (Engineering Companion frontend/backend, LMC, ALM MCP Jira/GitLab, intégration Orq, etc.). Ne pars pas du principe que l’implémentation existante garantit déjà cette isolation.
+1. Simplification du panneau
 
-Points à vérifier :
+Par défaut, affiche uniquement les six cartes suivantes :
 
-* Propagation du LMC Project ID de bout en bout, jusqu’à l’exécution des tools MCP.
-* Validation du projet actif et des droits de l’utilisateur côté serveur.
-* Sélection des connecteurs, des credentials et du périmètre de ressources associés au projet actif.
-* Application effective des restrictions par les serveurs MCP, indépendamment du comportement du LLM.
-* Absence de fuite cross-project via les conversations, sessions, caches ou agents.
+* Overall
+* Project
+* Identity
+* Budget
+* Models
+* Agents
 
-Effectue des tests concrets, notamment :
+Conserve les boutons APPLY et Refresh status.
 
-* Utilisation des MCP depuis deux projets LMC distincts ayant des périmètres de ressources différents.
-* Switch du projet A vers le projet B, puis retour vers le projet A.
-* Tentative d’accès depuis le projet A à une ressource exclusivement autorisée dans le projet B, y compris lorsque l’utilisateur possède des droits sur les deux projets.
-* Appel MCP avec un project_id absent, invalide ou volontairement modifié.
-* Utilisation d’un connecteur non autorisé dans le projet actif.
-* Vérification qu’aucun fallback ne permet de contourner l’isolation.
+Ajoute sous ces cartes une section repliable « Details », fermée par défaut, avec un chevron et une animation légère d’ouverture/fermeture.
 
-Analyse séparément Jira et GitLab.
+Déplace dans cette section toutes les informations techniques actuellement affichées :
 
-Tu es libre de déterminer le périmètre technique et la méthodologie de test. Tu peux effectuer des tests non destructifs et créer des tests automatisés locaux si nécessaire. En revanche, ne modifie pas le code applicatif, les configurations de déploiement ou l’infrastructure sans mon accord.
+* Operation.
+* Generation.
+* Diagnostic.
+* Parent business.
+* Delivery.
+* Support reference.
+* Autres métadonnées techniques existantes.
 
-À la fin, fournis-moi :
+Aucune information existante ne doit être perdue.
 
-* Le fonctionnement réel de l’isolation actuelle.
-* Les mécanismes de sécurité effectivement implémentés.
-* Les tests exécutés, leurs résultats et les preuves associées.
-* Les éventuelles failles, limitations ou parties non testables.
-* Un verdict explicite pour chaque MCP : isolation garantie, partiellement garantie, non garantie ou non vérifiable.
-* Les corrections nécessaires si l’isolation n’est pas garantie.
+2. Animations et états visuels
 
-Ne conclus pas que l’isolation est garantie uniquement sur la base de la propagation du Project ID ou de tests unitaires avec des mocks. Je veux une qualification de bout en bout reposant sur des preuves concrètes.
+Inspecte le Mock LMC pour t’inspirer des animations de provisioning existantes.
+
+Je souhaite notamment :
+
+* Une animation de chargement fluide autour de la bordure de chaque carte lorsqu’une phase est en cours, accompagnée d’un indicateur de chargement.
+* Une coche verte lorsque la phase réussit.
+* Une croix rouge lorsqu’elle échoue.
+* Un état neutre pour les phases en attente.
+* Une distinction visuelle claire pour les ressources réutilisées.
+* Un état identifiable pour les ressources nécessitant une réconciliation.
+* Des transitions légères entre les différents états.
+
+La carte Overall doit refléter le véritable statut global retourné par le backend.
+
+Les animations doivent être pilotées exclusivement par les états réels du provisioning, sans progression artificielle ni simulation de réussite.
+
+3. Design
+
+Je veux un rendu moderne, propre, compact et cohérent avec la nouvelle UI du LMC.
+
+Réutilise les composants, icônes, couleurs et conventions graphiques existants lorsque cela est possible.
+
+Préserve la distinction entre le dernier provisioning réussi, les modifications locales en attente et une nouvelle opération en cours.
+
+4. Périmètre strict
+
+Il s’agit exclusivement d’une amélioration frontend du panneau de provisioning.
+
+Ne modifie rien d’autre dans l’UI du LMC.
+
+Aucune modification du backend, des endpoints, de PostgreSQL, d’Alembic, de Temporal, des mécanismes de provisioning, de l’idempotence ou de la récupération.
+
+Préserve la baseline fonctionnelle qualifiée T1-T7 et travaille dans un nouvel espace cumulatif isolé.
+
+Effectue uniquement les tests frontend ciblés nécessaires et vérifie le build.
+
+Aucune mutation Orq, aucun Git, aucun déploiement.
+
+Mets à jour la mémoire projet et indique-moi comment visualiser le résultat localement.
