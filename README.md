@@ -1,29 +1,26 @@
-Je valide les demandes D et E avec les conditions suivantes.
+Priorité : vérifier et annuler toutes les modifications Kubernetes, Helm et CI/CD résiduelles introduites lors de notre précédente tentative d’intégration entre Engineering Companion WIP et ALM MCP pour la propagation du Project ID.
 
-D — SpiceDB
+Les changements GitLab ont déjà fait l’objet de reverts, mais nous devons vérifier leur application effective en préprod.
 
-* Correction minimale de authorization_schema_hash.
-* Prouver l’équivalence sémantique des deux syntaxes, sans masquer de véritables différences de permissions.
-* Préserver la compatibilité avec les hashes et historiques existants.
-* Ne modifier aucun snapshot historique de main.
-* Vérifier si le rejeu de 0002–0007 est réellement nécessaire lorsque le schéma est déjà dans son état final.
-* Préserver strictement toutes les relations, les 17 grants super-admin, les caveats et les permissions existantes.
+Reprends notre historique et les workspaces concernés pour inventorier exhaustivement nos modifications, notamment :
 
-E — PostgreSQL
+* HTTPRoute wip-eng-comp-chat-mcp-policy-route.
+* Variable MCP_LMC_API_BASE_URL.
+* Configuration Kubernetes ALM MCP.
+* Releases Helm Engineering Companion WIP, OAuth2 Proxy, Redis et ALM MCP.
+* Modifications CI/CD du job pp-helm-deploy-wip.
+* Images réellement déployées.
 
-* Concevoir et implémenter l’outil d’adoption vérifiée dans un module indépendant.
-* Vérifier exhaustivement le schéma et les invariants de données avant toute modification des métadonnées Alembic.
-* Prévoir un mode diagnostic/dry-run sans écriture.
-* Refuser l’adoption à la moindre divergence non expliquée.
-* Garantir la conservation des données, l’atomicité et l’idempotence.
-* Réaliser toutes les qualifications exclusivement sur des bases locales isolées.
+Compare l’état antérieur à notre intervention, les derniers main après revert et l’état actuellement déployé.
 
-Ces deux validations ne constituent en aucun cas une autorisation de modification de la préprod.
+L’objectif est de retirer uniquement nos modifications, sans annuler le travail effectué depuis par mes collègues.
 
-Ne transforme pas ce chantier en refonte générale du système de migrations de mes collègues. Reste pragmatique et privilégie les corrections minimales.
+Ne réalise aucune modification pour l’instant. Donne-moi les commandes de diagnostic en lecture seule à exécuter dans mon DevEnv.
 
-Si la résolution des anomalies historiques de préprod peut être découplée de notre intégration locale, ne bloque pas inutilement cette dernière. Documente alors les prérequis à traiter avant un futur déploiement.
+Pour chaque changement résiduel identifié, prépare une procédure de restauration ciblée, avec les commandes exactes, les impacts, les risques et les vérifications après restauration.
 
-Préserve les baselines, effectue les tests ciblés nécessaires, mets à jour la mémoire projet et fournis le bilan final INT-1 avant INT-2.
+Attends ma validation avant toute mutation.
 
-Aucune opération Git, aucune mutation distante, aucun déploiement et aucune modification d’infrastructure.
+Aucun rollback global à l’aveugle, aucune suppression de données, aucune modification de Vault, Keycloak, PostgreSQL, SpiceDB ou Temporal.
+
+Ne touche pas au chantier actuel d’intégration LMC.
