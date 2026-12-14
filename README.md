@@ -1,72 +1,70 @@
-Tous les scénarios de qualification T1 à T7 sont désormais validés.
+Tous les scénarios T1 à T7 sont validés et la dernière amélioration UI du panneau de provisioning est également validée.
 
-Avant de poursuivre notre roadmap, je souhaite effectuer une dernière amélioration visuelle, exclusivement sur le panneau « Orq project provisioning » du LMC.
+Nous passons maintenant à l’intégration des dernières modifications de mes collègues sur le LMC.
 
-1. Simplification du panneau
+1. Figer notre version finale
 
-Par défaut, affiche uniquement les six cartes suivantes :
+Identifie et documente la dernière baseline cumulative, incluant :
 
-* Overall
-* Project
-* Identity
-* Budget
-* Models
-* Agents
+* Le provisioning Orq complet.
+* Toutes les corrections apportées pendant T1-T7.
+* Les mécanismes de convergence, récupération et idempotence.
+* La dernière version de notre UI.
+* Les preuves de qualification existantes.
 
-Conserve les boutons APPLY et Refresh status.
+Préserve intégralement cette baseline.
 
-Ajoute sous ces cartes une section repliable « Details », fermée par défaut, avec un chevron et une animation légère d’ouverture/fermeture.
+2. Préparer la récupération du dernier main
 
-Déplace dans cette section toutes les informations techniques actuellement affichées :
+Cela fait plusieurs semaines que nous travaillons sur nos baselines isolées. Mes collègues ont continué à développer le LMC pendant cette période.
 
-* Operation.
-* Generation.
-* Diagnostic.
-* Parent business.
-* Delivery.
-* Support reference.
-* Autres métadonnées techniques existantes.
+Identifie précisément le repository LMC d’origine et donne-moi les commandes Git nécessaires pour récupérer le dernier main dans un nouveau dossier séparé.
 
-Aucune information existante ne doit être perdue.
+Je réaliserai personnellement les opérations Git.
 
-2. Animations et états visuels
+N’écrase aucun workspace existant.
 
-Inspecte le Mock LMC pour t’inspirer des animations de provisioning existantes.
+3. Analyse des divergences
 
-Je souhaite notamment :
+Une fois le dernier main disponible, effectue une comparaison à trois voies entre :
 
-* Une animation de chargement fluide autour de la bordure de chaque carte lorsqu’une phase est en cours, accompagnée d’un indicateur de chargement.
-* Une coche verte lorsque la phase réussit.
-* Une croix rouge lorsqu’elle échoue.
-* Un état neutre pour les phases en attente.
-* Une distinction visuelle claire pour les ressources réutilisées.
-* Un état identifiable pour les ressources nécessitant une réconciliation.
-* Des transitions légères entre les différents états.
+* Le LMC d’origine, avant nos développements.
+* Notre dernière baseline qualifiée.
+* Le dernier main de mes collègues.
 
-La carte Overall doit refléter le véritable statut global retourné par le backend.
+Identifie exhaustivement les changements des deux côtés, notamment :
 
-Les animations doivent être pilotées exclusivement par les états réels du provisioning, sans progression artificielle ni simulation de réussite.
+* Backend, services et endpoints.
+* Frontend et composants UI.
+* Modèles PostgreSQL et migrations Alembic.
+* Permissions, Keycloak et SpiceDB.
+* Workflows, Workers et Dispatcher Temporal.
+* Dépendances et configurations.
+* Scripts de lancement.
+* Tests et documentation.
 
-3. Design
+Identifie les conflits techniques et fonctionnels, y compris ceux qui ne généreraient pas de conflit Git.
 
-Je veux un rendu moderne, propre, compact et cohérent avec la nouvelle UI du LMC.
+Détermine également si certaines de nos modifications sont devenues redondantes avec les développements récents de mes collègues.
 
-Réutilise les composants, icônes, couleurs et conventions graphiques existants lorsque cela est possible.
+4. Stratégie d’intégration
 
-Préserve la distinction entre le dernier provisioning réussi, les modifications locales en attente et une nouvelle opération en cours.
+Prépare un plan permettant de repartir du dernier main et d’y réintégrer notre travail sans perdre les fonctionnalités de mes collègues ni casser notre provisioning.
 
-4. Périmètre strict
+Classe les modifications par domaine et par niveau de risque. Identifie les dépendances et l’ordre d’intégration recommandé.
 
-Il s’agit exclusivement d’une amélioration frontend du panneau de provisioning.
+Analyse les divergences Alembic, mais ne commence pas encore leur consolidation finale.
 
-Ne modifie rien d’autre dans l’UI du LMC.
+5. Contraintes
 
-Aucune modification du backend, des endpoints, de PostgreSQL, d’Alembic, de Temporal, des mécanismes de provisioning, de l’idempotence ou de la récupération.
+Cette étape est consacrée uniquement au gel de notre baseline, à la récupération du dernier main et à l’analyse des divergences.
 
-Préserve la baseline fonctionnelle qualifiée T1-T7 et travaille dans un nouvel espace cumulatif isolé.
+Ne commence pas encore l’intégration du code.
 
-Effectue uniquement les tests frontend ciblés nécessaires et vérifie le build.
+Aucune modification des baselines existantes, aucune opération Git de ta part, aucune mutation Orq, aucun déploiement et aucun changement d’infrastructure.
 
-Aucune mutation Orq, aucun Git, aucun déploiement.
+Ne rouvre aucun autre chantier.
 
-Mets à jour la mémoire projet et indique-moi comment visualiser le résultat localement.
+Mets à jour la mémoire projet et fournis-moi un plan d’intégration précis accompagné des risques identifiés.
+
+Notre objectif est de conserver l’intégralité du travail de mes collègues et du nôtre, puis de requalifier le LMC intégré avant livraison.
