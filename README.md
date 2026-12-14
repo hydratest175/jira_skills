@@ -1,26 +1,13 @@
-Priorité : vérifier et annuler toutes les modifications Kubernetes, Helm et CI/CD résiduelles introduites lors de notre précédente tentative d’intégration entre Engineering Companion WIP et ALM MCP pour la propagation du Project ID.
+Je n’autorise actuellement aucune suppression ni modification Kubernetes.
 
-Les changements GitLab ont déjà fait l’objet de reverts, mais nous devons vérifier leur application effective en préprod.
+Je veux que tu démontres, exclusivement en lecture seule, que la suppression de chacune de ces deux ressources présente un risque quasiment nul pour les fonctionnalités actuelles.
 
-Reprends notre historique et les workspaces concernés pour inventorier exhaustivement nos modifications, notamment :
+Analyse toutes les routes et tous les backends utilisant le Service ciblé, les dépendances actuelles, le routage effectif du Gateway, les éventuels consommateurs de notre HTTPRoute ainsi que les contrôles de santé GCP actuels et ceux qui seraient utilisés après suppression du HealthCheckPolicy.
 
-* HTTPRoute wip-eng-comp-chat-mcp-policy-route.
-* Variable MCP_LMC_API_BASE_URL.
-* Configuration Kubernetes ALM MCP.
-* Releases Helm Engineering Companion WIP, OAuth2 Proxy, Redis et ALM MCP.
-* Modifications CI/CD du job pp-helm-deploy-wip.
-* Images réellement déployées.
+Détermine notamment si nous pouvons supprimer uniquement notre HTTPRoute et conserver le HealthCheckPolicy sans conséquence fonctionnelle ou de sécurité.
 
-Compare l’état antérieur à notre intervention, les derniers main après revert et l’état actuellement déployé.
+Compare avec la configuration antérieure à nos modifications, en tenant compte des évolutions de mes collègues.
 
-L’objectif est de retirer uniquement nos modifications, sans annuler le travail effectué depuis par mes collègues.
+Je préfère conserver une ressource résiduelle inoffensive plutôt que prendre le risque de casser un service fonctionnel.
 
-Ne réalise aucune modification pour l’instant. Donne-moi les commandes de diagnostic en lecture seule à exécuter dans mon DevEnv.
-
-Pour chaque changement résiduel identifié, prépare une procédure de restauration ciblée, avec les commandes exactes, les impacts, les risques et les vérifications après restauration.
-
-Attends ma validation avant toute mutation.
-
-Aucun rollback global à l’aveugle, aucune suppression de données, aucune modification de Vault, Keycloak, PostgreSQL, SpiceDB ou Temporal.
-
-Ne touche pas au chantier actuel d’intégration LMC.
+Fournis les preuves techniques, les risques résiduels et ta recommandation pour chaque ressource séparément. Ne réalise aucune mutation, aucun redéploiement et aucun rollback.
