@@ -1,70 +1,66 @@
-Tous les scénarios T1 à T7 sont validés et la dernière amélioration UI du panneau de provisioning est également validée.
+Je valide la stratégie d’intégration proposée, avec deux décisions importantes.
 
-Nous passons maintenant à l’intégration des dernières modifications de mes collègues sur le LMC.
+1. Stratégie de migration
 
-1. Figer notre version finale
+Il n’est pas nécessaire de supporter une migration depuis notre ancienne base locale 0038. Elle contient uniquement des données de test et restera conservée comme référence isolée.
 
-Identifie et documente la dernière baseline cumulative, incluant :
+Notre priorité absolue est de préserver les véritables données du LMC, notamment celles actuellement présentes en préprod : projets, utilisateurs, organisations, permissions, connecteurs, configurations et historiques.
 
-* Le provisioning Orq complet.
-* Toutes les corrections apportées pendant T1-T7.
-* Les mécanismes de convergence, récupération et idempotence.
-* La dernière version de notre UI.
-* Les preuves de qualification existantes.
+Les chemins de migration à supporter sont :
 
-Préserve intégralement cette baseline.
+* Installation depuis une base vide.
+* Migration depuis les versions réellement utilisées par l’équipe, notamment la révision actuellement déployée en préprod.
+* Migration depuis le dernier main vers notre future version intégrée.
 
-2. Préparer la récupération du dernier main
+Identifie les révisions réellement concernées sans effectuer de mutation en préprod.
 
-Cela fait plusieurs semaines que nous travaillons sur nos baselines isolées. Mes collègues ont continué à développer le LMC pendant cette période.
+Profite du fait que nos migrations Orq n’ont jamais été déployées pour concevoir un historique propre, simple et maintenable, construit à partir du dernier main.
 
-Identifie précisément le repository LMC d’origine et donne-moi les commandes Git nécessaires pour récupérer le dernier main dans un nouveau dossier séparé.
+Ne modifie aucune migration historique de main et ne masque aucune divergence avec un stamp.
 
-Je réaliserai personnellement les opérations Git.
+2. Principe fondamental d’intégration
 
-N’écrase aucun workspace existant.
+Le dernier main est notre référence.
 
-3. Analyse des divergences
+Je veux préserver au maximum le code écrit par mes collègues, idéalement à l’identique.
 
-Une fois le dernier main disponible, effectue une comparaison à trois voies entre :
+Ordre de préférence :
 
-* Le LMC d’origine, avant nos développements.
-* Notre dernière baseline qualifiée.
-* Le dernier main de mes collègues.
+* Conserver leur code sans modification.
+* Ajouter nos composants indépendamment lorsque possible.
+* Adapter notre propre code à leurs interfaces et conventions.
+* Modifier leur code uniquement lorsque cela est strictement nécessaire et qu’aucune alternative raisonnable n’existe.
 
-Identifie exhaustivement les changements des deux côtés, notamment :
+Ne crée cependant pas de complexité disproportionnée uniquement pour éviter une modification mineure.
 
-* Backend, services et endpoints.
-* Frontend et composants UI.
-* Modèles PostgreSQL et migrations Alembic.
-* Permissions, Keycloak et SpiceDB.
-* Workflows, Workers et Dispatcher Temporal.
-* Dépendances et configurations.
-* Scripts de lancement.
-* Tests et documentation.
+Pour chaque modification nécessaire du code de mes collègues, soumets-moi préalablement :
 
-Identifie les conflits techniques et fonctionnels, y compris ceux qui ne généreraient pas de conflit Git.
+* Le fichier et le composant concernés.
+* Le comportement actuel.
+* La modification exacte envisagée.
+* Sa justification.
+* Les alternatives étudiées.
+* Les risques de régression.
+* Les tests permettant de garantir la préservation du comportement existant.
 
-Détermine également si certaines de nos modifications sont devenues redondantes avec les développements récents de mes collègues.
+Attends ma validation avant d’appliquer ces modifications. Regroupe les demandes de validation par domaine cohérent plutôt que de m’interrompre pour chaque ligne de code.
 
-4. Stratégie d’intégration
+Tu peux avancer de manière autonome sur les adaptations de notre propre code dans les prochaines phases autorisées.
 
-Prépare un plan permettant de repartir du dernier main et d’y réintégrer notre travail sans perdre les fonctionnalités de mes collègues ni casser notre provisioning.
+3. Démarrage INT-1
 
-Classe les modifications par domaine et par niveau de risque. Identifie les dépendances et l’ordre d’intégration recommandé.
+Commence maintenant la conception de l’intégration PostgreSQL/Alembic et SpiceDB.
 
-Analyse les divergences Alembic, mais ne commence pas encore leur consolidation finale.
+Établis la matrice des effets SQL, la cartographie cible des migrations, les dépendances ORM et les chemins de migration nécessaires.
 
-5. Contraintes
+Conserve intégralement le système de migrations SpiceDB de main et conçois l’ajout de nos permissions Orq dans ce système.
 
-Cette étape est consacrée uniquement au gel de notre baseline, à la récupération du dernier main et à l’analyse des divergences.
+Prépare également les critères de qualification démontrant la conservation des données existantes, sur des bases locales isolées et représentatives.
 
-Ne commence pas encore l’intégration du code.
+Ne commence pas encore la consolidation définitive ni l’intégration des autres domaines.
 
-Aucune modification des baselines existantes, aucune opération Git de ta part, aucune mutation Orq, aucun déploiement et aucun changement d’infrastructure.
+Préserve les baselines de référence. Aucun Git, aucune mutation distante, aucun changement d’infrastructure et aucun déploiement.
 
-Ne rouvre aucun autre chantier.
+Inscris ces décisions comme règles permanentes d’intégration dans la mémoire projet.
 
-Mets à jour la mémoire projet et fournis-moi un plan d’intégration précis accompagné des risques identifiés.
-
-Notre objectif est de conserver l’intégralité du travail de mes collègues et du nôtre, puis de requalifier le LMC intégré avant livraison.
+Fournis-moi la stratégie cible, les éventuelles modifications nécessaires du code existant et les critères d’acceptation avant de passer à INT-2.
