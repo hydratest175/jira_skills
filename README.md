@@ -1,30 +1,29 @@
-Chantier indépendant du provisioning LMC : diagnostic de la régression Jira dans Engineering Companion WIP. GitLab fonctionne, Jira échoue depuis nos modifications relatives à la propagation du LMC Project ID. Des reverts Git et restaurations Kubernetes ont été effectués, mais leur exhaustivité reste à démontrer.
+Je souhaite réorienter le diagnostic avant de poursuivre les tests réseau.
 
-Logs ALM MCP confirmés du 14 décembre :
+Je n’ai jamais vu ni configuré cette deuxième instance Jira LEA interne. La seule instance Jira que j’utilise personnellement est Jira DSS.
 
-* Résolution Vault : connectorCount=3, connectorType=jira.
-* Tool : jira_list_projects.
-* Requête GET vers l’instance Jira DSS, endpoint /rest/api/2/project.
-* HTTP 401, HTTPStatusError, AUTHENTICATION_FAILED, retryable=false à 17:36:52 UTC.
-* Deuxième tentative à 17:44:53 UTC : HTTPStatusError, FORBIDDEN, statut HTTP exact et instance à confirmer.
-* Redémarrage du processus MCP à 21:08 UTC.
+Ma priorité absolue est de comprendre la provenance de cette instance et pourquoi le MCP résout trois connecteurs Jira pour mon utilisateur.
 
-Historiquement, Jira nécessitait des ouvertures de flux réseau spécifiques contrairement à GitLab. J’avais également observé une erreur « HTTP route error », dont le libellé exact reste à confirmer.
+Je veux que tu investigues les points suivants :
 
-Exploite la project-memory, les anciens workspaces et les audits précédents.
+* Où cette URL a-t-elle été introduite pour la première fois ?
+* Quand, par qui et via quel mécanisme le connecteur correspondant a-t-il été créé ?
+* Où est-il actuellement stocké et à quel utilisateur ou projet est-il associé ?
+* Quelle est la provenance du troisième connecteur ?
+* Pourquoi le MCP récupère-t-il ces trois connecteurs lors de mes requêtes ?
+* Est-ce le comportement historique du MCP ou une régression récente ?
+* Nos modifications relatives au LMC Project ID, leurs reverts ou les mécanismes de synchronisation des connecteurs ont-ils pu introduire, conserver ou rendre accessibles ces connecteurs ?
 
-Investigations :
+Recherche dans les repositories, l’historique Git, les anciens workspaces, la project-memory, les mécanismes de création et de synchronisation des connecteurs, ainsi que les métadonnées et audit logs Vault accessibles avec les permissions existantes.
 
-1. Analyse précisément le parcours jira_list_projects : résolution Vault, sélection des trois connecteurs, ordre d’exécution, agrégation, gestion des erreurs et construction du header Authorization fournisseur.
-2. Compare les clients Jira et GitLab : proxy, transport HTTP, DNS, TLS, NO_PROXY, authentification et particularités réseau historiques.
-3. Vérifie les diffs ciblés avant nos modifications et après les reverts pour identifier d’éventuels résidus affectant ce parcours. Ne considère pas la présence d’un commit de revert comme une preuve suffisante.
-4. Évalue le lien potentiel avec notre ancienne HTTPRoute, le HealthCheckPolicy conservé et les modifications Helm/CI/CD.
-5. Propose un protocole de tests read-only permettant d’isoler chaque connecteur Jira et de distinguer un problème de PAT, de sélection du connecteur, de proxy ou de routage.
+Je veux une chronologie documentée, avec les dates, commits, auteurs ou identités techniques, fichiers et mécanismes concernés. Distingue bien la première apparition de l’URL dans le code, la création effective du connecteur et sa première utilisation par le MCP.
 
-Distingue le code local, origin/main et la version effectivement déployée. Donne les références des fichiers, fonctions et commits concernés. Pour les vérifications runtime, fournis-moi les commandes exactes à exécuter depuis mon DevEnv.
+Ne te limite pas à me proposer des commandes : réalise toi-même toutes les investigations auxquelles tu as accès. Si certaines informations nécessitent une intervention manuelle de ma part ou d’un administrateur, indique précisément lesquelles.
 
-Ne recommence pas les audits généraux déjà réalisés. Distingue les faits, les hypothèses et les preuves manquantes.
+Une fois la provenance établie, propose un plan d’action minimal et sécurisé pour résoudre le problème sans affecter les autres utilisateurs ni les fonctionnalités opérationnelles.
 
-Interdiction absolue de modifier quoi que ce soit : code, fichiers, Kubernetes, Docker, Orq, Vault, LMC ou infrastructure. Aucun commit, push, restart, rollback, redéploiement ou suppression. Aucun secret exposé. Préserver tous les développements des collègues.
+Ne considère pas le lien avec notre chantier Project ID comme définitivement exclu tant que la provenance et le comportement de résolution des connecteurs ne sont pas expliqués.
 
-Ne corrige rien avant ma validation explicite.
+Investigation strictement read-only. Aucune modification, suppression de connecteur, intervention sur les secrets, modification Kubernetes, rollback ou redéploiement. Aucun test sur une instance dont l’autorisation n’est pas établie. Ne touche pas au chantier de provisioning LMC. Aucun secret exposé.
+
+Attends ma validation explicite avant toute correction.
