@@ -1,27 +1,23 @@
-Je souhaite mettre à jour Software Companion vers sa dernière version afin d’avoir accès à GPT-6.
+echo "=== CONFIGURATION DU DEV CONTAINER ACTUEL ==="
+docker inspect "$(hostname)" --format '{{index .Config.Labels "devcontainer.config_file"}}'
 
-Pour rappel, j’utilise Software Companion directement depuis le Dev Container de LEA_Workspace, et non depuis Dev1. Ma version actuelle d’OpenCode est 1.18.29 et mon .devcontainer/Dockerfile référence une image software-companion-pulsar avec un digest SHA256 fixe.
+echo "=== DOSSIER D ORIGINE ==="
+docker inspect "$(hostname)" --format '{{index .Config.Labels "devcontainer.local_folder"}}'
 
-Je veux que tu prennes en charge toutes les étapes nécessaires à la mise à jour :
+echo "=== VOLUMES DU CONTENEUR ACTUEL ==="
+docker inspect "$(hostname)" --format '{{range .Mounts}}{{println .Name .Source "->" .Destination}}{{end}}'
 
-* Analyse l’installation actuelle et la configuration du Dev Container.
-* Utilise exclusivement le registre Docker déjà référencé dans mon Dockerfile pour récupérer la dernière version de Software Companion.
-* Identifie le nouveau digest SHA256 et vérifie la compatibilité de la nouvelle image.
-* Vérifie la persistance de mes données et effectue les sauvegardes nécessaires.
-* Actualise le Dockerfile et les éventuels fichiers de configuration nécessaires.
-* Effectue toutes les vérifications possibles avant le rebuild.
+echo "=== ANCIEN CONTENEUR ==="
+docker inspect 59cb921820b6 --format '{{json .Mounts}}'
 
-Contraintes impératives :
+echo "=== CONTENEURS EXISTANTS ==="
+docker ps -a --format '{{.ID}} | {{.Names}} | {{.Status}}'
 
-* Conserver mon mode de lancement actuel depuis le Dev Container.
-* Conserver le registre Docker actuellement utilisé.
-* Préserver mes historiques de conversations, configurations, authentifications, montages et accès.
-* Ne modifier aucun code applicatif ni aucune ressource Kubernetes.
-* Ne pas impacter les autres conteneurs Docker.
-* Prévoir une procédure de rollback.
+echo "=== VOLUMES SOFTWARE COMPANION ==="
+docker volume ls --format '{{.Name}}' | grep -Ei 'opencode|sc-backup'
 
-Tu es autorisé à effectuer toutes les opérations nécessaires dans ce périmètre, à l’exception du rebuild du Dev Container, que je réaliserai moi-même.
+echo "=== VERSION OPENCODE ==="
+opencode --version
 
-Sois entièrement autonome jusqu’à cette étape. Lorsque tout sera prêt, je ne dois plus avoir qu’à effectuer le rebuild pour bénéficier de la nouvelle version de Software Companion.
-
-Indique-moi alors les commandes permettant de vérifier que la mise à jour a réussi et que GPT-6 est disponible.
+echo "=== MODELES DISPONIBLES ==="
+opencode models thales-azure-sso
