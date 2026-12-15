@@ -1,15 +1,27 @@
-Je valide la poursuite après INT-1 sur la base des résultats rapportés pour D/E.
+Je souhaite mettre à jour Software Companion vers sa dernière version afin d’avoir accès à GPT-6.
 
-Fige le workspace lcc-int1-database-authorization et reprends la suite du plan d’intégration existant avec INT-2, dans un nouveau workspace local isolé et cumulatif.
+Pour rappel, j’utilise Software Companion directement depuis le Dev Container de LEA_Workspace, et non depuis Dev1. Ma version actuelle d’OpenCode est 1.18.29 et mon .devcontainer/Dockerfile référence une image software-companion-pulsar avec un digest SHA256 fixe.
 
-Présente-moi le périmètre exact d’INT-2, les fichiers concernés, les dépendances, l’ordre d’implémentation et les critères de validation.
+Je veux que tu prennes en charge toutes les étapes nécessaires à la mise à jour :
 
-Précise à quelle étape seront intégrées les six migrations Alembic additives, la migration SpiceDB 0008 et les décisions A/B/C déjà approuvées.
+* Analyse l’installation actuelle et la configuration du Dev Container.
+* Utilise exclusivement le registre Docker déjà référencé dans mon Dockerfile pour récupérer la dernière version de Software Companion.
+* Identifie le nouveau digest SHA256 et vérifie la compatibilité de la nouvelle image.
+* Vérifie la persistance de mes données et effectue les sauvegardes nécessaires.
+* Actualise le Dockerfile et les éventuels fichiers de configuration nécessaires.
+* Effectue toutes les vérifications possibles avant le rebuild.
 
-L’objectif reste de transposer notre baseline finale qualifiée dans le dernier main, sans réimplémenter les fonctionnalités existantes ni perdre les correctifs de fiabilité et les évolutions UI validées.
+Contraintes impératives :
 
-Préserve impérativement le travail de mes collègues. Toute modification supplémentaire de leur code, hors A–E déjà approuvées, nécessite une validation préalable avec diff, justification et alternatives.
+* Conserver mon mode de lancement actuel depuis le Dev Container.
+* Conserver le registre Docker actuellement utilisé.
+* Préserver mes historiques de conversations, configurations, authentifications, montages et accès.
+* Ne modifier aucun code applicatif ni aucune ressource Kubernetes.
+* Ne pas impacter les autres conteneurs Docker.
+* Prévoir une procédure de rollback.
 
-Ne recommence pas D/E. Aucun push, MR, déploiement, mutation préprod ou modification d’infrastructure.
+Tu es autorisé à effectuer toutes les opérations nécessaires dans ce périmètre, à l’exception du rebuild du Dev Container, que je réaliserai moi-même.
 
-Consulte et actualise la mémoire projet. Présente ton plan INT-2 avant de commencer son implémentation.
+Sois entièrement autonome jusqu’à cette étape. Lorsque tout sera prêt, je ne dois plus avoir qu’à effectuer le rebuild pour bénéficier de la nouvelle version de Software Companion.
+
+Indique-moi alors les commandes permettant de vérifier que la mise à jour a réussi et que GPT-6 est disponible.
