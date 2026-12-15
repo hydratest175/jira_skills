@@ -1,20 +1,15 @@
-Ton diagnostic est pertinent. Nous allons maintenant confirmer la provenance effective des connecteurs avant de choisir un correctif.
+Je valide la poursuite après INT-1 sur la base des résultats rapportés pour D/E.
 
-Prépare un protocole de vérification strictement read-only, avec les commandes exactes que je peux exécuter depuis mon DevEnv ou les consultations à effectuer dans les interfaces disponibles, pour :
+Fige le workspace lcc-int1-database-authorization et reprends la suite du plan d’intégration existant avec INT-2, dans un nouveau workspace local isolé et cumulatif.
 
-* Identifier les trois documents Jira dans mon espace Vault : ID, URL, métadonnées de création, versions et source manuelle/automatique.
-* Confirmer si le connecteur Jira LEA contient effectivement un pseudo-PAT issu d’un libellé projet. Ne jamais afficher la valeur des credentials.
-* Identifier le projet LMC associé à cette instance, la date de création effective du connecteur LMC et son créateur via CONNECTOR_CREATED, si les audits sont accessibles.
-* Déterminer quand les documents Vault correspondants ont été créés et utilisés pour la première fois, notamment avant ou après notre chantier Project ID.
-* Vérifier si synchronizeProjectConnectors peut écraser un véritable PAT existant, recréer un connecteur nettoyé ou conserver indéfiniment des connecteurs obsolètes.
-* Vérifier si GitLab est également concerné par ce défaut de synchronisation.
+Présente-moi le périmètre exact d’INT-2, les fichiers concernés, les dépendances, l’ordre d’implémentation et les critères de validation.
 
-Je veux notamment comprendre pourquoi Jira fonctionnait avant notre chantier alors que ces défauts existaient historiquement.
+Précise à quelle étape seront intégrées les six migrations Alembic additives, la migration SpiceDB 0008 et les décisions A/B/C déjà approuvées.
 
-Ne recommence pas les audits précédents. Ne déclenche pas de GET /api/projects si celui-ci provoque des écritures dans Vault.
+L’objectif reste de transposer notre baseline finale qualifiée dans le dernier main, sans réimplémenter les fonctionnalités existantes ni perdre les correctifs de fiabilité et les évolutions UI validées.
 
-Après confirmation des faits, propose plusieurs options de correction minimales, avec leurs impacts, risques et tests de non-régression.
+Préserve impérativement le travail de mes collègues. Toute modification supplémentaire de leur code, hors A–E déjà approuvées, nécessite une validation préalable avec diff, justification et alternatives.
 
-La réintroduction du filtrage Project ID est hors périmètre de cet incident.
+Ne recommence pas D/E. Aucun push, MR, déploiement, mutation préprod ou modification d’infrastructure.
 
-Aucune modification de code, Vault, Orq, Kubernetes ou LMC. Aucun accès au-delà des permissions existantes. Aucun secret exposé. Attends ma validation explicite avant toute correction.
+Consulte et actualise la mémoire projet. Présente ton plan INT-2 avant de commencer son implémentation.
