@@ -1,34 +1,19 @@
-L’objectif est de rendre l’intégration Jira dans Engineering Companion fiable, robuste et fonctionnelle une bonne fois pour toutes, sans surengineering ni régression GitLab.
+L’objectif est de rendre le MCP Jira fiable, robuste et fonctionnel, sans surengineering et sans régression GitLab.
 
-Poursuis directement les implémentations locales en capitalisant sur le travail déjà réalisé.
+Le périmètre des modifications est STRICTEMENT limité au repository ALM MCP.
 
-CI/CD :
-Annule uniquement tes modifications relatives à la CI/CD et restaure sa configuration initiale, sans annuler le travail des collègues. Nous ne touchons pas à la CI/CD. Tous les tests seront exécutés localement.
+* Annule uniquement tes modifications CI/CD. Nous ne touchons pas à la CI/CD. Tous les tests doivent être réalisés localement.
+* Conserve les améliorations pertinentes déjà implémentées : gestion des erreurs par instance, rétrocompatibilité, tools détaillés, concurrence bornée, timeouts, pagination, observabilité et tests.
+* Challenge les modifications présentant un risque de régression ou une complexité inutile, notamment sur les composants partagés avec GitLab.
+* Concernant les connecteurs et pseudo-PAT, implémente uniquement une protection côté MCP si elle est nécessaire et fiable. Le MCP doit ignorer les pseudo-PAT formellement identifiables sans écarter de véritables credentials. Ne te fonde pas uniquement sur une heuristique de format.
+* Aucun nettoyage, aucune création, suppression, migration ou modification de documents dans Vault. Le MCP doit uniquement lire les données existantes.
+* Vérifie l’ensemble des tools Jira et corrige les problèmes fonctionnels identifiés : erreurs évitables, résultats incomplets, pagination, performances, paramètres et gestion des réponses.
+* Assure-toi que les résultats partiels sont explicitement identifiés et qu’un échec n’est jamais présenté comme une liste vide valide.
+* Préserve les contrats existants et vérifie la non-régression GitLab.
+* Exécute les tests locaux les plus complets possibles, notamment avec des mocks représentatifs de Jira, GitLab et Vault.
 
-MCP :
+Tu es autorisé à poursuivre directement les implémentations et les tests locaux dans ALM MCP.
 
-* Conserve les améliorations pertinentes déjà réalisées : gestion des erreurs par instance, rétrocompatibilité, tools détaillés, concurrence bornée, timeouts, pagination, observabilité et tests.
-* Challenge les changements introduisant des risques ou une complexité inutile, notamment sur les composants partagés avec GitLab.
-* Vérifie l’ensemble des tools Jira et corrige les problèmes fonctionnels identifiés : résultats incomplets, erreurs silencieuses, pagination, paramètres, performances et interprétation des réponses.
+Ne modifie absolument rien dans Engineering Companion, LMC, Orq, Vault, Kubernetes ou la CI/CD. Aucun push ni déploiement. Ne réintroduis pas le Project ID.
 
-Connecteurs :
-
-* Reprends le diagnostic déjà réalisé sur les pseudo-PAT et la synchronisation automatique LMC/EC.
-* Implémente la correction minimale et durable nécessaire pour empêcher la génération et l’utilisation de faux PAT, tout en préservant les véritables credentials et les comportements légitimes.
-* Si une modification ciblée d’EC UI est nécessaire, réalise-la localement.
-* Ne modifie pas les données Vault existantes. Si une protection fiable côté MCP permet de traiter les documents historiques sans migration, privilégie cette approche.
-* Ne réintroduis pas le Project ID et ne refonds pas l’architecture des connecteurs.
-
-Qualification :
-
-* Répare et exécute les tests locaux nécessaires.
-* Utilise des mocks représentatifs de Vault, Jira et GitLab pour reproduire les cas nominaux et les erreurs.
-* Vérifie les contrats MCP et la sérialisation réelle des réponses.
-* Vérifie les résultats partiels, les échecs complets, la pagination, les connecteurs invalides et les non-régressions GitLab.
-* Identifie les éventuelles adaptations nécessaires du Jira Specialist Orq et prépare les instructions correspondantes, sans modifier Orq.
-
-Tu es autorisé à implémenter, corriger et tester localement. Privilégie les solutions simples et éprouvées. Ne bloque pas les développements locaux sur l’impossibilité de qualifier la préproduction.
-
-À la fin, fournis un bilan des modifications, leur justification, les résultats des tests réellement exécutés, les éventuels blocages restants et les étapes nécessaires pour la qualification end-to-end.
-
-Aucun changement CI/CD, aucun push, aucun déploiement, aucune modification Kubernetes, Vault ou Orq. Préserve les développements des collègues. Le provisioning LMC et l’isolation par Project ID restent hors périmètre.
+À la fin, fournis le bilan des modifications conservées, ajoutées ou annulées, leurs justifications, les résultats des tests réellement exécutés et les éventuels blocages restants. Ne bloque pas les développements locaux sur l’impossibilité de qualifier la préproduction.
