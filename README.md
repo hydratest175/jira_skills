@@ -1,29 +1,20 @@
-Je souhaite réorienter le diagnostic avant de poursuivre les tests réseau.
+Ton diagnostic est pertinent. Nous allons maintenant confirmer la provenance effective des connecteurs avant de choisir un correctif.
 
-Je n’ai jamais vu ni configuré cette deuxième instance Jira LEA interne. La seule instance Jira que j’utilise personnellement est Jira DSS.
+Prépare un protocole de vérification strictement read-only, avec les commandes exactes que je peux exécuter depuis mon DevEnv ou les consultations à effectuer dans les interfaces disponibles, pour :
 
-Ma priorité absolue est de comprendre la provenance de cette instance et pourquoi le MCP résout trois connecteurs Jira pour mon utilisateur.
+* Identifier les trois documents Jira dans mon espace Vault : ID, URL, métadonnées de création, versions et source manuelle/automatique.
+* Confirmer si le connecteur Jira LEA contient effectivement un pseudo-PAT issu d’un libellé projet. Ne jamais afficher la valeur des credentials.
+* Identifier le projet LMC associé à cette instance, la date de création effective du connecteur LMC et son créateur via CONNECTOR_CREATED, si les audits sont accessibles.
+* Déterminer quand les documents Vault correspondants ont été créés et utilisés pour la première fois, notamment avant ou après notre chantier Project ID.
+* Vérifier si synchronizeProjectConnectors peut écraser un véritable PAT existant, recréer un connecteur nettoyé ou conserver indéfiniment des connecteurs obsolètes.
+* Vérifier si GitLab est également concerné par ce défaut de synchronisation.
 
-Je veux que tu investigues les points suivants :
+Je veux notamment comprendre pourquoi Jira fonctionnait avant notre chantier alors que ces défauts existaient historiquement.
 
-* Où cette URL a-t-elle été introduite pour la première fois ?
-* Quand, par qui et via quel mécanisme le connecteur correspondant a-t-il été créé ?
-* Où est-il actuellement stocké et à quel utilisateur ou projet est-il associé ?
-* Quelle est la provenance du troisième connecteur ?
-* Pourquoi le MCP récupère-t-il ces trois connecteurs lors de mes requêtes ?
-* Est-ce le comportement historique du MCP ou une régression récente ?
-* Nos modifications relatives au LMC Project ID, leurs reverts ou les mécanismes de synchronisation des connecteurs ont-ils pu introduire, conserver ou rendre accessibles ces connecteurs ?
+Ne recommence pas les audits précédents. Ne déclenche pas de GET /api/projects si celui-ci provoque des écritures dans Vault.
 
-Recherche dans les repositories, l’historique Git, les anciens workspaces, la project-memory, les mécanismes de création et de synchronisation des connecteurs, ainsi que les métadonnées et audit logs Vault accessibles avec les permissions existantes.
+Après confirmation des faits, propose plusieurs options de correction minimales, avec leurs impacts, risques et tests de non-régression.
 
-Je veux une chronologie documentée, avec les dates, commits, auteurs ou identités techniques, fichiers et mécanismes concernés. Distingue bien la première apparition de l’URL dans le code, la création effective du connecteur et sa première utilisation par le MCP.
+La réintroduction du filtrage Project ID est hors périmètre de cet incident.
 
-Ne te limite pas à me proposer des commandes : réalise toi-même toutes les investigations auxquelles tu as accès. Si certaines informations nécessitent une intervention manuelle de ma part ou d’un administrateur, indique précisément lesquelles.
-
-Une fois la provenance établie, propose un plan d’action minimal et sécurisé pour résoudre le problème sans affecter les autres utilisateurs ni les fonctionnalités opérationnelles.
-
-Ne considère pas le lien avec notre chantier Project ID comme définitivement exclu tant que la provenance et le comportement de résolution des connecteurs ne sont pas expliqués.
-
-Investigation strictement read-only. Aucune modification, suppression de connecteur, intervention sur les secrets, modification Kubernetes, rollback ou redéploiement. Aucun test sur une instance dont l’autorisation n’est pas établie. Ne touche pas au chantier de provisioning LMC. Aucun secret exposé.
-
-Attends ma validation explicite avant toute correction.
+Aucune modification de code, Vault, Orq, Kubernetes ou LMC. Aucun accès au-delà des permissions existantes. Aucun secret exposé. Attends ma validation explicite avant toute correction.
