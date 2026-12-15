@@ -1,26 +1,30 @@
-Je veux effectuer une dernière vérification exhaustive de la restauration de notre chantier de propagation du LMC Project ID, avant d’investiguer le dysfonctionnement actuel de l’Engineering Companion.
+Chantier indépendant du provisioning LMC : diagnostic de la régression Jira dans Engineering Companion WIP. GitLab fonctionne, Jira échoue depuis nos modifications relatives à la propagation du LMC Project ID. Des reverts Git et restaurations Kubernetes ont été effectués, mais leur exhaustivité reste à démontrer.
 
-Reprends la mémoire projet, les anciens workspaces, les rapports, les commits et les preuves de déploiement de ce chantier. Ne te limite pas aux dernières vérifications Kubernetes.
+Logs ALM MCP confirmés du 14 décembre :
 
-Pour chaque modification que nous avons effectuée, vérifie si elle a été uniquement locale, poussée sur GitLab, déployée ou appliquée manuellement, puis détermine si elle est encore présente aujourd’hui.
+* Résolution Vault : connectorCount=3, connectorType=jira.
+* Tool : jira_list_projects.
+* Requête GET vers l’instance Jira DSS, endpoint /rest/api/2/project.
+* HTTP 401, HTTPStatusError, AUTHENTICATION_FAILED, retryable=false à 17:36:52 UTC.
+* Deuxième tentative à 17:44:53 UTC : HTTPStatusError, FORBIDDEN, statut HTTP exact et instance à confirmer.
+* Redémarrage du processus MCP à 21:08 UTC.
 
-Couvre notamment :
+Historiquement, Jira nécessitait des ouvertures de flux réseau spécifiques contrairement à GitLab. J’avais également observé une erreur « HTTP route error », dont le libellé exact reste à confirmer.
 
-* Engineering Companion UI/BFF : propagation du Project ID, variables runtime, endpoints MCP Policy, authentification JWT, récupération des connecteurs et modifications CI/CD.
-* ALM MCP : header X-LMC-Project-ID, éventuels arguments project_id, isolation par projet, appels BFF, permissions, Vault, authentification et audiences JWT.
-* Kubernetes, Helm et Docker : HTTPRoute, HealthCheckPolicy, Gateway, Services, Deployments, variables d’environnement, ConfigMaps, images et configurations.
-* GitLab : totalité de nos commits, reverts, manifests et correspondance entre les commits et les images réellement déployées.
-* Orq : modifications manuelles du serveur MCP, headers, variables, configuration des tools et éventuelles modifications des agents existants.
-* Vault, Keycloak et LMC : vérifier si des modifications liées à ce chantier ont réellement été appliquées.
+Exploite la project-memory, les anciens workspaces et les audits précédents.
 
-Recontrôle également les éléments Kubernetes déjà vérifiés et la suppression effective du HTTPRoute. Le HealthCheckPolicy volontairement conservé doit être identifié comme résidu connu et son absence d’impact fonctionnel actuel doit être vérifiée.
+Investigations :
 
-Pour chaque modification, fournis son état exact : jamais déployée, annulée, toujours présente, remplacée par une évolution de mes collègues, ou non vérifiable. Associe systématiquement une preuve à ta conclusion.
+1. Analyse précisément le parcours jira_list_projects : résolution Vault, sélection des trois connecteurs, ordre d’exécution, agrégation, gestion des erreurs et construction du header Authorization fournisseur.
+2. Compare les clients Jira et GitLab : proxy, transport HTTP, DNS, TLS, NO_PROXY, authentification et particularités réseau historiques.
+3. Vérifie les diffs ciblés avant nos modifications et après les reverts pour identifier d’éventuels résidus affectant ce parcours. Ne considère pas la présence d’un commit de revert comme une preuve suffisante.
+4. Évalue le lien potentiel avec notre ancienne HTTPRoute, le HealthCheckPolicy conservé et les modifications Helm/CI/CD.
+5. Propose un protocole de tests read-only permettant d’isoler chaque connecteur Jira et de distinguer un problème de PAT, de sélection du connecteur, de proxy ou de routage.
 
-Ne confonds pas un changement de nos collègues avec un résidu de notre chantier. Ne propose aucun rollback global.
+Distingue le code local, origin/main et la version effectivement déployée. Donne les références des fichiers, fonctions et commits concernés. Pour les vérifications runtime, fournis-moi les commandes exactes à exécuter depuis mon DevEnv.
 
-L’objectif est de déterminer avec le maximum de certitude si nos anciennes modifications peuvent encore être responsables du dysfonctionnement actuel.
+Ne recommence pas les audits généraux déjà réalisés. Distingue les faits, les hypothèses et les preuves manquantes.
 
-Audit exclusivement en lecture seule. Aucune modification de code, GitLab, Kubernetes, Helm, Docker, Orq, Vault ou Keycloak. Aucun redémarrage ni redéploiement. Si une vérification nécessite mon intervention dans le DevEnv, fournis-moi uniquement les commandes nécessaires en lecture seule.
+Interdiction absolue de modifier quoi que ce soit : code, fichiers, Kubernetes, Docker, Orq, Vault, LMC ou infrastructure. Aucun commit, push, restart, rollback, redéploiement ou suppression. Aucun secret exposé. Préserver tous les développements des collègues.
 
-Ne commence pas encore le diagnostic fonctionnel Jira. Termine d’abord intégralement cet audit et mets à jour la mémoire projet.
+Ne corrige rien avant ma validation explicite.
