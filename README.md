@@ -1,32 +1,19 @@
-Reprenons deux décisions d’architecture à partir de l’état actuel du MCP et des implémentations que tu viens de réaliser.
+Suite à un échange avec mon collègue, nous souhaitons réévaluer l’architecture des tools Jira en nous appuyant sur le fonctionnement de GitLab.
 
-1. Duplication des tools Jira
+D’après lui, les tools GitLab ne nécessitent pas d’instance_url fournie par l’agent : le MCP récupère les connecteurs GitLab de l’utilisateur, déduit leurs instances et itère dessus. À l’inverse, les tools Jira exposent instance_url, ce qui peut conduire l’agent à sélectionner une mauvaise instance et rendre la gestion des résultats partiels inefficace.
 
-Je ne suis pas convaincu par la coexistence de jira_list_projects et jira_list_projects_detailed.
+Je veux que tu :
 
-Le retour au comportement strict de jira_list_projects réintroduit potentiellement notre problème initial lorsqu’une instance échoue. De plus, laisser deux tools fonctionnellement similaires peut créer une sélection inconsistante par le Jira Specialist.
+* Vérifies précisément cette différence dans le code actuel Jira/GitLab.
+* Identifies l’origine du booléen permettant les résultats partiels : commit, auteur, date et comportement exact.
+* Analyses la suppression du paramètre instance_url des tools Jira exposés au LLM, en déléguant la résolution des instances au MCP comme pour GitLab.
+* Vérifies les cas particuliers nécessitant une désambiguïsation, notamment les mêmes clés de projets ou de tickets sur plusieurs instances.
+* Proposes une gestion systématique des résultats partiels : exploiter toutes les instances utilisables, conserver la provenance des résultats et signaler les erreurs sans perdre les succès.
+* Réévalues la nécessité des tools redondants, notamment jira_list_projects et jira_list_projects_detailed, dans cette architecture.
+* Identifies les impacts sur les contrats MCP existants et leur compatibilité avec Orq.
 
-Analyse la possibilité de fusionner les deux dans un unique jira_list_projects avec une réponse structurée contenant les projets, les résultats par instance, les erreurs et un indicateur de complétude.
+Challenge cette proposition si certaines différences fonctionnelles entre Jira et GitLab justifient un comportement distinct.
 
-Vérifie les consommateurs du contrat actuel, les risques de compatibilité MCP/Orq et les alternatives possibles. Je privilégie un seul tool si cela est techniquement raisonnable. Analyse également si des duplications similaires existent dans les autres tools Jira.
+Capitalise sur toutes les investigations et implémentations précédentes. Je veux une recommandation argumentée et un plan de correction minimal, sans surengineering.
 
-2. Résolution des connecteurs
-
-Reprends intégralement tes conclusions précédentes concernant les connecteurs, les pseudo-PAT, la synchronisation automatique, Vault et les erreurs multi-instances, en tenant compte de tes dernières modifications.
-
-Je veux que tu m’expliques :
-
-* Le comportement exact du MCP actuellement pour chaque scénario de succès ou d’échec des connecteurs.
-* Les limitations qui subsistent.
-* Pourquoi tu n’as finalement pas filtré les pseudo-PAT et quelles alternatives fiables existent.
-* Le correctif durable que tu recommandais initialement, indépendamment des contraintes actuelles.
-* Le meilleur correctif possible en restant exclusivement dans le repository ALM MCP, sans modifier les données Vault.
-* Les éventuels défauts qui ne peuvent pas être résolus uniquement côté MCP.
-
-L’objectif n’est pas de sélectionner arbitrairement un connecteur fonctionnel, mais d’exploiter toutes les instances légitimes et utilisables, sans qu’une instance défaillante bloque les autres ni que des résultats incomplets soient présentés comme exhaustifs.
-
-Challenge également les risques de régression GitLab liés aux modifications du client Vault partagé et la suffisance des tests existants.
-
-Donne-moi ta recommandation d’architecture argumentée, avec les compromis, limitations et risques de chaque option. Privilégie la simplicité, la fiabilité et la maintenabilité.
-
-Ne recommence pas les audits déjà réalisés. Aucune nouvelle implémentation avant validation. Ne modifie ni Engineering Companion, ni LMC, ni Orq, ni Vault, ni Kubernetes, ni CI/CD. Aucun push ou déploiement.
+Aucune nouvelle implémentation avant validation. Périmètre strictement limité à ALM MCP. Aucune modification Engineering Companion, LMC, Orq, Vault, Kubernetes ou CI/CD. Aucun push ni déploiement.
