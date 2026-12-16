@@ -1,17 +1,10 @@
-Je valide le correctif actuel dans son principe. Corrige uniquement les défauts identifiés lors de ta dernière review qui résultent directement du passage à la résolution automatique multi-instances.
+Nous arrêtons les implémentations. Le correctif actuel et les résultats des tests locaux sont satisfaisants.
 
-* Pagination : garantis une progression indépendante par source, sans perte ni duplication liée aux offsets différents. Ne réintroduis pas instance_url en entrée.
-* Timeouts : assure-toi que les instances lentes ou défaillantes ne provoquent pas la perte des succès déjà obtenus à cause du timeout global. Privilégie une solution simple, avec concurrence bornée si nécessaire.
-* Batch : privilégie la conservation du contrat de sortie historique si cela reste compatible avec une restitution correcte des résultats multi-instances. Justifie toute rupture de contrat indispensable.
-* Préserve la provenance des résultats et ne fusionne pas arbitrairement les résultats ou credentials ambigus.
-* Vérifie que les résultats partiels ne peuvent pas être interprétés comme exhaustifs.
+Avant publication, confirme uniquement les points suivants :
 
-Inspire-toi de GitLab lorsque son fonctionnement est applicable à Jira.
+* Le curseur signé ne nécessite aucun nouveau secret, aucune variable d’environnement ni modification d’infrastructure. Précise son mécanisme de signature, sa stabilité entre plusieurs réplicas et l’absence d’exposition de credentials.
+* Les succès partiels sont effectivement restitués avant le timeout global, en tenant compte du temps de résolution des connecteurs.
+* Identifie précisément les éventuelles adaptations nécessaires dans Orq après la suppression d’instance_url, l’introduction de next_cursor et l’évolution du contrat batch.
+* Confirme que le diff final reste limité à notre correctif et prépare les commandes Git ainsi que les tests fonctionnels à réaliser en préproduction.
 
-Exécute les tests locaux nécessaires, notamment pagination avec offsets différents, instances lentes, échecs partiels/complets, collisions d’identifiants, contrats MCP et non-régression GitLab.
-
-Ne corrige pas les six tests OIDC préexistants. Toutes les autres améliorations précédemment envisagées restent en stand-by.
-
-Aucune refonte, aucun nouveau tool sans nécessité démontrée. Modifications exclusivement dans ALM MCP. Ne touche pas à Engineering Companion, Orq, LMC, Vault, Kubernetes, Docker ou CI/CD. Aucun push ni déploiement.
-
-Fournis le bilan final, le diff, les résultats des tests et les éventuelles limitations restantes.
+Aucune nouvelle amélioration ni implémentation. Aucun push, déploiement ou changement de configuration. Toutes les autres pistes restent en stand-by.
