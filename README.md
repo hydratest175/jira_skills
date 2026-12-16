@@ -1,10 +1,11 @@
-Nous arrêtons les implémentations. Le correctif actuel et les résultats des tests locaux sont satisfaisants.
+J’ai besoin de récupérer mon access token Keycloak pour actualiser les tools du serveur MCP dans Orq.
 
-Avant publication, confirme uniquement les points suivants :
+Historiquement, je lançais Engineering Companion en local, je m’authentifiais via Keycloak, puis j’exécutais une commande permettant de récupérer mon access token et mon sub.
 
-* Le curseur signé ne nécessite aucun nouveau secret, aucune variable d’environnement ni modification d’infrastructure. Précise son mécanisme de signature, sa stabilité entre plusieurs réplicas et l’absence d’exposition de credentials.
-* Les succès partiels sont effectivement restitués avant le timeout global, en tenant compte du temps de résolution des connecteurs.
-* Identifie précisément les éventuelles adaptations nécessaires dans Orq après la suppression d’instance_url, l’introduction de next_cursor et l’évolution du contrat batch.
-* Confirme que le diff final reste limité à notre correctif et prépare les commandes Git ainsi que les tests fonctionnels à réaliser en préproduction.
+Inspecte le code d’Engineering Companion, son mécanisme d’authentification et ses éventuels endpoints de session pour retrouver cette procédure.
 
-Aucune nouvelle amélioration ni implémentation. Aucun push, déploiement ou changement de configuration. Toutes les autres pistes restent en stand-by.
+Donne-moi les commandes exactes à exécuter, étape par étape, en précisant dans quel terminal ou dans quelle console les exécuter.
+
+Vérifie qu’il s’agit bien de l’access token attendu par ALM MCP, et non d’un ID token ou d’un refresh token.
+
+Ne modifie aucun fichier, ne change pas le mode de lancement actuel d’Engineering Companion et ne récupère pas toi-même le token. Je veux simplement la procédure pour le récupérer de mon côté.
