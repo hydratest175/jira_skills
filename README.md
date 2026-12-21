@@ -1,15 +1,11 @@
-Je valide le plan INT-3 et autorise son implémentation dans un nouveau workspace local isolé et cumulatif, dérivé d’INT-2.
+Reconsidère le blocage Project d’INT-3 en tenant compte d’une décision d’architecture importante : nous partirons d’un environnement Orq vierge de projets et le LMC sera l’unique point de création des projets Orq. Aucune création directe depuis Orq ne sera autorisée.
 
-Procède dans l’ordre prévu : inventaire préalable, Project, Identity, Budget, Models, Agents, puis qualification cumulée.
+Vérifie si cette décision permet de résoudre le blocage identifié et de simplifier la logique Project, notamment les recherches préalables par nom, la gestion des collisions externes et l’adoption de projets préexistants.
 
-Réutilise notre baseline fonctionnelle figée et les fondations INT-1/INT-2. Ne réimplémente pas inutilement les mécanismes déjà développés et qualifiés.
+Distingue les mécanismes devenus inutiles de ceux qui restent indispensables pour gérer l’idempotence, la concurrence interne au LMC, les résultats incertains et la réconciliation.
 
-Garantis la conservation de tous les invariants métier, des mécanismes de fiabilité, de l’idempotence, des preuves durables, du cloisonnement interprojet et des procédures de reprise.
+Vérifie également les conditions techniques nécessaires pour garantir que le LMC est effectivement l’unique writer.
 
-Tu peux enchaîner les différents paquets sans attendre ma validation intermédiaire si leurs critères d’acceptation sont satisfaits. En revanche, arrête-toi si un blocage architectural apparaît ou si une modification non approuvée du code de mes collègues devient nécessaire. Dans ce cas, présente le diff, la justification et les alternatives.
+Je souhaite éviter toute complexité supplémentaire qui ne serait plus justifiée par notre architecture cible.
 
-Exécute les tests prévus, corrige les anomalies dans le périmètre autorisé, documente les résultats et actualise la mémoire projet.
-
-Aucune activation du provisioning, aucun appel réel à Orq, aucune mutation préprod, aucun push, MR, déploiement ou changement d’infrastructure.
-
-Termine par un rapport STOP/GO argumenté avec les preuves de qualification. Ne commence pas INT-4 sans mon autorisation.
+Présente ton analyse, les simplifications possibles et ta recommandation avant toute modification. Aucune suppression de ressources Orq ni mutation préprod.
