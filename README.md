@@ -1,12 +1,5 @@
-Les résultats techniques d’INT-2 sont satisfaisants.
+Présente-moi intégralement le plan INT-3 contenu dans documentation/INT3_DOMAIN_SERVICES_PLAN.md.
 
-Avant de clôturer cette étape :
+Je veux examiner le périmètre, les fichiers concernés, les dépendances, l’ordre d’intégration, les modifications nécessaires par rapport au main, les tests prévus et les critères d’acceptation.
 
-* Documente précisément les corrections des guards et triggers, notamment le défaut historique de cloisonnement interprojet.
-* Documente la limite de qualification réelle des caveats et expirations SpiceDB, sans modifier le schéma historique pour satisfaire artificiellement les tests.
-
-Présente également le plan détaillé d’INT-3 conformément à notre roadmap existante, sans commencer son implémentation.
-
-Actualise la mémoire projet et conserve toutes les preuves de qualification.
-
-Aucune mutation préprod, aucun push, MR ou déploiement.
+Ne commence aucune implémentation. Maintiens GO_INT3=false jusqu’à ma validation explicite.
