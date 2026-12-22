@@ -1,9 +1,9 @@
-Poursuis INT-5 et termine l’intégration d’APPLY en réutilisant l’enqueuer de notre baseline qualifiée, adapté aux fondations INT-1 à INT-4.
+Termine les quatre vérifications locales restantes d’INT-5 et corrige uniquement les anomalies réellement identifiées.
 
-Conserve les autorisations, le calcul du snapshot composite côté serveur, la préparation atomique et l’idempotence. Qualifie le parcours avec PostgreSQL et SpiceDB isolés, sans déclencher de workflow Temporal réel.
+Réutilise les mécanismes et tests existants, sans nouvelle abstraction ni complexité superflue.
 
-Réutilise au maximum le code existant. Aucun nouveau mécanisme si notre baseline répond déjà au besoin.
+Une fois la qualification locale terminée, fige INT-5 et enchaîne directement INT-6 en réintégrant notre frontend déjà validé, tout en préservant les évolutions UI du main.
 
-Reporte uniquement les tests et actions Repair nécessitant réellement un serveur Temporal accessible.
+Les qualifications nécessitant le serveur Temporal restent suspendues.
 
-Respecte les contraintes existantes, actualise la mémoire projet et présente le bilan d’INT-5 avant de commencer INT-6.
+Respecte les contraintes existantes et actualise la mémoire projet. Présente le bilan final de l’intégration après INT-6.
