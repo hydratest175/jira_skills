@@ -1,15 +1,13 @@
-Je valide ta seconde approche : réutiliser et adapter notre chaîne Temporal existante plutôt que créer un coordinateur Agents supplémentaire.
+Je valide la clôture locale d’INT-3 et donne le GO pour INT-4.
 
-Révise les critères d’acceptation d’INT-3 en conséquence. Termine l’adaptation des contrats, snapshots complets, configurations, versions, dépendances, mécanismes de confirmation et stores Agents aux fondations INT-2.
+Fige INT-3 et poursuis dans un nouveau workspace cumulatif. Réintègre nos workflows Temporal, Activities, Workers et Dispatcher depuis la baseline qualifiée, en les adaptant aux fondations INT-1 à INT-3.
 
-Conserve notre configuration fonctionnelle validée, notamment le modèle par défaut du projet pour les spécialistes et les orchestrateurs associés aux modèles actifs.
+Privilégie systématiquement la réutilisation et la simplicité. Évite toute nouvelle abstraction, duplication de logique ou complexité non indispensable.
 
-Qualifie tous les composants pouvant être testés indépendamment de Temporal, puis exécute les tests cumulés et de non-régression applicables à INT-3.
+Qualifie les cinq domaines orchestrés, notamment la chaîne Agents, les Product Keys, la reprise, l’idempotence et la finalisation réelle des opérations. Réutilise les tests existants et complète uniquement les vérifications nécessaires.
 
-Reporte explicitement à INT-4 la qualification de la chaîne Agents dépendant des workflows et Activities, notamment le cycle complet des Product Keys et la finalisation des opérations. Les garanties de sécurité fournisseur restent à démontrer avant activation réelle.
+Tu peux avancer de manière autonome dans le périmètre autorisé. Demande mon accord uniquement pour un véritable arbitrage architectural, une modification non approuvée du code du main ou des tests sur les services réels partagés.
 
-Aucun nouveau coordinateur, aucune migration supplémentaire ni nouvelle table sans justification et autorisation préalable.
+Conserve les prérequis de sécurité avant activation réelle. Aucun push, MR, déploiement, mutation préprod ou changement d’infrastructure.
 
-Actualise la roadmap et la mémoire projet. Présente un verdict de clôture INT-3 distinguant les composants qualifiés des garanties restant à démontrer en INT-4.
-
-Respecte toutes les contraintes existantes. Ne commence pas INT-4 sans mon autorisation.
+Actualise la mémoire projet et présente les résultats d’INT-4 avant de commencer INT-5.
