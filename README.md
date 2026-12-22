@@ -1,9 +1,15 @@
-Avant de valider l’ajout du coordinateur Agents, explique-moi comment ces différentes opérations étaient coordonnées dans notre ancienne baseline fonctionnelle.
+Je valide ta seconde approche : réutiliser et adapter notre chaîne Temporal existante plutôt que créer un coordinateur Agents supplémentaire.
 
-Pourquoi ne pouvons-nous pas simplement réutiliser cette implémentation ? Le coordinateur proposé est-il réellement nécessaire ou risque-t-il de dupliquer une logique déjà présente dans nos workflows et Activities Temporal ?
+Révise les critères d’acceptation d’INT-3 en conséquence. Termine l’adaptation des contrats, snapshots complets, configurations, versions, dépendances, mécanismes de confirmation et stores Agents aux fondations INT-2.
 
-Compare les deux approches et recommande celle qui introduit le moins de complexité tout en préservant nos garanties fonctionnelles.
+Conserve notre configuration fonctionnelle validée, notamment le modèle par défaut du projet pour les spécialistes et les orchestrateurs associés aux modèles actifs.
 
-Précise également si cette solution nécessite de nouvelles tables, migrations ou couches d’abstraction.
+Qualifie tous les composants pouvant être testés indépendamment de Temporal, puis exécute les tests cumulés et de non-régression applicables à INT-3.
 
-Ne modifie rien pour le moment.
+Reporte explicitement à INT-4 la qualification de la chaîne Agents dépendant des workflows et Activities, notamment le cycle complet des Product Keys et la finalisation des opérations. Les garanties de sécurité fournisseur restent à démontrer avant activation réelle.
+
+Aucun nouveau coordinateur, aucune migration supplémentaire ni nouvelle table sans justification et autorisation préalable.
+
+Actualise la roadmap et la mémoire projet. Présente un verdict de clôture INT-3 distinguant les composants qualifiés des garanties restant à démontrer en INT-4.
+
+Respecte toutes les contraintes existantes. Ne commence pas INT-4 sans mon autorisation.
