@@ -1,13 +1,9 @@
-Je valide la clôture locale d’INT-3 et donne le GO pour INT-4.
+J’autorise explicitement une exception à l’interdiction de mutation préprod, strictement limitée à la campagne de qualification Temporal INT-4.
 
-Fige INT-3 et poursuis dans un nouveau workspace cumulatif. Réintègre nos workflows Temporal, Activities, Workers et Dispatcher depuis la baseline qualifiée, en les adaptant aux fondations INT-1 à INT-3.
+Identifie et vérifie l’endpoint SDK existant en lecture seule, puis utilise des Task Queues et Workflow IDs dédiés, avec des données synthétiques et des fournisseurs simulés exclusivement.
 
-Privilégie systématiquement la réutilisation et la simplicité. Évite toute nouvelle abstraction, duplication de logique ou complexité non indispensable.
+Ne touche à aucun workflow existant, service partagé, ressource Orq réelle ou configuration d’infrastructure.
 
-Qualifie les cinq domaines orchestrés, notamment la chaîne Agents, les Product Keys, la reprise, l’idempotence et la finalisation réelle des opérations. Réutilise les tests existants et complète uniquement les vérifications nécessaires.
+Cette autorisation couvre l’exécution des workflows de qualification INT-4 et les écritures Temporal strictement nécessaires à ces tests.
 
-Tu peux avancer de manière autonome dans le périmètre autorisé. Demande mon accord uniquement pour un véritable arbitrage architectural, une modification non approuvée du code du main ou des tests sur les services réels partagés.
-
-Conserve les prérequis de sécurité avant activation réelle. Aucun push, MR, déploiement, mutation préprod ou changement d’infrastructure.
-
-Actualise la mémoire projet et présente les résultats d’INT-4 avant de commencer INT-5.
+Si l’isolation est confirmée, poursuis directement la qualification sans nouvelle demande de validation.
