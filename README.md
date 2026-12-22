@@ -1,11 +1,9 @@
-Termine INT-6 en réintégrant l’ensemble des fonctionnalités frontend/backend encore manquantes de notre baseline, notamment Models, credentials, APPLY et progression.
+Crée un profil local isolé pour INT-6 en réutilisant notre mode de lancement habituel.
 
-Réutilise exclusivement les mécanismes existants autant que possible. Évite toute nouvelle complexité non indispensable.
+Identifie automatiquement les ports disponibles et utilise des bases locales dédiées avec des données de qualification. Génère les paramètres locaux nécessaires sans recopier de secrets réels.
 
-Relance ensuite le vrai LMC intégré avec notre mode de lancement habituel et vérifie concrètement le parcours utilisateur depuis l’interface, sans déclencher de provisioning réel.
+Ne touche pas aux services Engineering Companion, aux bases existantes ni à la préproduction.
 
-Distingue les anomalies locales que tu peux corriger immédiatement des qualifications nécessitant réellement Vault ou Temporal accessibles.
+Laisse le provisioning réel désactivé et relance le LMC intégré. Communique-moi ensuite l’URL pour que je puisse vérifier moi-même l’interface.
 
-Je veux désormais un LMC intégré utilisable, et non une succession de composants partiellement raccordés.
-
-Respecte les contraintes existantes et actualise la mémoire projet.
+Demande-moi uniquement les informations indispensables que tu ne peux pas récupérer ou générer localement.
