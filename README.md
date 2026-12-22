@@ -1,9 +1,11 @@
-J’autorise explicitement une exception à l’interdiction de mutation préprod, strictement limitée à la campagne de qualification Temporal INT-4.
+Suspends la qualification sur le serveur Temporal préprod en raison des problèmes d’infrastructure constatés.
 
-Identifie et vérifie l’endpoint SDK existant en lecture seule, puis utilise des Task Queues et Workflow IDs dédiés, avec des données synthétiques et des fournisseurs simulés exclusivement.
+Conserve les preuves acquises d’INT-4 et documente précisément la qualification restante, sans déclarer cette étape intégralement validée.
 
-Ne touche à aucun workflow existant, service partagé, ressource Orq réelle ou configuration d’infrastructure.
+Je t’autorise à poursuivre INT-5 dans un nouveau workspace cumulatif, en réutilisant notre baseline pour intégrer les API, les autorisations et le Repair.
 
-Cette autorisation couvre l’exécution des workflows de qualification INT-4 et les écritures Temporal strictement nécessaires à ces tests.
+Identifie uniquement les éventuelles dépendances réellement bloquantes avec la qualification Temporal.
 
-Si l’isolation est confirmée, poursuis directement la qualification sans nouvelle demande de validation.
+Privilégie la simplicité et la réutilisation de l’existant. Aucun changement d’infrastructure, push, MR ou déploiement.
+
+Actualise la mémoire projet.
