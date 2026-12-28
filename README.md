@@ -1,29 +1,22 @@
-Merci pour ces clarifications. Voici mes décisions concernant les trois points.
+Très bien. Maintenant, passons à la qualification réelle du provisioning.
 
-1. Product Keys
+Retrouve la configuration fonctionnelle utilisée lors du dernier provisioning réel réussi dans le repository historique. Réutilise les accès actuels, dont je t’ai confirmé la validité, ainsi que les mécanismes existants pour Orq.ai, Vault, SSO/SDA et Temporal.
 
-Je confirme la reconduction de la décision historique pour la qualification en préproduction, avec les mêmes mécanismes et contrôles que ceux du repository fonctionnel.
+Identifie une cible de test dédiée en préproduction et propose-la-moi. Effectue la preflight en lecture seule autorisée, puis prépare et démarre le LMC INT-6 avec son runtime réel, dans le périmètre autorisé.
 
-L’objectif actuel n’est pas de renforcer la sécurité du provisioning, mais de restaurer sa fonctionnalité. Ne fais donc plus de la portée mono-Project et de l’expiration côté fournisseur des prérequis bloquants pour cette qualification, dans le cadre de l’exception historique.
+L’objectif est que je puisse reproduire manuellement depuis l’interface LMC le parcours historique complet :
 
-2. Cible de qualification
+* Création d’un nouveau projet LMC.
+* Ajout des utilisateurs.
+* Configuration des budgets.
+* Configuration des modèles, de leurs credentials et du modèle par défaut.
+* Provisioning des cinq domaines, Agents inclus.
+* Vérification des ressources réellement créées dans Orq.ai.
 
-Puisque tu n’as besoin d’aucun Folder ni Project pour terminer la réintégration du code, poursuis immédiatement. Nous identifierons la cible autorisée au moment du test réel.
+Prépare tout jusqu’au point où je pourrai déclencher APPLY après validation de la cible.
 
-3. Credentials et accès
+Ne rajoute pas de nouvelles exigences architecturales ni de nouvelles couches de qualification sans nécessité démontrée. Notre objectif est de retrouver la parité fonctionnelle avec le repository historique tout en conservant les évolutions de main.
 
-Je te confirme que les credentials ont été renouvelés et que les accès sont valides. Tu peux réutiliser les références de configuration actuelles et les mécanismes historiques de récupération sécurisée des secrets. Ne me demande pas de fournir à nouveau ces informations sauf en cas d’échec concret.
+Ne modifie ni main ni le repository historique. Aucun push, MR ou déploiement.
 
-Objectif
-
-Termine intégralement la réintégration du provisioning réel des cinq domaines, Agents inclus, ainsi que tous les raccordements runtime, Temporal, Worker, Dispatcher, Vault et fournisseurs.
-
-Préserve l’UI que nous avons validée et les derniers commits de main.
-
-Je veux retrouver exactement le niveau fonctionnel du repository historique, sans régression et sans nouvelle complexité architecturale non demandée.
-
-Ne t’arrête pas tant qu’il reste du travail réalisable de manière autonome. Ne me sollicite que pour un véritable blocage technique constaté ou une autorisation indispensable.
-
-À la fin, je veux un LMC local prêt à reproduire le parcours complet de provisioning réel depuis l’UI, après validation de la cible de test.
-
-Ne modifie ni main ni les repositories de référence.
+Si un blocage subsiste, indique précisément ce qui manque et l’action concrète que je dois effectuer pour le résoudre.
