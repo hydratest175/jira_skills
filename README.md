@@ -1,13 +1,12 @@
-L’interface actuelle d’INT-6 ne correspond pas à notre dernière UI validée. Nous avions consacré beaucoup de travail à celle-ci et je ne souhaite pas perdre ce travail.
+J’ai effectué une vérification manuelle de l’UI INT-6. Visuellement, l’interface est conforme à mes attentes. Je valide donc son rendu visuel, mais pas encore l’intégralité de son fonctionnement.
 
-Reprends le frontend de notre baseline figée lcc-orq-provisioning-panel-ui comme référence visuelle et fonctionnelle.
+Deux remarques concernant les LLMs :
 
-Restaure fidèlement l’ensemble de nos composants Orq : panneau provisioning à six cartes, budgets, modèles, formulaires, animations, boutons, organisation et présentation.
+* La configuration de la clé API n’est pas accessible, ce qui semble être une restriction volontaire liée à Vault.
+* Je ne retrouve pas la possibilité de sélectionner le modèle par défaut du projet. Vérifie s’il s’agit d’une régression par rapport à notre baseline validée et corrige-la si nécessaire.
 
-Adapte uniquement les raccordements nécessaires au nouveau backend, sans redessiner l’interface. Préserve également les évolutions UI de mes collègues dans le main.
+La priorité est maintenant de retrouver un parcours nominal complet de provisioning depuis le LMC local : création d’un projet, configuration des ressources, déclenchement du provisioning et vérification des ressources effectivement créées dans Orq.ai, comme nous le faisions auparavant.
 
-Les fonctionnalités temporairement indisponibles doivent rester désactivées sans dénaturer l’interface.
+Identifie les prérequis et les éventuels blocages restants pour réaliser ce test réel. Ne contourne pas les protections Vault ou Temporal.
 
-Compare directement les composants de la baseline avec ceux d’INT-6, corrige les écarts et relance le LMC pour ma validation visuelle.
-
-Ne recommence pas les qualifications backend déjà réalisées.
+Concentre-toi sur ce parcours nominal, sans élargir le périmètre ni introduire de complexité supplémentaire. Aucun push, MR ou déploiement en préproduction.
