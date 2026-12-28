@@ -1,39 +1,29 @@
-Avant de poursuivre, j’ai besoin que tu clarifies précisément tes trois demandes.
+Merci pour ces clarifications. Voici mes décisions concernant les trois points.
 
 1. Product Keys
 
-L’exigence de limitation des Product Keys à un seul projet et d’expiration côté fournisseur est-elle :
+Je confirme la reconduction de la décision historique pour la qualification en préproduction, avec les mêmes mécanismes et contrôles que ceux du repository fonctionnel.
 
-* une contrainte technique imposée par Orq.ai ;
-* une politique de sécurité obligatoire ;
-* une décision architecturale que nous avons introduite pendant l’intégration ?
-
-Retrouve l’origine exacte de cette exigence dans le code, la documentation et l’historique du projet.
-
-Comment le repository historique parvenait-il à provisionner les Identities et les Agents ? Pourquoi ne pouvons-nous pas réutiliser ce mécanisme aujourd’hui ?
+L’objectif actuel n’est pas de renforcer la sécurité du provisioning, mais de restaurer sa fonctionnalité. Ne fais donc plus de la portée mono-Project et de l’expiration côté fournisseur des prérequis bloquants pour cette qualification, dans le cadre de l’exception historique.
 
 2. Cible de qualification
 
-Concrètement, as-tu simplement besoin que je te fournisse le nom d’un Folder ou d’un Project Orq.ai en préproduction autorisé pour les tests ?
-
-Explique-moi précisément ce que je dois te donner, ce que tu peux retrouver seul et quelles ressources tu comptes créer.
+Puisque tu n’as besoin d’aucun Folder ni Project pour terminer la réintégration du code, poursuis immédiatement. Nous identifierons la cible autorisée au moment du test réel.
 
 3. Credentials et accès
 
-Le repository historique effectuait déjà un provisioning réel complet. Il disposait donc nécessairement des accès requis au moment de sa qualification.
+Je te confirme que les credentials ont été renouvelés et que les accès sont valides. Tu peux réutiliser les références de configuration actuelles et les mécanismes historiques de récupération sécurisée des secrets. Ne me demande pas de fournir à nouveau ces informations sauf en cas d’échec concret.
 
-Pourquoi ces accès ne seraient-ils plus utilisables aujourd’hui ?
+Objectif
 
-Pour chaque dépendance (SSO/SDA, Orq, Vault, Temporal, fournisseur LLM), indique :
+Termine intégralement la réintégration du provisioning réel des cinq domaines, Agents inclus, ainsi que tous les raccordements runtime, Temporal, Worker, Dispatcher, Vault et fournisseurs.
 
-* comment le repository historique récupérait ses accès ;
-* où se trouvent les références de configuration correspondantes ;
-* pourquoi elles ne sont pas réutilisables dans INT-6 ;
-* si leur indisponibilité ou leur expiration est confirmée ou simplement supposée ;
-* quelle intervention précise est nécessaire de ma part, le cas échéant.
+Préserve l’UI que nous avons validée et les derniers commits de main.
 
-Ne me demande pas de fournir à nouveau des informations que tu peux retrouver toi-même dans le workspace. Ne lis ni n’affiche inutilement les valeurs secrètes.
+Je veux retrouver exactement le niveau fonctionnel du repository historique, sans régression et sans nouvelle complexité architecturale non demandée.
 
-Notre objectif reste exclusivement la restauration de la parité fonctionnelle avec le repository historique, tout en conservant les derniers commits de main.
+Ne t’arrête pas tant qu’il reste du travail réalisable de manière autonome. Ne me sollicite que pour un véritable blocage technique constaté ou une autorisation indispensable.
 
-Je veux des réponses factuelles, fondées sur le code et l’historique, pas de nouvelles exigences architecturales non justifiées. Ne lance aucune mutation distante pendant cette clarification.
+À la fin, je veux un LMC local prêt à reproduire le parcours complet de provisioning réel depuis l’UI, après validation de la cible de test.
+
+Ne modifie ni main ni les repositories de référence.
