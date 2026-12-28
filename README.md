@@ -1,17 +1,45 @@
-Je te confirme à nouveau que les credentials actuels des configurations historiques sont valides et autorisés pour cette qualification en préproduction.
+Commence par analyser en profondeur le repository LEA_Workspace/lcc-orq-provisioning-final-reliability afin de comprendre l’architecture actuelle et l’ensemble de l’intégration LMC–ORQ.
 
-Tu as retrouvé les profils historiques. Utilise les sources de credentials autorisées pour construire toi-même le profil privé INT-6, sans afficher les secrets, en adaptant les paramètres spécifiques à INT-6 : base dédiée, SpiceDB, endpoint Temporal et queues.
+Mets en pause le déprovisioning. Nous allons d’abord simplifier l’existant.
 
-Prépare la base dédiée si nécessaire.
+1. Supprimer les budgets individuels
 
-Je ne souhaite pas intervenir dans la configuration technique du runtime si tu peux la réaliser toi-même.
+Le Project Manager doit uniquement pouvoir définir un budget au niveau du projet.
 
-Mon objectif est extrêmement simple : ouvrir le LMC dans mon navigateur, créer un projet, le configurer, cliquer sur APPLY et vérifier que le provisioning réel fonctionne comme auparavant.
+Supprime cette fonctionnalité de bout en bout ainsi que toute logique devenue inutile. Conserve les Identities pour le monitoring et le suivi de la consommation individuelle.
 
-Poursuis de manière autonome jusqu’à ce que ce parcours soit disponible. Vérifie les accès, la cible et l’isolation des ressources avant de démarrer le runtime. Soumets-moi en une seule fois les éventuelles autorisations restantes nécessaires au démarrage et au test réel.
+2. LMC comme unique source de vérité
 
-Si un credential est réellement inaccessible ou invalide, indique-moi précisément lequel et comment résoudre le problème. Ne t’arrête pas simplement parce que le profil INT-6 n’existe pas encore : prépare-le.
+Il ne sera désormais plus possible de créer un projet directement depuis ORQ.
 
-Ne déclenche pas APPLY à ma place.
+Le fonctionnement cible est le suivant :
 
-Aucun nouveau chantier architectural, aucun refactoring supplémentaire, aucun push, MR ou déploiement. Préserve main et les repositories historiques.
+* À la création d’un projet LMC, vérifier son unicité uniquement dans PostgreSQL en réutilisant les mécanismes existants.
+* Lors d’un Apply ou d’un Retry, vérifier si le projet correspondant existe dans ORQ. S’il existe, le réutiliser et poursuivre le provisioning. Sinon, le créer.
+* Supprimer les vérifications et mécanismes devenus redondants.
+
+Le même workflow doit gérer l’Apply et le Retry tout en garantissant l’idempotence.
+
+3. Audit complet du surengineering
+
+Analyse exhaustivement l’intégration LMC–ORQ en tenant compte des nouvelles décisions métier.
+
+Nous avons notamment créé environ 35 tables PostgreSQL, ce qui mérite d’être challengé. Ne limite cependant pas ton analyse à la base de données.
+
+Identifie tout ce qui pourrait être supprimé, fusionné ou simplifié : tables, services, abstractions, workflows Temporal, appels API, logique métier, frontend, configurations, code mort, etc.
+
+Remets en question les choix architecturaux existants. Privilégie la réutilisation de l’existant et les solutions les plus simples répondant aux besoins réels.
+
+Pour chaque proposition, présente l’existant, le problème identifié, la simplification proposée, ses bénéfices et ses risques.
+
+Fournis également un inventaire exhaustif des tables introduites par l’intégration ORQ et challenge la nécessité de chacune.
+
+Consignes d’exécution
+
+Implémente uniquement le point 1.
+
+Pour les points 2 et 3, réalise l’analyse et propose un plan de refactoring priorisé. Attends ma validation avant toute implémentation.
+
+L’objectif est de réduire significativement la complexité de l’intégration sans compromettre sa fiabilité, sa sécurité ni son idempotence.
+
+Ne commence pas le déprovisioning.
