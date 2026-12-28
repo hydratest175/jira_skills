@@ -1,34 +1,14 @@
-J’ai terminé la comparaison des versions Vault.
+Ton analyse du code et du mapping des variables est cohérente.
 
-v23 → v24 (16 décembre, 13:38) :
+Cependant, avant de solliciter l’équipe SMTP, je voudrais confirmer la configuration effective au runtime.
 
-* Ajout de LMC_SMTP_FROM.
-* Ajout de LMC_SMTP_HOST.
-* Ajout de LMC_SMTP_PORT = 25.
-* Ajout de LMC_SMTP_STARTTLS = false.
+Peux-tu me fournir les commandes kubectl permettant de vérifier :
 
-v24 → v25 (17 décembre, 14:02) :
+* La date de création du pod et la version de l’image déployée.
+* La présence effective des variables SMTP dans le container.
+* La correspondance entre les credentials injectés dans le pod et ceux actuellement présents dans Vault, sans afficher leurs valeurs.
+* La présence éventuelle de nouvelles erreurs 535 depuis le 22 décembre.
 
-* Ajout de LMC_SMTP_USERNAME.
-* Ajout de LMC_SMTP_PASSWORD.
-* Passage de LMC_SMTP_STARTTLS à true.
+Si ces vérifications ont déjà été effectuées, indique-moi précisément leurs résultats.
 
-v25 → v26 :
-
-* Modification de la configuration SpiceDB URL.
-
-v26 → v27 :
-
-* Ajout de LMC_SECRETS_CONFIG_SOURCE avec Vault comme source.
-
-v27 → v28 :
-
-* Ajout de LMC_OPENBAO_PASSWORD et LMC_OPENBAO_USERNAME.
-
-Aucune modification directe des variables SMTP depuis la v25.
-
-Pour rappel, les premières erreurs 535 identifiées datent des 18 et 21 décembre. Les credentials ont, selon ma collègue, été validés avec notre Cloud Architect.
-
-Vérifie notamment la correspondance exacte des noms des variables Vault avec ceux attendus par le code, ainsi que la configuration effective de l’authentification SMTP sur le port 25 avec STARTTLS activé.
-
-Poursuis librement ton investigation en tenant compte de ces nouvelles informations. Ne modifie rien pour le moment.
+Ne modifie rien et ne redémarre pas le pod.
