@@ -1,14 +1,13 @@
-Ton analyse du code et du mapping des variables est cohérente.
+L’interface actuelle d’INT-6 ne correspond pas à notre dernière UI validée. Nous avions consacré beaucoup de travail à celle-ci et je ne souhaite pas perdre ce travail.
 
-Cependant, avant de solliciter l’équipe SMTP, je voudrais confirmer la configuration effective au runtime.
+Reprends le frontend de notre baseline figée lcc-orq-provisioning-panel-ui comme référence visuelle et fonctionnelle.
 
-Peux-tu me fournir les commandes kubectl permettant de vérifier :
+Restaure fidèlement l’ensemble de nos composants Orq : panneau provisioning à six cartes, budgets, modèles, formulaires, animations, boutons, organisation et présentation.
 
-* La date de création du pod et la version de l’image déployée.
-* La présence effective des variables SMTP dans le container.
-* La correspondance entre les credentials injectés dans le pod et ceux actuellement présents dans Vault, sans afficher leurs valeurs.
-* La présence éventuelle de nouvelles erreurs 535 depuis le 22 décembre.
+Adapte uniquement les raccordements nécessaires au nouveau backend, sans redessiner l’interface. Préserve également les évolutions UI de mes collègues dans le main.
 
-Si ces vérifications ont déjà été effectuées, indique-moi précisément leurs résultats.
+Les fonctionnalités temporairement indisponibles doivent rester désactivées sans dénaturer l’interface.
 
-Ne modifie rien et ne redémarre pas le pod.
+Compare directement les composants de la baseline avec ceux d’INT-6, corrige les écarts et relance le LMC pour ma validation visuelle.
+
+Ne recommence pas les qualifications backend déjà réalisées.
