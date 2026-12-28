@@ -1,21 +1,17 @@
-Je valide le nom de projet lmc_int6_real_20261228.
+Je te confirme à nouveau que les credentials actuels des configurations historiques sont valides et autorisés pour cette qualification en préproduction.
 
-Concernant SDA, je ne pense pas que nous utilisions un Folder SDA lors de nos précédents provisionings fonctionnels. Vérifie précisément dans le repository historique comment nous créions nos projets LMC et si SDA intervenait réellement dans ce parcours.
+Tu as retrouvé les profils historiques. Utilise les sources de credentials autorisées pour construire toi-même le profil privé INT-6, sans afficher les secrets, en adaptant les paramètres spécifiques à INT-6 : base dédiée, SpiceDB, endpoint Temporal et queues.
 
-Si le provisioning historique fonctionnait sans création de projet ou de Folder SDA, reproduis exactement ce fonctionnement. N’introduis pas de nouvelle dépendance. Si SDA est réellement indispensable, explique pourquoi, en t’appuyant sur le code et le fonctionnement historique.
+Prépare la base dédiée si nécessaire.
 
-Concernant le profil privé et Temporal, retrouve toi-même les références, les configurations et les mécanismes de connexion utilisés lors du dernier provisioning fonctionnel. Je t’ai déjà confirmé que les credentials actuels sont valides et utilisables.
+Je ne souhaite pas intervenir dans la configuration technique du runtime si tu peux la réaliser toi-même.
 
-Poursuis la préparation et la preflight en lecture seule. Ne me demande pas de fournir des informations que tu peux retrouver dans le workspace, les configurations existantes ou la documentation historique.
+Mon objectif est extrêmement simple : ouvrir le LMC dans mon navigateur, créer un projet, le configurer, cliquer sur APPLY et vérifier que le provisioning réel fonctionne comme auparavant.
 
-Si une intervention manuelle de ma part est réellement indispensable, indique-moi précisément ce que je dois faire et pourquoi.
+Poursuis de manière autonome jusqu’à ce que ce parcours soit disponible. Vérifie les accès, la cible et l’isolation des ressources avant de démarrer le runtime. Soumets-moi en une seule fois les éventuelles autorisations restantes nécessaires au démarrage et au test réel.
 
-Notre objectif est de retrouver exactement le niveau de fonctionnement du repository historique, tout en conservant les évolutions de main.
+Si un credential est réellement inaccessible ou invalide, indique-moi précisément lequel et comment résoudre le problème. Ne t’arrête pas simplement parce que le profil INT-6 n’existe pas encore : prépare-le.
 
-Je veux pouvoir ouvrir le LMC INT-6, créer un nouveau projet, configurer ses utilisateurs, budgets et modèles, puis déclencher moi-même un provisioning réel complet des cinq domaines, Agents inclus, depuis l’interface.
+Ne déclenche pas APPLY à ma place.
 
-Ne complexifie pas le parcours historique. Ne rajoute pas de nouvelles exigences techniques ou architecturales non indispensables à la restauration de cette fonctionnalité.
-
-Poursuis jusqu’à ce que le LMC soit prêt pour cette qualification réelle, sous réserve de la validation de la cible et de l’autorisation d’APPLY.
-
-Aucun push, MR ou déploiement. Ne modifie ni main ni les repositories historiques de référence.
+Aucun nouveau chantier architectural, aucun refactoring supplémentaire, aucun push, MR ou déploiement. Préserve main et les repositories historiques.
