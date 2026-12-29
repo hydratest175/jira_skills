@@ -1,5 +1,9 @@
-Je valide l’option 1. Mutualise la gestion des opérations et conserve uniquement les preuves spécifiques Models/Agents nécessaires à la confirmation et à Repair.
+Prépare l’environnement local pour que je puisse tester manuellement le provisioning depuis l’UI du LMC, avec ORQ et Temporal réels.
 
-Réutilise l’existant, évite toute duplication de responsabilités et privilégie la simplicité plutôt qu’une réduction artificielle du nombre de tables.
+Repars d’une base de test propre si nécessaire, en préservant le socle natif du LMC.
 
-Poursuis le refactoring.
+Indique-moi les commandes et les actions nécessaires pour démarrer l’environnement et rétablir Temporal.
+
+Ne réalise aucun nouveau refactoring ni changement fonctionnel. Si un blocage apparaît, identifie-le et présente-le-moi.
+
+Je veux maintenant tester l’implémentation actuelle avant toute nouvelle modification.
