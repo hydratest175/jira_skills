@@ -1,9 +1,5 @@
-Tu as identifié le blocage : les dépendances des stores et de Repair aux Run IDs des workflows enfants.
+Je valide l’option 1. Mutualise la gestion des opérations et conserve uniquement les preuves spécifiques Models/Agents nécessaires à la confirmation et à Repair.
 
-Traite cette dépendance et termine le refactoring architectural validé en privilégiant la solution la plus simple.
+Réutilise l’existant, évite toute duplication de responsabilités et privilégie la simplicité plutôt qu’une réduction artificielle du nombre de tables.
 
-Ne conserve pas les anciens mécanismes uniquement pour des raisons de compatibilité avec nos données de test.
-
-Si plusieurs solutions impliquent un véritable arbitrage architectural, présente-les-moi avant d’implémenter.
-
-Nous traiterons séparément la connexion Temporal pour la qualification réelle.
+Poursuis le refactoring.
