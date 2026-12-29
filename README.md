@@ -1,9 +1,5 @@
-Les 34 opérations V1 et toutes les données locales générées par nos tests sont jetables. Tu peux repartir d’une base vierge si nécessaire, en préservant le socle historique du LMC et ses mécanismes de synchronisation.
+Valide le refus de rattachement automatique en l’absence de preuve de propriété. Réutilise le mécanisme de Repair existant pour traiter ce cas exceptionnel.
 
-Il n’est donc pas nécessaire de maintenir une coexistence V1/V2 ni de migrer les historiques de test.
+N’introduis aucun nouveau mécanisme de réconciliation pour résoudre ce problème.
 
-Poursuis directement le refactoring validé. Identifie la cause de l’inaccessibilité de Temporal sans bloquer l’implémentation.
-
-Nous qualifierons ensuite le parcours réel depuis l’UI LMC. Ne modifie pas les ressources distantes existantes sans autorisation.
-
-Si un blocage nécessite une nouvelle décision architecturale, consulte-moi avant d’introduire davantage de complexité.
+Poursuis le refactoring validé. Ce cas ne doit pas bloquer la finalisation du provisioning.
