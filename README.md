@@ -1,11 +1,15 @@
-LMC sera l’unique source de vérité et le seul point de création des projets ORQ.
+Vérifie si les 34 opérations V1 présentes dans la base locale correspondent uniquement à des données de développement et de test.
 
-Lors d’un Apply ou Retry, réutilise le mapping existant. En son absence, vérifie si le projet correspondant existe dans ORQ et récupère-le lorsque son rattachement au projet LMC peut être établi de manière fiable. Sinon, crée-le s’il est absent.
+Si c’est le cas, ne construis pas de mécanisme de coexistence V1/V2 ni de migration complexe des historiques. Privilégie une transition directe vers l’architecture cible sur une base isolée, sans supprimer les données existantes sans validation.
 
-Étudie la possibilité d’utiliser le project_ref LMC dans un identifiant déterministe côté ORQ pour simplifier cette récupération.
+Concernant Temporal, identifie précisément la cause de son inaccessibilité et les prérequis nécessaires pour rétablir la connexion.
 
-Les anciens projets ORQ non mappés dont l’origine ne peut pas être établie doivent être traités comme des conflits.
+Poursuis le refactoring et les tests locaux sans attendre la disponibilité des services distants.
 
-Réutilise les mécanismes existants. Ne construis pas un nouveau système complexe de rattachement ou de réconciliation pour gérer ce cas exceptionnel.
+Pour ORQ, conserve la règle de rattachement précédemment définie.
 
-Poursuis ensuite le refactoring validé.
+Ne bloque pas l’implémentation sur les prérequis de qualification. Nous effectuerons ensuite la validation réelle depuis l’UI LMC lorsque les services seront accessibles.
+
+Évite d’introduire des feature flags, des mécanismes de rétrocompatibilité ou des couches transitoires sans besoin démontré.
+
+Le déprovisioning reste en pause.
