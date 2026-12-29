@@ -1,9 +1,9 @@
-Poursuis et termine le refactoring architectural déjà validé : workflow Temporal parent unique, outbox unique, journal mutualisé et suppression des mécanismes devenus inutiles.
+Tu as identifié le blocage : les dépendances des stores et de Repair aux Run IDs des workflows enfants.
 
-Ne relance pas d’audit général. Les données locales de test sont jetables.
+Traite cette dépendance et termine le refactoring architectural validé en privilégiant la solution la plus simple.
 
-Concernant Temporal, indique-moi ce qui est nécessaire pour rétablir la connexion.
+Ne conserve pas les anciens mécanismes uniquement pour des raisons de compatibilité avec nos données de test.
 
-Si une décision architecturale supplémentaire est nécessaire, consulte-moi avant d’implémenter.
+Si plusieurs solutions impliquent un véritable arbitrage architectural, présente-les-moi avant d’implémenter.
 
-L’objectif est désormais de terminer le provisioning et de valider son fonctionnement complet depuis l’UI LMC.
+Nous traiterons séparément la connexion Temporal pour la qualification réelle.
