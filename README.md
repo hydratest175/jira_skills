@@ -1,24 +1,18 @@
-Ton audit constitue une première base, mais je souhaite que tu approfondisses les propositions de simplification et que tu présentes une architecture cible concrète.
+Je valide l’architecture cible proposée : un workflow Temporal parent unique, un Apply/Retry unifié, une seule outbox et un journal d’opérations mutualisé.
 
-Prends en compte les décisions suivantes :
+La cible de 16 tables me paraît acceptable, mais challenge une dernière fois la nécessité des tables de versioning Agents, de diagnostics, de leases temporaires et de provisioning requests. Vérifie si certaines responsabilités peuvent être mutualisées sans perdre de garanties.
 
-* LMC est l’unique source de vérité pour les projets.
-* Apply et Retry doivent partager le même parcours de provisioning.
-* Les budgets sont exclusivement définis au niveau du projet.
-* Les préférences de modèles par utilisateur doivent disparaître. Seul un modèle par défaut au niveau du projet est nécessaire.
+Ne cherche pas à atteindre arbitrairement un nombre de tables.
 
-Challenge particulièrement la nécessité des workflows autonomes des enfants, des multiples outboxes, des tables d’opérations et de la duplication des états de provisioning. Étudie ce qui pourrait être centralisé dans le workflow Temporal parent en réutilisant les garanties natives de Temporal.
+Avant de commencer :
 
-Je veux maintenant une vision concrète avant/après :
+* Corrige le blocage de la migration Alembic 0031 et qualifie la chaîne de migrations complète.
+* Vérifie les capacités ORQ permettant d’identifier de manière fiable un projet appartenant au LMC.
+* Vérifie si la coexistence V1/V2 et la migration complexe des historiques sont réellement nécessaires dans nos environnements. Privilégie une transition directe si aucune donnée ou exécution existante ne nécessite leur conservation.
+* Supprime les préférences de modèles individuelles conformément à notre décision métier.
 
-* Architecture actuelle et architecture cible simplifiée.
-* Liste des tables conservées, fusionnées et supprimées.
-* Nombre de tables avant et après simplification.
-* Workflows, services, endpoints et configurations pouvant disparaître.
-* Plan de refactoring ordonné selon les dépendances réelles.
+Tu peux ensuite implémenter le refactoring validé, en privilégiant la solution la plus simple et en réutilisant l’existant.
 
-Ne conserve pas une complexité uniquement parce qu’elle existe aujourd’hui. Justifie chaque mécanisme conservé par un besoin réel.
+Valide le parcours complet de provisioning depuis l’UI LMC, ainsi que les retries et la récupération après échec.
 
-Concernant la suppression des budgets individuels, termine sa qualification, notamment la migration PostgreSQL, et identifie l’origine des échecs de tests.
-
-N’implémente pas encore les autres refactorings. Attends ma validation. Le déprovisioning reste en pause.
+Le déprovisioning reste en pause.
