@@ -1,18 +1,11 @@
-Je valide l’architecture cible proposée : un workflow Temporal parent unique, un Apply/Retry unifié, une seule outbox et un journal d’opérations mutualisé.
+LMC sera l’unique source de vérité et le seul point de création des projets ORQ.
 
-La cible de 16 tables me paraît acceptable, mais challenge une dernière fois la nécessité des tables de versioning Agents, de diagnostics, de leases temporaires et de provisioning requests. Vérifie si certaines responsabilités peuvent être mutualisées sans perdre de garanties.
+Lors d’un Apply ou Retry, réutilise le mapping existant. En son absence, vérifie si le projet correspondant existe dans ORQ et récupère-le lorsque son rattachement au projet LMC peut être établi de manière fiable. Sinon, crée-le s’il est absent.
 
-Ne cherche pas à atteindre arbitrairement un nombre de tables.
+Étudie la possibilité d’utiliser le project_ref LMC dans un identifiant déterministe côté ORQ pour simplifier cette récupération.
 
-Avant de commencer :
+Les anciens projets ORQ non mappés dont l’origine ne peut pas être établie doivent être traités comme des conflits.
 
-* Corrige le blocage de la migration Alembic 0031 et qualifie la chaîne de migrations complète.
-* Vérifie les capacités ORQ permettant d’identifier de manière fiable un projet appartenant au LMC.
-* Vérifie si la coexistence V1/V2 et la migration complexe des historiques sont réellement nécessaires dans nos environnements. Privilégie une transition directe si aucune donnée ou exécution existante ne nécessite leur conservation.
-* Supprime les préférences de modèles individuelles conformément à notre décision métier.
+Réutilise les mécanismes existants. Ne construis pas un nouveau système complexe de rattachement ou de réconciliation pour gérer ce cas exceptionnel.
 
-Tu peux ensuite implémenter le refactoring validé, en privilégiant la solution la plus simple et en réutilisant l’existant.
-
-Valide le parcours complet de provisioning depuis l’UI LMC, ainsi que les retries et la récupération après échec.
-
-Le déprovisioning reste en pause.
+Poursuis ensuite le refactoring validé.
