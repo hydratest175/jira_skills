@@ -1,5 +1,9 @@
-Valide le refus de rattachement automatique en l’absence de preuve de propriété. Réutilise le mécanisme de Repair existant pour traiter ce cas exceptionnel.
+Poursuis et termine le refactoring architectural déjà validé : workflow Temporal parent unique, outbox unique, journal mutualisé et suppression des mécanismes devenus inutiles.
 
-N’introduis aucun nouveau mécanisme de réconciliation pour résoudre ce problème.
+Ne relance pas d’audit général. Les données locales de test sont jetables.
 
-Poursuis le refactoring validé. Ce cas ne doit pas bloquer la finalisation du provisioning.
+Concernant Temporal, indique-moi ce qui est nécessaire pour rétablir la connexion.
+
+Si une décision architecturale supplémentaire est nécessaire, consulte-moi avant d’implémenter.
+
+L’objectif est désormais de terminer le provisioning et de valider son fonctionnement complet depuis l’UI LMC.
