@@ -1,14 +1,17 @@
-Avant la qualification, assure-toi que l’autorisation native de suppression du projet est vérifiée avant l’appel DELETE Orq.
+Corrige la règle de cycle de vie du projet Orq.
 
-Prépare ensuite le LMC et le worker Temporal pour que je puisse réaliser manuellement les quatre tests du M1 depuis l’interface :
+Le projet Orq doit exister tant qu’au moins un utilisateur du projet LMC possède un accès à un produit nécessitant Orq.
 
-1. Création d’un projet LMC standard sans provisioning Orq.
-2. Ajout de l’accès Engineering Companion et création du projet Orq.
-3. Nouvel Apply et réutilisation du même projet Orq, sans duplication.
-4. Suppression du projet LMC et de son projet Orq associé.
+Actuellement, seul Engineering Companion est concerné. La règle d’éligibilité doit rester simple et permettre l’ajout ultérieur d’autres produits, comme Test Companion.
 
-Utilise le vrai LMC, Temporal préprod et Orq.
+Après modification des accès :
 
-Indique-moi l’URL et les éventuelles étapes nécessaires pour effectuer ces tests. je dois lancer le tunnel temporal il faudra que tu me donnes les commandes
+* Projet éligible : Create ou Reuse.
+* Projet non éligible avec une ressource Orq existante : Delete.
+* Projet non éligible sans ressource Orq : No-op.
 
-Ne réalise pas les tests fonctionnels toi-même, ne relance pas les anciennes suites de tests et ne touche à aucun projet existant.
+La suppression Orq ne doit jamais entraîner la suppression du projet LMC ni affecter les autres produits.
+
+Réutilise le workflow Temporal et la saga Orq existants. Aucune nouvelle table ni implémentation anticipée de Test Companion.
+
+Présente les modifications pour notre revue avant les tests manuels.
