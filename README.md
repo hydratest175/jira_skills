@@ -1,13 +1,13 @@
-La revue M3 valide l'architecture générale.
+La revue valide les corrections d'adoption, d'UPDATE, de scope et de persistance.
 
-Corrections ciblées :
+Dernière réserve concernant la compensation Budget :
 
-- Adopter un budget non associé uniquement s'il est unique, de scope projet exact et conforme à la configuration LMC.
-- Autoriser l'UPDATE d'un budget déjà associé au LMC.
-- Ne jamais sélectionner arbitrairement budgets[0] lors du DELETE. Vérifier l'association, le scope et l'absence d'ambiguïté.
-- Vérifier qu'un échec de suppression du projet après suppression du budget ne laisse pas un projet utilisable sans plafond.
-- Conserver la configuration locale du budget lors du déprovisioning Orq afin de pouvoir la réappliquer lors d'une réactivation.
+- Ne restaure le budget après un échec de suppression que si le projet Orq existe réellement et que son budget est absent.
+- Vérifie si la suppression native du projet nécessite effectivement la suppression préalable du budget. Si ce comportement n'est pas qualifié, indique-le explicitement.
+- Évite les mécanismes de retry redondants avec Temporal.
 
-Aucune nouvelle table, aucun refactoring hors périmètre.
+Ne réalise aucune refonte supplémentaire.
 
-Présente les corrections avant redéploiement, ainsi que la procédure permettant de qualifier le budget via l'API LMC existante, puisque l'UI Budget n'est pas encore intégrée.
+Redéploie ensuite le LMC local, applique la migration et démarre le worker ainsi que le tunnel.
+
+Laisse-moi réaliser la qualification fonctionnelle.
