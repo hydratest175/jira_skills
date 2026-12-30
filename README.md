@@ -1,7 +1,5 @@
-Récupère la dernière version de l’Engineering Companion correspondant à celle déployée en préproduction, dans un répertoire séparé.
+Vérifie directement, en lecture seule, la configuration de l’Engineering Companion déployé en préproduction afin de déterminer si OpenBao est effectivement utilisé.
 
-Analyse le code et les configurations de déploiement pour déterminer si OpenBao est utilisé, directement ou indirectement.
+Vérifie également si un environnement de production existe.
 
-Si oui, indique où, comment et pour quels types de secrets. Précise également si une configuration de production existe.
-
-Ne modifie aucun fichier ni aucun environnement et n’affiche aucune valeur de secret.
+Ne modifie rien et n’affiche aucune valeur de secret.
