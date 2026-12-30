@@ -1,5 +1,9 @@
-Explique pourquoi la création d’une clé Product temporaire est nécessaire pour gérer les Identities et pourquoi un verrou PostgreSQL global est requis.
+La clé Product temporaire, le verrou individuel par utilisateur et la gestion des erreurs sont validés.
 
-Présente le code complet de temporary_identity_api_key, _ensure_orq_identity et _apply_orq_identities, notamment la gestion des échecs individuels.
+Si Orq autorise plusieurs clés Product simultanées, utilise un nom unique pour chaque exécution, supprime uniquement la clé créée par cette exécution et retire le verrou PostgreSQL global ainsi que le nettoyage des clés par nom.
 
-Ne modifie rien et ne lance aucun test.
+Conserve l’expiration actuelle et le verrou individuel par utilisateur.
+
+Si une limitation réelle de l’API Orq empêche cette simplification, explique-la.
+
+Présente uniquement le code modifié, sans lancer de nouveau test.
