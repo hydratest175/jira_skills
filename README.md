@@ -1,9 +1,14 @@
-Correction importante : n’utilise pas ProjectSdaSaga pour le cycle de vie Orq.
+Avant la qualification, assure-toi que l’autorisation native de suppression du projet est vérifiée avant l’appel DELETE Orq.
 
-Mon collègue a normalement créé une saga dédiée à Orq dans le LMC. Recherche son modèle et sa table dans le dépôt actuel, puis utilise le mécanisme prévu à cet effet.
+Prépare ensuite le LMC et le worker Temporal pour que je puisse réaliser manuellement les quatre tests du M1 depuis l’interface :
 
-Préserve intégralement le fonctionnement natif de SDA.
+1. Création d’un projet LMC standard sans provisioning Orq.
+2. Ajout de l’accès Engineering Companion et création du projet Orq.
+3. Nouvel Apply et réutilisation du même projet Orq, sans duplication.
+4. Suppression du projet LMC et de son projet Orq associé.
 
-Si cette saga Orq est introuvable, signale-le sans créer de nouvelle table.
+Utilise le vrai LMC, Temporal préprod et Orq.
 
-Les autres corrections demandées restent valables.
+Indique-moi l’URL et les éventuelles étapes nécessaires pour effectuer ces tests. je dois lancer le tunnel temporal il faudra que tu me donnes les commandes
+
+Ne réalise pas les tests fonctionnels toi-même, ne relance pas les anciennes suites de tests et ne touche à aucun projet existant.
