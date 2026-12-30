@@ -1,9 +1,5 @@
-Nous allons repartir de la dernière version du LMC disponible dans le nouveau dossier LCC pour reconstruire proprement notre intégration Orq.ai.
+Crée un espace de travail vierge à partir du commit 661216b déjà validé, sans modifier ni supprimer le LCC existant.
 
-Vérifie que cette version est bien synchronisée avec le dépôt distant, puis démarre le LMC localement et vérifie son fonctionnement nominal depuis l’interface.
+Identifie la pile qui occupe les ports nécessaires. S’il s’agit de notre ancienne instance locale du LMC, arrête-la sans supprimer ses données ni ses volumes. Sinon, demande-moi confirmation.
 
-Ne réintroduis aucune ancienne implémentation et ne modifie pas le code pour l’instant.
-
-Utilise exclusivement ce nouveau dossier comme périmètre de travail. Préserve nos anciens dépôts.
-
-Présente-moi les résultats de cette validation ainsi que les éventuels blocages rencontrés.
+Démarre ensuite le nouveau LMC avec ses propres données locales et vérifie son fonctionnement depuis l’interface.
