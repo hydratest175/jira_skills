@@ -1,9 +1,11 @@
-L’implémentation du client et du worker Temporal est validée.
+Corrige uniquement le script de test temporaire.
 
-Simplifie les validations personnalisées ajoutées dans config.py : conserve uniquement les garanties essentielles sur les paramètres requis, le timeout et la configuration TLS.
+Isole la définition du workflow dans un module distinct, important uniquement temporalio.workflow. Ce workflow doit simplement retourner "OK".
 
-Effectue ensuite un seul test réel : exécute un workflow temporaire minimal sur Temporal préprod en utilisant notre client et notre worker, avec une task queue de test distincte.
+Dans un second module, utilise notre client et notre worker existants pour exécuter ce workflow. Assure-toi que le worker démarre correctement avant de poursuivre le test.
 
-Ne conserve aucun workflow fictif dans le code, ne modifie pas l’infrastructure et ne réexécute pas les validations précédentes.
+Réutilise le mécanisme de connexion à Temporal préprod déjà fonctionnel et une task queue de test distincte.
 
-Communique le résultat du workflow et les éventuelles erreurs rencontrées.
+Ne désactive pas la sandbox et ne modifie pas le code applicatif.
+
+Communique uniquement le statut final et le résultat obtenu. En cas d’échec, fournis le traceback exact.
