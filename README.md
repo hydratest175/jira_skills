@@ -1,19 +1,11 @@
-Nouvel incident après redéploiement.
+J'ai redémarré mon PC et reconnecté mes VPN.
 
-Le retrait du dernier accès Engineering Companion a correctement supprimé le projet Orq. En revanche, la réattribution d'un accès à Aurélie échoue lors de la réconciliation Orq.
+Un incident similaire de DNS intermittent avait déjà été résolu par un redémarrage début décembre, sans modification du code.
 
-Le problème semble intermittent.
+- Relance l'environnement LMC, le tunnel et le worker Temporal.
+- Effectue 20 sondes réseau vers Orq depuis le conteneur du worker, avec la configuration actuelle.
+- Compare les résultats avec ceux obtenus avant redémarrage.
 
-Ne modifie absolument aucun code, aucune configuration et ne redémarre aucun composant pour l'instant.
+Si la connectivité est stable, laisse l'environnement prêt pour que je reprenne mes tests fonctionnels depuis l'UI.
 
-Identifie précisément :
-- L'activité Temporal et l'appel API qui échouent.
-- L'exception exacte et les logs des différentes tentatives.
-- L'état réel du projet Orq, des associations PostgreSQL et de la saga après l'échec.
-- Si l'erreur est réseau, vérifie la résolution DNS et la connectivité vers Orq depuis le conteneur exécutant réellement le worker.
-
-Vérifie également que le worker exécute bien le dernier code déployé.
-
-Distingue clairement un défaut applicatif d'un problème d'environnement, DNS, VPN ou réseau.
-
-Présente les preuves et ton diagnostic. Ne réalise aucune correction avant notre revue.
+Ne modifie aucun code, aucune configuration et n'ajoute aucun mécanisme de retry.
