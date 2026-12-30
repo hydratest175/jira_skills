@@ -1,11 +1,17 @@
-Le diagnostic identifie une incompatibilité dans le parsing de la réponse GET /v2/budgets.
+Incident lors de la qualification M3.
 
-Vérifie dans le SDK Orq utilisé et l'ancienne implémentation comment sont représentées les listes vides et non vides.
+Après le retrait du dernier utilisateur du projet LMC :
+- Le budget Orq a été supprimé.
+- Le projet Orq existe toujours.
+- Le budget ne semble pas avoir été restauré.
 
-Corrige uniquement list_project_budgets() pour supporter la représentation valide d'une liste vide retournée par Orq.
+Identifie précisément :
+- Le résultat de chacune des activités Temporal DELETE.
+- Pourquoi le projet Orq n'a pas été supprimé.
+- Si la compensation Budget a été exécutée et son résultat.
+- L'état actuel des associations PostgreSQL, des permissions SpiceDB et de la saga Orq.
+- Si le projet contient des ressources empêchant sa suppression ou si une erreur réseau est survenue.
 
-Ne considère pas arbitrairement toute réponse sans data comme une liste vide : conserve la détection des réponses réellement invalides et la protection contre les doublons.
+Ne modifie aucun code, ne supprime aucune ressource manuellement et ne relance aucun workflow.
 
-Conserve intégralement la logique d'éligibilité, le workflow, la saga et les mécanismes de retry.
-
-Redéploie le correctif et laisse-moi reprendre la qualification.
+Présente uniquement la cause exacte, les logs et l'état réel des ressources.
