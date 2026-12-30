@@ -1,5 +1,5 @@
-Vérifie directement, en lecture seule, la configuration de l’Engineering Companion déployé en préproduction afin de déterminer si OpenBao est effectivement utilisé.
+J’ai accès à gcloud et kubectl depuis mon environnement. Donne-moi les commandes exactes à exécuter pour vérifier si OpenBao est utilisé en préproduction et si un Engineering Companion existe en production.
 
-Vérifie également si un environnement de production existe.
+Procédons étape par étape : je te transmettrai les résultats de chaque commande avant de poursuivre.
 
-Ne modifie rien et n’affiche aucune valeur de secret.
+Uniquement des opérations en lecture seule, sans afficher de secrets.
