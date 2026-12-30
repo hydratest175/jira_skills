@@ -1,5 +1,9 @@
-J’ai accès à gcloud et kubectl depuis mon environnement. Donne-moi les commandes exactes à exécuter pour vérifier si OpenBao est utilisé en préproduction et si un Engineering Companion existe en production.
+Nous allons repartir de la dernière version du LMC disponible dans le nouveau dossier LCC pour reconstruire proprement notre intégration Orq.ai.
 
-Procédons étape par étape : je te transmettrai les résultats de chaque commande avant de poursuivre.
+Vérifie que cette version est bien synchronisée avec le dépôt distant, puis démarre le LMC localement et vérifie son fonctionnement nominal depuis l’interface.
 
-Uniquement des opérations en lecture seule, sans afficher de secrets.
+Ne réintroduis aucune ancienne implémentation et ne modifie pas le code pour l’instant.
+
+Utilise exclusivement ce nouveau dossier comme périmètre de travail. Préserve nos anciens dépôts.
+
+Présente-moi les résultats de cette validation ainsi que les éventuels blocages rencontrés.
