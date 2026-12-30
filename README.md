@@ -1,11 +1,11 @@
-Corrige uniquement le script de test temporaire.
+Enregistre l’état actuel validé dans un commit local, puis implémente le cycle de vie du projet Orq via Temporal.
 
-Isole la définition du workflow dans un module distinct, important uniquement temporalio.workflow. Ce workflow doit simplement retourner "OK".
+* Create : provisionner le projet Orq correspondant au projet LMC.
+* Reuse : réutiliser le projet existant lors d’un nouvel Apply ou d’une relance.
+* Delete : déprovisionner le projet Orq vide.
 
-Dans un second module, utilise notre client et notre worker existants pour exécuter ce workflow. Assure-toi que le worker démarre correctement avant de poursuivre le test.
+Le LMC est l’unique source de vérité. Réutilise ses mécanismes existants et privilégie une association simple entre le projet LMC et le projet Orq.
 
-Réutilise le mécanisme de connexion à Temporal préprod déjà fonctionnel et une task queue de test distincte.
+Aucun folder, identity, budget, modèle, agent ou changement d’UI à ce stade. Si une nouvelle table PostgreSQL te paraît nécessaire, soumets-nous d’abord ta proposition.
 
-Ne désactive pas la sandbox et ne modifie pas le code applicatif.
-
-Communique uniquement le statut final et le résultat obtenu. En cas d’échec, fournis le traceback exact.
+Présente ensuite le code modifié et tes choix d’implémentation pour notre revue technique, avant la qualification fonctionnelle.
