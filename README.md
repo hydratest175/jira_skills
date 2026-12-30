@@ -1,5 +1,11 @@
-Crée un espace de travail vierge à partir du commit 661216b déjà validé, sans modifier ni supprimer le LCC existant.
+Nous reconstruisons l’intégration Orq.ai dans le LMC avec une architecture simple et un développement progressif par milestones.
 
-Identifie la pile qui occupe les ports nécessaires. S’il s’agit de notre ancienne instance locale du LMC, arrête-la sans supprimer ses données ni ses volumes. Sinon, demande-moi confirmation.
+Notre unique dépôt de travail est /workspace/LEA_Workspace/lcc-clean-661216b. Ne crée aucun nouveau dépôt ni worktree.
 
-Démarre ensuite le nouveau LMC avec ses propres données locales et vérifie son fonctionnement depuis l’interface.
+Premier objectif : intégrer Temporal dans le LMC avec le minimum de code nécessaire pour exécuter nos futurs workflows de provisioning.
+
+Réutilise la configuration Temporal préprod déjà utilisée précédemment, sans réintroduire l’ancienne architecture. Ne modifie ni Kubernetes ni la CI/CD.
+
+Aucune nouvelle table PostgreSQL, aucune modification de l’UI et aucune implémentation Orq à ce stade.
+
+Une fois terminé, explique précisément les modifications apportées, les fichiers concernés et tes choix techniques. Attends notre validation avant de poursuivre.
