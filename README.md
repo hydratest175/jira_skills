@@ -1,16 +1,11 @@
-L'ajout d'un utilisateur avec Engineering Companion / Use échoue avec :
+Le diagnostic identifie une incompatibilité dans le parsing de la réponse GET /v2/budgets.
 
-"Project access was saved, but Orq reconciliation did not complete."
+Vérifie dans le SDK Orq utilisé et l'ancienne implémentation comment sont représentées les listes vides et non vides.
 
-Précision importante : j'ai d'abord configuré le budget dans le LMC alors qu'aucun projet Orq n'existait encore. J'ai ensuite ajouté l'utilisateur avec son accès Engineering Companion.
+Corrige uniquement list_project_budgets() pour supporter la représentation valide d'une liste vide retournée par Orq.
 
-Vérifie si cet ordre d'opérations révèle un défaut dans la réconciliation M3.
+Ne considère pas arbitrairement toute réponse sans data comme une liste vide : conserve la détection des réponses réellement invalides et la protection contre les doublons.
 
-Identifie précisément :
-- L'activité Temporal en échec : Project, Identity ou Budget.
-- L'appel API concerné et l'exception exacte.
-- L'état des ressources et de leurs associations PostgreSQL.
-- Si le budget préconfiguré est correctement pris en compte lors de la première création du projet Orq.
-- Si l'instabilité réseau précédemment constatée est revenue.
+Conserve intégralement la logique d'éligibilité, le workflow, la saga et les mécanismes de retry.
 
-Ne modifie aucun code ni aucune configuration. Présente uniquement le diagnostic et les preuves.
+Redéploie le correctif et laisse-moi reprendre la qualification.
