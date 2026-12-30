@@ -1,12 +1,9 @@
-La revue technique valide la colonne orq_project_id, le workflow, le worker et la réutilisation de la saga native.
+Correction importante : n’utilise pas ProjectSdaSaga pour le cycle de vie Orq.
 
-Corrections ciblées :
+Mon collègue a normalement créé une saga dédiée à Orq dans le LMC. Recherche son modèle et sa table dans le dépôt actuel, puis utilise le mécanisme prévu à cet effet.
 
-* Supprime le mécanisme HMAC et son secret dédié si l’association peut être fiabilisée avec le project_ref unique du LMC et l’identifiant Orq. Ne réutilise jamais un projet sur son seul nom.
-* Évite la suppression compensatoire automatique lorsqu’une association PostgreSQL échoue : privilégie la récupération de la ressource lors d’une relance.
-* Vérifie que le parcours de création ne déclenche pas également l’ancien provisioning direct.
-* Assure-toi que seuls les projets concernés par Orq déclenchent son provisioning et que la désactivation de Temporal ne permet pas d’abandonner un projet Orq déjà associé.
+Préserve intégralement le fonctionnement natif de SDA.
 
-Ne modifie pas les autres composants et n’ajoute aucune table.
+Si cette saga Orq est introuvable, signale-le sans créer de nouvelle table.
 
-Présente uniquement les corrections et le code modifié. Attends notre revue avant les tests fonctionnels.
+Les autres corrections demandées restent valables.
