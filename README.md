@@ -1,13 +1,21 @@
-La revue valide les corrections d'adoption, d'UPDATE, de scope et de persistance.
+Ajoute une interface minimale de configuration du budget directement dans la page du projet LMC.
 
-Dernière réserve concernant la compensation Budget :
+Réutilise les composants React, les styles et les mécanismes d'autorisation natifs du LMC.
 
-- Ne restaure le budget après un échec de suppression que si le projet Orq existe réellement et que son budget est absent.
-- Vérifie si la suppression native du projet nécessite effectivement la suppression préalable du budget. Si ce comportement n'est pas qualifié, indique-le explicitement.
-- Évite les mécanismes de retry redondants avec Temporal.
+Ajouter une section Budget contenant :
+- Montant en USD.
+- Période de renouvellement.
+- Limite de requêtes par minute (RPM).
+- Bouton Save changes.
+- État de configuration et retour des erreurs de réconciliation Orq.
 
-Ne réalise aucune refonte supplémentaire.
+Les valeurs existantes doivent être chargées automatiquement et modifiables selon les permissions natives du projet.
 
-Redéploie ensuite le LMC local, applique la migration et démarre le worker ainsi que le tunnel.
+Utilise exclusivement les endpoints GET et PUT budget-policy déjà implémentés, ainsi que leur mécanisme de version.
 
-Laisse-moi réaliser la qualification fonctionnelle.
+L'interface doit rester sobre, cohérente avec le design actuel du LMC et utilisable pour la qualification fonctionnelle.
+
+Ne modifie pas la logique backend déjà implémentée.
+Aucune nouvelle table, aucune refonte globale de l'UI.
+
+Redéploie localement et laisse-moi réaliser les tests.
