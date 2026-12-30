@@ -1,16 +1,5 @@
-Enregistre le M1 validé dans un commit local.
+Explique pourquoi la création d’une clé Product temporaire est nécessaire pour gérer les Identities et pourquoi un verrou PostgreSQL global est requis.
 
-Implémente le provisioning des Identities dans notre workflow Temporal existant, après le provisioning du projet Orq.
+Présente le code complet de temporary_identity_api_key, _ensure_orq_identity et _apply_orq_identities, notamment la gestion des échecs individuels.
 
-Pour chaque utilisateur ayant accès à un produit nécessitant Orq :
-
-* Si son Identity existe déjà, réutilise-la.
-* Sinon, crée-la.
-
-Ne supprime jamais les Identities Orq, même lorsque les utilisateurs perdent leurs accès ou sont retirés d’un projet.
-
-Gère plusieurs utilisateurs et les ajouts successifs sans duplication.
-
-Aucun budget, modèle, agent, folder ou changement d’UI à ce stade. Toute nouvelle table nécessite notre accord.
-
-Présente uniquement les modifications et le code pour notre revue technique avant les tests fonctionnels.
+Ne modifie rien et ne lance aucun test.
