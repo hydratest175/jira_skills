@@ -1,30 +1,16 @@
-Cela fait un mois que nous travaillons quotidiennement sur le LMC. Je souhaite faire un nettoyage global de notre environnement de travail, mais avant toute action, je veux un état des lieux.
+À partir de ton rapport de nettoyage, prépare la liste exacte des éléments que tu proposes de supprimer :
 
-Inspecte l’ensemble du LEA_Workspace et les ressources locales associées à nos travaux :
+* Caches de build et images Docker inutilisés.
+* Conteneurs arrêtés et volumes Docker obsolètes.
+* Copies, anciens dépôts et worktrees inutiles du LCC et d’Engineering Companion.
+* Dépendances, builds régénérables et fichiers temporaires inutiles.
 
-* Fichiers et répertoires créés durant nos développements.
-* Scripts temporaires, tests ponctuels, logs et rapports de diagnostic.
-* Anciens clones, POC, branches et worktrees Git.
-* Conteneurs, images, volumes et caches Docker.
-* Processus et services actifs en arrière-plan.
-* Environnements Python, dépendances, caches et artefacts de build.
-* Ressources potentiellement inutiles ou redondantes.
+Nous souhaitons notamment conserver LCC_last_version, LCC Orq Provisioning Final Reliability, sa copie ainsi qu’une version antérieure pertinente. Identifie les versions exactes correspondantes.
 
-Analyse également l’utilisation du CPU, de la RAM, de l’espace disque et, si possible, les éventuelles causes de tes temps de réponse anormalement longs.
+Préserve impérativement notre ancienne UI fonctionnelle, le travail non sauvegardé, les dépôts actifs, les données utiles et l’historique de Software Companion.
 
-Présente-moi un rapport synthétique sous forme de tableau indiquant, pour chaque élément ou groupe d’éléments :
+Pour chaque élément, indique son nom ou chemin exact, sa taille et ta recommandation : supprimer ou conserver.
 
-* Nom et emplacement.
-* Utilité actuelle.
-* Espace disque ou ressources consommées.
-* Recommandation : conserver, supprimer ou vérifier.
-* Risque associé à sa suppression.
-* Impact potentiel sur les performances.
+Estime également l’espace disque récupérable, sans compter deux fois les ressources partagées.
 
-Distingue les constats vérifiés des hypothèses.
-
-Cette étape est strictement en lecture seule. Ne supprime, ne modifie, ne déplace et n’arrête absolument rien. Ne touche pas aux environnements distants.
-
-Ne réalise pas d’audit approfondi du code métier ou de l’architecture. Reste concentré sur l’encombrement et les performances de l’environnement de travail.
-
-Nous déciderons ensemble des actions de nettoyage après analyse de ton rapport.
+Ne supprime absolument rien pour l’instant. Présente-nous ta liste finale et attends notre validation explicite.
