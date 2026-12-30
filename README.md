@@ -1,9 +1,19 @@
-La revue technique valide les corrections, avec une réserve.
+Nouvel incident après redéploiement.
 
-La nouvelle fonction _subjects_missing_orq_identity ne doit pas interrompre le provisioning des autres utilisateurs lorsqu'un utilisateur est invalide.
+Le retrait du dernier accès Engineering Companion a correctement supprimé le projet Orq. En revanche, la réattribution d'un accès à Aurélie échoue lors de la réconciliation Orq.
 
-Préserve le comportement précédent : traiter les utilisateurs valides, conserver leurs associations réussies et remonter ensuite les erreurs réelles dans la saga Orq.
+Le problème semble intermittent.
 
-Applique uniquement cette correction ciblée, puis redéploie le LMC et redémarre le tunnel et le worker Temporal.
+Ne modifie absolument aucun code, aucune configuration et ne redémarre aucun composant pour l'instant.
 
-Ne réalise aucun test fonctionnel. Je vais les effectuer moi-même depuis l'interface LMC.
+Identifie précisément :
+- L'activité Temporal et l'appel API qui échouent.
+- L'exception exacte et les logs des différentes tentatives.
+- L'état réel du projet Orq, des associations PostgreSQL et de la saga après l'échec.
+- Si l'erreur est réseau, vérifie la résolution DNS et la connectivité vers Orq depuis le conteneur exécutant réellement le worker.
+
+Vérifie également que le worker exécute bien le dernier code déployé.
+
+Distingue clairement un défaut applicatif d'un problème d'environnement, DNS, VPN ou réseau.
+
+Présente les preuves et ton diagnostic. Ne réalise aucune correction avant notre revue.
