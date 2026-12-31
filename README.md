@@ -1,25 +1,19 @@
-Voici mon dernier parcours fonctionnel :
+Je valide le provisioning indépendant des modèles.
 
-1. Création d'un modèle sans utilisateur éligible : enregistré dans le LMC, mais absent d'Orq.
-2. Ajout d'un utilisateur éligible : Project, Identity et Model provisionnés correctement.
-3. Retrait du dernier accès éligible : le projet Orq reste présent.
-4. Suppression du dernier modèle : réussie, mais le projet Orq reste présent.
+Le paramètre All Projects dans Orq est accepté. Le LMC est la source de vérité et les utilisateurs n'accèdent pas directement à Orq. L'utilisation des modèles sera déterminée par les configurations des agents.
 
-Deux points sont à traiter.
+Il n'est donc pas nécessaire d'introduire une restriction supplémentaire côté Orq.
 
-Premièrement, je souhaite que les configurations de modèles soient provisionnées dans Orq dès leur création dans le LMC, indépendamment de l'existence d'un projet Orq.
+Règles validées :
+- Provisioning immédiat des configurations de modèles, indépendamment de l'existence du projet Orq.
+- Identifiant unique par configuration de modèle LMC.
+- Conservation des modèles lors du déprovisioning du projet Orq.
+- Suppression effective lors d'une suppression volontaire depuis le LMC.
+- Conservation des règles du modèle par défaut.
+- Réutilisation des mécanismes Temporal existants.
 
-Vérifie si le contrat Orq permet cette indépendance tout en conservant une configuration propre à chaque projet LMC.
+Ne modifie pas la politique de retry de Project DELETE pour l'instant, l'incident semblant environnemental.
 
-Deuxièmement, le retrait du dernier accès éligible doit toujours entraîner la suppression du projet Orq, conformément au comportement M1 déjà validé.
+Implémente ces ajustements sans complexité supplémentaire, redéploie et laisse-moi retester depuis l'UI.
 
-Identifie la cause exacte de cet échec :
-- Historique Temporal DELETE.
-- État des associations PostgreSQL et de la saga.
-- Éventuelle dépendance entre Model et Project.
-- Éventuelle erreur réseau ou fournisseur.
-
-Ne supprime aucune ressource manuellement.
-Ne modifie aucun code pour l'instant.
-
-Présente les causes identifiées et les corrections minimales proposées avant implémentation.
+Ne commence pas M5.
