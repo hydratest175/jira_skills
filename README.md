@@ -1,25 +1,44 @@
-L'analyse du code M5 a identifié le blocage autour de
-temporary_identity_api_key() et de la validation du scope
-de la clé API Orq.
+Le diagnostic du code M5 est établi.
 
-Fournis uniquement :
+L'échec intervient dans _create_temporary_key(), avant
+tout appel de création d'agent.
 
-1. La fonction temporary_identity_api_key() complète
-   dans services/orq_identity_resources.py.
+M5 a introduit un champ projects dans le payload POST
+/v2/api-keys et une validation de projects ou
+scope.project_id dans la réponse, alors que l'ancien
+contrat qualifié Agents utilisait le profil
+name_only_all_projects_defaults_verified=True.
 
-2. La fonction exacte qui lève :
-   "Orq API key is not scoped to the expected project"
+Applique la correction minimale :
 
-3. Le diff de orq_identity_resources.py entre le commit
-   M4 661baa9 et l'implémentation M5 actuelle.
+1. Vérifie le contrat fournisseur déjà qualifié dans
+   l'ancienne implémentation Agents.
 
-4. Le traceback exact de l'erreur et les champs non
-   sensibles utilisés pour comparer le projet attendu
-   au scope de la clé retournée par Orq.
+2. Si le scope projet est effectivement supporté par
+   notre instance Orq, utilise sa représentation réelle.
+   Sinon, confirme que le profil historique name-only
+   reste applicable aux Agents et réutilise le mécanisme
+   temporaire M2 existant, sans inventer de champ scope.
 
-5. Le mécanisme de gestion des clés API utilisé dans
-   l'ancienne implémentation qualifiée des agents.
+3. Préserve l'isolation des opérations Agents :
+   projet explicitement ciblé, clés déterministes,
+   vérification d'appartenance avant update et delete.
 
-Ne divulgue aucune clé API ni aucun secret.
-Ne modifie aucun code.
-Ne retranscris pas les autres fichiers.
+4. Conserve l'expiration et le nettoyage des clés
+   temporaires. Ne réintroduis aucune table de leases,
+   nouvelle saga ou couche d'abstraction.
+
+5. Ajoute un test de non-régression reproduisant le
+   contrat fournisseur réel et mon parcours :
+   modèle créé avant le premier utilisateur éligible.
+
+Ne contourne pas simplement la validation du scope.
+Si un élargissement de permissions non couvert par
+l'ancien contrat est nécessaire, demande ma validation.
+
+Ne modifie pas les autres parties de M5.
+Redéploie localement et laisse-moi tester depuis l'UI.
+Ne commit pas M5.
+
+Fournis uniquement le diagnostic final, le diff ciblé
+et les résultats des tests.
