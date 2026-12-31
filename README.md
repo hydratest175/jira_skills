@@ -1,46 +1,30 @@
-Reprise du chantier d'intégration LMC / Orq.ai.
+M3 est désormais validé fonctionnellement depuis l'UI.
 
-Travaille dans le dépôt lcc-clean-661216b existant. Ne crée aucun nouveau clone ni aucune branche supplémentaire.
+Vérifie le diff M3 et commit les changements correspondants avec le message :
+"Add M3 Orq project budget lifecycle"
 
-État d'avancement :
-- M0 : fondation Temporal, validée et commitée.
-- M1 : cycle de vie des projets Orq, validé et commité.
-- M2 : provisioning des Identities, validé et commité.
-- M3 : gestion des budgets projet, implémentée et déployée localement, en cours de qualification fonctionnelle.
+Passe ensuite à M4 : gestion des modèles.
 
-Règles métier :
-- Le LMC est la source de vérité.
-- Un projet Orq existe tant qu'au moins un utilisateur possède un accès à un produit nécessitant Orq.
-- Le retrait du dernier accès éligible entraîne le déprovisioning du budget et du projet Orq.
-- Les Identities ne sont jamais supprimées lors du déprovisioning d'un projet.
-- Les budgets sont exclusivement configurés au niveau projet.
-- La politique budgétaire locale est conservée après déprovisioning.
-- La recréation du projet entraîne la création d'un nouveau budget avec les mêmes paramètres, mais une consommation remise à zéro.
+Objectifs :
+- Configurer les modèles autorisés au niveau projet.
+- Permettre de sélectionner un unique modèle par défaut parmi les modèles autorisés.
+- Intégrer leur configuration et leur cycle de vie Orq au workflow Temporal existant.
+- Permettre l'ajout, la modification et le retrait des modèles depuis une UI sobre, cohérente avec le LMC actuel.
+- Garantir une reprise idempotente et la recréation correcte des ressources lors du reprovisioning du projet.
 
-Dernier incident :
-J'ai configuré un budget depuis l'UI du LMC, puis retiré le dernier utilisateur éligible.
-Le budget Orq a été supprimé, mais le projet Orq existe toujours.
+Analyse l'ancienne implémentation et les contrats Orq pour réutiliser les mécanismes déjà qualifiés, notamment la gestion des API keys associées aux modèles.
 
-Ta priorité immédiate est d'identifier la cause exacte de cet incident.
-
-Vérifie :
-- L'état Git et le code M3 actuellement déployé.
-- L'historique du dernier workflow Temporal DELETE.
-- Le résultat des activités Budget DELETE et Project DELETE.
-- L'exécution éventuelle de la compensation Budget.
-- L'état PostgreSQL, SpiceDB, de la saga et des ressources Orq.
-- La nature exacte de l'erreur : applicative, fournisseur ou réseau.
-
-Attention : des problèmes réseau intermittents ont déjà été observés dans cet environnement. Ne conclus cependant pas à un problème DNS sans preuve.
+Réutilise au maximum les structures existantes du LMC.
 
 Contraintes :
-- Aucun changement de code pour le moment.
-- Aucune suppression manuelle de ressources.
-- Aucune relance de workflow.
+- Aucun modèle préféré ou configuré individuellement par utilisateur.
+- Aucun provisioning d'agent à ce stade.
+- Aucun changement des comportements M1, M2 et M3 validés.
+- Aucune suppression de ressources globales ou partagées entre projets.
 - Aucune modification SDA, Kubernetes ou CI/CD.
-- Aucun refactoring ni audit général du dépôt.
-- Ne pas réimplémenter ce qui existe déjà.
+- Pas de surengineering.
+- Toute décision architecturale significative doit être soumise à ma validation avant implémentation.
 
-Présente un diagnostic factuel, avec les logs pertinents, la cause racine et la correction minimale recommandée.
+Implémente M4, puis présente les changements, la persistance, le cycle de vie et le parcours de qualification depuis l'UI.
 
-Attends ma validation avant toute correction.
+Ne commit pas M4 avant ma validation fonctionnelle.
