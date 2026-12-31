@@ -1,37 +1,25 @@
-Aucun agent n'a été créé après l'ajout du premier utilisateur éligible, alors qu'un modèle par défaut était déjà provisionné et que le projet Orq et le budget ont bien été créés.
+L'analyse du code M5 a identifié le blocage autour de
+temporary_identity_api_key() et de la validation du scope
+de la clé API Orq.
 
-Ne modifie aucun code pour le moment.
+Fournis uniquement :
 
-J'ai besoin des extraits de code existants suivants :
+1. La fonction temporary_identity_api_key() complète
+   dans services/orq_identity_resources.py.
 
-1. orq_project_workflow.py
-   - Workflow APPLY.
-   - Workflow autonome Models.
+2. La fonction exacte qui lève :
+   "Orq API key is not scoped to the expected project"
 
-2. orq_project_activities.py
-   - Activité de réconciliation des agents.
-   - Récupération des utilisateurs éligibles.
-   - Récupération du modèle par défaut.
+3. Le diff de orq_identity_resources.py entre le commit
+   M4 661baa9 et l'implémentation M5 actuelle.
 
-3. services/orq_agent_reconciliation.py
-   - Fonction principale de réconciliation.
-   - Conditions de sortie anticipée.
-   - Logique de création des trois agents.
-   - Enregistrement des mappings.
+4. Le traceback exact de l'erreur et les champs non
+   sensibles utilisés pour comparer le projet attendu
+   au scope de la clé retournée par Orq.
 
-4. services/orq_agent_resources.py
-   - Fonction de création d'un agent Orq.
-   - Construction du payload.
-   - Validation de la réponse Orq.
+5. Le mécanisme de gestion des clés API utilisé dans
+   l'ancienne implémentation qualifiée des agents.
 
-5. agent_configuration.py
-   - Construction des configurations des trois agents.
-   - Injection du modèle par défaut.
-   - Référencement des spécialistes par l'orchestrateur.
-
-Donne-moi uniquement les extraits concernés, avec les chemins des fichiers et les noms des fonctions.
-
-Ajoute également l'historique des activités Temporal du dernier APPLY, avec leurs résultats et éventuelles exceptions.
-
-Ne fournis ni fichiers complets, ni secrets, ni longues explications.
-Ne corrige rien avant validation.
+Ne divulgue aucune clé API ni aucun secret.
+Ne modifie aucun code.
+Ne retranscris pas les autres fichiers.
