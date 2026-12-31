@@ -1,20 +1,16 @@
-Ne réécris aucun extrait de code et ne génère pas de rapport détaillé.
+.
 
-Donne-moi uniquement la liste des chemins relatifs des fichiers sources nécessaires à une revue complète de M4, couvrant :
+Identifie uniquement les 5 fichiers maximum qui contiennent directement la logique responsable de :
 
-- Modèles PostgreSQL et migrations.
-- API et services backend.
-- Client HTTP Orq Models.
-- Gestion des secrets Vault.
-- Workflows et activités Temporal.
-- Déclencheurs de provisioning et de déprovisioning.
-- Composants frontend et gestion des états de synchronisation.
-- Tests spécifiques à M4.
+1. La création du modèle et le déclenchement de son provisioning indépendant.
+2. L'exécution du workflow Model dans Temporal.
+3. La suppression du modèle dans Orq et PostgreSQL.
+4. L'actualisation du statut du modèle dans le frontend.
 
-Inclus également les fichiers M1/M2/M3 modifiés pour intégrer M4.
+Pour chaque fichier, donne-moi uniquement :
+- Son chemin.
+- Le nom des fonctions concernées.
+- Les plages de lignes pertinentes.
 
-Exclus les fichiers de configuration contenant des secrets ou des identifiants.
-
-Je transmettrai directement ces fichiers pour une revue technique indépendante.
-
-Ne modifie rien. Donne-moi seulement les chemins des fichiers, sans leur contenu ni explications.
+Ne réécris pas le code.
+Ne modifie rien.
