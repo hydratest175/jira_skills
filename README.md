@@ -1,34 +1,25 @@
-Deux problèmes distincts sont à traiter.
+Voici mon dernier parcours fonctionnel :
 
-1. Erreur Vault
+1. Création d'un modèle sans utilisateur éligible : enregistré dans le LMC, mais absent d'Orq.
+2. Ajout d'un utilisateur éligible : Project, Identity et Model provisionnés correctement.
+3. Retrait du dernier accès éligible : le projet Orq reste présent.
+4. Suppression du dernier modèle : réussie, mais le projet Orq reste présent.
 
-Nous avons déjà rencontré plusieurs problèmes intermittents de réseau/DNS dans mon environnement, résolus après redémarrage du PC sans modification du code.
+Deux points sont à traiter.
 
-Mon ordinateur a également buggé juste après cette dernière erreur Vault.
+Premièrement, je souhaite que les configurations de modèles soient provisionnées dans Orq dès leur création dans le LMC, indépendamment de l'existence d'un projet Orq.
 
-Vérifie :
-- L'exception originale rencontrée.
-- S'il s'agit d'un problème DNS, réseau, d'authentification ou applicatif.
-- La connectivité actuelle vers Vault depuis le worker.
-- Pourquoi les retries Temporal existants n'ont pas suffi.
+Vérifie si le contrat Orq permet cette indépendance tout en conservant une configuration propre à chaque projet LMC.
 
-Si le problème est environnemental et qu'aucun défaut applicatif ne justifie ton correctif, revert uniquement les trois tentatives de lecture Vault ajoutées récemment.
+Deuxièmement, le retrait du dernier accès éligible doit toujours entraîner la suppression du projet Orq, conformément au comportement M1 déjà validé.
 
-2. Suppression du dernier modèle
+Identifie la cause exacte de cet échec :
+- Historique Temporal DELETE.
+- État des associations PostgreSQL et de la saga.
+- Éventuelle dépendance entre Model et Project.
+- Éventuelle erreur réseau ou fournisseur.
 
-J'ai retiré le dernier utilisateur disposant d'un accès Engineering Companion. Le projet Orq a bien été supprimé.
+Ne supprime aucune ressource manuellement.
+Ne modifie aucun code pour l'instant.
 
-Cependant, je ne peux toujours pas supprimer le dernier modèle configuré dans le LMC.
-
-Ce comportement ne respecte pas les règles métier validées :
-- Un modèle non-default peut toujours être supprimé.
-- Le modèle actuellement par défaut peut être supprimé lorsqu'aucun utilisateur ne possède d'accès à un produit nécessitant Orq.
-- Un projet LMC sans utilisateur éligible doit pouvoir ne contenir aucun modèle.
-
-Identifie la cause exacte du blocage côté frontend et backend, puis applique la correction minimale.
-
-Préserve toutes les autres modifications M4.
-N'ajoute aucune complexité inutile.
-Ne commence pas M5.
-
-Redéploie localement et laisse-moi reprendre mes tests depuis l'UI.
+Présente les causes identifiées et les corrections minimales proposées avant implémentation.
