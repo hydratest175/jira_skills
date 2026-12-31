@@ -1,21 +1,42 @@
-Le diagnostic est désormais suffisamment précis.
+Nouveau résultat de qualification M4 :
 
-Corrige la cause racine de l'incident M4 : la validation de la réponse Orq exige configuration.model_id alors que ce champ n'est pas retourné par le fournisseur.
+- Création d'un modèle sans projet Orq : réussie.
+- Suppression du modèle : plusieurs échecs suivis d'un succès.
+- Nouvelle création et suppression : réussies.
+- Nouvelle création : modèle Not synchronized et absent d'Orq.
+- Modification puis Save changes : aucune synchronisation.
+- Suppression puis nouvelle création : réussies.
 
-Actions :
+Le comportement est donc intermittent.
 
-- Vérifie les contrats de réponse Orq et distingue les champs obligatoires des champs non retournés.
-- Adapte la validation sans supprimer les garanties essentielles d'appartenance.
-- Enregistre correctement le mapping PostgreSQL après confirmation de la création Orq.
-- Permets la récupération idempotente d'un modèle déjà créé mais dont le mapping n'a pas été enregistré, uniquement lorsque son appartenance à la configuration LMC est démontrée.
-- Corrige le rafraîchissement du statut Models après une modification d'accès, y compris lorsque les droits sont enregistrés mais que la réconciliation retourne 503.
-- Utilise les données fraîchement rechargées pour les notifications de synchronisation.
-- Vérifie l'absence effective du modèle dans la liste rechargée avant d'afficher une suppression réussie.
+Observation supplémentaire, non confirmée : j'ai l'impression que les opérations de création et de suppression réussissent une fois sur deux, indépendamment de l'action effectuée.
 
-Ne modifie pas les workflows, les verrous, les retries ou l'architecture existante sans nécessité démontrée.
+Reconstitue chronologiquement les dernières opérations pour vérifier cette hypothèse.
 
-N'ajoute aucune table ni nouvelle saga.
+Compare précisément les tentatives réussies et échouées dans les logs backend, Temporal, Vault et Orq.
 
-Effectue les tests ciblés correspondant à ces anomalies, redéploie localement et laisse-moi reprendre la qualification depuis l'UI.
+Identifie :
+- L'exception exacte de chaque échec.
+- L'étape précise où chaque opération échoue.
+- Ce qui différencie les tentatives réussies des tentatives échouées.
+- Si l'alternance succès/échec est réellement vérifiable.
+- Pourquoi Save changes ne permet pas de relancer correctement la synchronisation.
 
-Ne commit pas M4.
+Détermine si la cause relève :
+- Du réseau ou du DNS.
+- De Vault.
+- Du fournisseur Orq.
+- De la gestion des connexions.
+- D'un défaut applicatif.
+
+Nous avons déjà rencontré des problèmes réseau/DNS intermittents dans cet environnement, résolus sans modification du code. Cependant, ne considère pas cette hypothèse comme acquise sans preuve.
+
+Aucune modification de code.
+Aucun ajout de retry.
+Aucun redéploiement.
+Aucune relance de workflow.
+Aucune mutation de données.
+
+Donne-moi uniquement les causes identifiées et les preuves correspondantes, de manière concise.
+
+Attends ma validation avant toute correction.
