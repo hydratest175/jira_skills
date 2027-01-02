@@ -1,10 +1,10 @@
-Fournis les éléments suivants, sans analyse :
+Depuis le conteneur du worker Temporal actif,
+effectue 20 requêtes GET consécutives vers Orq,
+avec la configuration HTTP utilisée par le backend.
 
-- Historique Temporal du dernier APPLY et DELETE.
-- Première activité en échec et traceback exact
-  pour chacun des deux workflows.
-- État actuel de la saga PostgreSQL.
-- Confirmation que le worker actif exécute bien
-  la dernière condition corrigée dans apply_orq_models().
+Pour chaque tentative, indique le statut HTTP
+ou l'exception de transport exacte et sa cause
+imbriquée (DNS, TCP, TLS ou timeout).
 
-Aucune modification, aucune réinitialisation.
+Aucun secret affiché.
+Aucune modification de code ou de configuration.
