@@ -1,12 +1,15 @@
-Fournis uniquement :
+Récupère le Jira Specialist déjà créé via GET,
+sans aucune mutation.
 
-- Le code de OrqAgentClient._confirm().
-- Le code de agent_matches().
-- Les logs worker associés aux deux derniers
-  échecs APPLY et DELETE.
+Évalue séparément chaque condition de
+agent_matches() et présente un tableau :
+champ, valeur attendue, valeur reçue, MATCH/MISMATCH.
 
-Précise si la confirmation du Jira Specialist
-a reçu une réponse HTTP ou une erreur de transport.
+Utilise le path d'origine pour diagnostiquer
+l'échec historique, et distingue le nouveau path
+racine introduit par notre correctif.
 
-Redéploie localement le correctif des folders.
-Aucune autre modification. Aucun commit M5.
+Indique également le statut HTTP exact du GET.
+Masque les données sensibles et les prompts.
+
+Aucune modification de code.
