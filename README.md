@@ -1,15 +1,12 @@
-Cause identifiée : Orq retire le newline final
-dans instructions et system_prompt.
+Depuis mon dernier redémarrage, je n'ai ouvert
+aucun tunnel Temporal manuellement, mais le LMC
+provisionne et déprovisionne correctement Orq.
 
-Normalise les prompts des trois agents à leur
-chargement avec rstrip("\n"), avant construction
-du payload et calcul du hash.
+Vérifie :
+- Les workflows Temporal exécutés pendant mes tests.
+- L'adresse de connexion effective du worker.
+- L'instance et le namespace Temporal utilisés.
+- L'existence éventuelle d'un tunnel déjà actif
+  dans le DevEnv ou le Dev Container.
 
-Préserve le reste du contenu et tous les contrôles
-d'agent_matches().
-
-Ajoute un test de non-régression reproduisant
-la réponse Orq observée.
-
-Redéploie localement et fournis le diff.
-Aucune autre modification. Aucun commit M5.
+Ne modifie rien. Masque les informations sensibles.
