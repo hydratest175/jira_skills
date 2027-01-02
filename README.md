@@ -1,38 +1,19 @@
-Le diagnostic est établi : l'activité Agents échoue
-sur GET /v2/agents?limit=200&type=internal, avant
-tout POST de création.
+Je viens de reproduire exactement le même parcours
+après ton dernier redéploiement.
 
-_load_targets() retourne correctement un utilisateur.
-Le projet, l'Identity, le budget et le modèle par défaut
-sont correctement récupérés.
+Le projet et le modèle existent dans Orq,
+mais toujours aucun agent.
 
-Concentre-toi uniquement sur orq_agent_resources.py.
+Donne-moi uniquement :
 
-1. Obtiens le statut HTTP exact et le motif anonymisé
-   du rejet de cette requête GET.
+- Le résultat de la dernière activité Agents dans Temporal.
+- La méthode et l'endpoint HTTP exacts en échec.
+- Le statut HTTP et le motif fournisseur anonymisé,
+  désormais disponibles grâce aux nouveaux logs.
+- La fonction responsable de l'échec.
+- Le diff exact de orq_agent_resources.py depuis
+  ton dernier correctif.
 
-2. Compare list_agents(), activate() et get_agent()
-   avec les appels réellement qualifiés dans l'ancienne
-   implémentation Agents.
-
-3. Corrige le contrat HTTP utilisé en réutilisant
-   celui déjà qualifié.
-
-4. Vérifie également que les contrats CREATE, PATCH
-   et DELETE correspondent aux contrats déjà qualifiés,
-   pour éviter une succession d'erreurs similaires.
-
-5. Conserve dans les logs le statut HTTP et un motif
-   d'erreur exploitable, sans aucune donnée sensible.
-
-Ne transforme pas un échec de lecture en liste vide.
-Préserve les contrôles d'appartenance des agents.
-
-Ne modifie ni Temporal, ni PostgreSQL, ni l'architecture,
-ni les autres ressources M1-M4.
-
-Redéploie localement et laisse-moi reprendre mes tests.
-Ne commit pas M5.
-
-Fournis uniquement le diagnostic, le diff ciblé
-et les résultats des tests.
+Ne modifie rien.
+Ne relance aucun workflow.
+Ne retranscris pas le reste du code.
