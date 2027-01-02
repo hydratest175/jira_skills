@@ -1,10 +1,8 @@
-Sans modifier le code, fournis-moi :
+Fournis uniquement :
 
-- L'historique Temporal de la dernière tentative APPLY.
-- La requête exacte ayant échoué, son statut HTTP,
-  le détail de l'erreur et le traceback.
-- Le payload Agent réellement envoyé, si le POST
-  /v2/agents a été exécuté.
+- Le code complet de _claim_lmc_project().
+- L'état actuel de la saga du projet concerné.
+- Les arguments réellement reçus par les cinq
+  activités du dernier workflow APPLY.
 
-Masque les données sensibles.
-Aucun diagnostic ni correctif.
+Aucune analyse, aucune modification.
