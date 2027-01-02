@@ -1,6 +1,13 @@
-Affiche le code complet de _claim_lmc_project()
-dans orq_project_activities.py, ainsi que l'état
-actuel de la saga du projet concerné et les
-arguments des cinq activités du dernier APPLY.
+Gèle toutes les modifications.
 
-Aucune modification.
+Fournis uniquement le résultat de :
+
+git status --short
+git diff --stat 661baa9
+git diff --name-status 661baa9
+
+Puis le code de apply_orq_models()
+et _complete_orq_operation().
+
+Aucune correction, aucun commit,
+aucune réinitialisation.
