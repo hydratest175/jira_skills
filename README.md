@@ -1,11 +1,12 @@
-Nouveau test : retrait de tous les utilisateurs,
-mais le projet Orq reste présent.
+Je veux tester le mécanisme de réparation existant depuis l'interface LMC sur le dernier PROJECT_DELETE en échec.
 
-Fournis :
-- L'historique du dernier workflow DELETE.
-- La première activité en échec.
-- La requête HTTP concernée et l'erreur exacte.
-- Le nombre d'utilisateurs éligibles restants.
-- L'état actuel de la saga.
+Indique-moi précisément comment déclencher la réparation depuis l'UI.
 
-Aucune modification de code.
+Après mon déclenchement, vérifie :
+- Le workflow Temporal exécuté.
+- La suppression des agents, du budget et du projet Orq.
+- La conservation du projet LMC, des modèles et des identities.
+- La clôture correcte de la saga PostgreSQL.
+
+Ne modifie aucun code ni aucune donnée manuellement.
+Ne déclenche pas toi-même la réparation.
