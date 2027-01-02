@@ -1,10 +1,19 @@
-Depuis le conteneur du worker Temporal actif,
-effectue 20 requêtes GET consécutives vers Orq,
-avec la configuration HTTP utilisée par le backend.
+Non-conformité M5 constatée : les agents sont créés
+dans les folders users/user-<uuid>.
 
-Pour chaque tentative, indique le statut HTTP
-ou l'exception de transport exacte et sa cause
-imbriquée (DNS, TCP, TLS ou timeout).
+Corrige build_desired_agents() pour provisionner
+les trois agents directement à la racine du projet
+Orq, sans aucun sous-folder.
 
-Aucun secret affiché.
-Aucune modification de code ou de configuration.
+Vérifie le format du path racine accepté par Orq.
+Conserve les clés déterministes, les mappings
+et les règles de réconciliation existantes.
+
+Fournis le diff et les tests ciblés.
+
+Fournis également les erreurs exactes des deux
+derniers workflows APPLY et DELETE : seul Jira
+Specialist a été créé et le retrait utilisateur
+n'a rien supprimé.
+
+Aucune autre correction, aucun commit M5.
