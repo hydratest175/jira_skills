@@ -1,36 +1,38 @@
-Nouveau test M5 après ta correction :
+Le diagnostic est établi : l'activité Agents échoue
+sur GET /v2/agents?limit=200&type=internal, avant
+tout POST de création.
 
-- Un modèle par défaut et un utilisateur éligible existaient.
-- J'ai retiré le dernier utilisateur.
-- Le projet Orq a bien été supprimé.
-- Le modèle a été conservé.
-- J'ai ajouté un utilisateur avec l'accès Engineering Companion.
-- Le projet Orq a été recréé, mais aucun agent.
+_load_targets() retourne correctement un utilisateur.
+Le projet, l'Identity, le budget et le modèle par défaut
+sont correctement récupérés.
 
-Ne modifie rien pour le moment.
+Concentre-toi uniquement sur orq_agent_resources.py.
 
-Fournis-moi uniquement :
+1. Obtiens le statut HTTP exact et le motif anonymisé
+   du rejet de cette requête GET.
 
-1. L'historique Temporal du dernier APPLY, avec le résultat
-   exact de chaque activité et le traceback en cas d'échec.
+2. Compare list_agents(), activate() et get_agent()
+   avec les appels réellement qualifiés dans l'ancienne
+   implémentation Agents.
 
-2. Le diff du correctif précédent concernant les clés API.
+3. Corrige le contrat HTTP utilisé en réutilisant
+   celui déjà qualifié.
 
-3. L'état PostgreSQL actuel :
-   - Identifiant du nouveau projet Orq.
-   - Éligibilité et statut de l'utilisateur.
-   - Présence de son Identity.
-   - Configuration du modèle par défaut et son mapping.
-   - Versions et hashes du modèle.
-   - Mappings Agents éventuels.
+4. Vérifie également que les contrats CREATE, PATCH
+   et DELETE correspondent aux contrats déjà qualifiés,
+   pour éviter une succession d'erreurs similaires.
 
-4. Le résultat de _load_targets() et, si la liste est vide,
-   la condition exacte responsable.
+5. Conserve dans les logs le statut HTTP et un motif
+   d'erreur exploitable, sans aucune donnée sensible.
 
-5. Si l'activité Agents échoue, uniquement le code de la
-   fonction responsable et les éventuelles réponses HTTP
-   anonymisées.
+Ne transforme pas un échec de lecture en liste vide.
+Préserve les contrôles d'appartenance des agents.
 
-Ne divulgue aucun secret.
-Ne retranscris pas les fichiers déjà fournis.
-Ne modifie aucun code avant validation.
+Ne modifie ni Temporal, ni PostgreSQL, ni l'architecture,
+ni les autres ressources M1-M4.
+
+Redéploie localement et laisse-moi reprendre mes tests.
+Ne commit pas M5.
+
+Fournis uniquement le diagnostic, le diff ciblé
+et les résultats des tests.
