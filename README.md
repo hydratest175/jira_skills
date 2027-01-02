@@ -1,19 +1,12 @@
-Non-conformité M5 constatée : les agents sont créés
-dans les folders users/user-<uuid>.
+Fournis uniquement :
 
-Corrige build_desired_agents() pour provisionner
-les trois agents directement à la racine du projet
-Orq, sans aucun sous-folder.
+- Le code de OrqAgentClient._confirm().
+- Le code de agent_matches().
+- Les logs worker associés aux deux derniers
+  échecs APPLY et DELETE.
 
-Vérifie le format du path racine accepté par Orq.
-Conserve les clés déterministes, les mappings
-et les règles de réconciliation existantes.
+Précise si la confirmation du Jira Specialist
+a reçu une réponse HTTP ou une erreur de transport.
 
-Fournis le diff et les tests ciblés.
-
-Fournis également les erreurs exactes des deux
-derniers workflows APPLY et DELETE : seul Jira
-Specialist a été créé et le retrait utilisateur
-n'a rien supprimé.
-
-Aucune autre correction, aucun commit M5.
+Redéploie localement le correctif des folders.
+Aucune autre modification. Aucun commit M5.
