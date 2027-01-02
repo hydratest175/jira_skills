@@ -1,44 +1,36 @@
-Le diagnostic du code M5 est établi.
+Nouveau test M5 après ta correction :
 
-L'échec intervient dans _create_temporary_key(), avant
-tout appel de création d'agent.
+- Un modèle par défaut et un utilisateur éligible existaient.
+- J'ai retiré le dernier utilisateur.
+- Le projet Orq a bien été supprimé.
+- Le modèle a été conservé.
+- J'ai ajouté un utilisateur avec l'accès Engineering Companion.
+- Le projet Orq a été recréé, mais aucun agent.
 
-M5 a introduit un champ projects dans le payload POST
-/v2/api-keys et une validation de projects ou
-scope.project_id dans la réponse, alors que l'ancien
-contrat qualifié Agents utilisait le profil
-name_only_all_projects_defaults_verified=True.
+Ne modifie rien pour le moment.
 
-Applique la correction minimale :
+Fournis-moi uniquement :
 
-1. Vérifie le contrat fournisseur déjà qualifié dans
-   l'ancienne implémentation Agents.
+1. L'historique Temporal du dernier APPLY, avec le résultat
+   exact de chaque activité et le traceback en cas d'échec.
 
-2. Si le scope projet est effectivement supporté par
-   notre instance Orq, utilise sa représentation réelle.
-   Sinon, confirme que le profil historique name-only
-   reste applicable aux Agents et réutilise le mécanisme
-   temporaire M2 existant, sans inventer de champ scope.
+2. Le diff du correctif précédent concernant les clés API.
 
-3. Préserve l'isolation des opérations Agents :
-   projet explicitement ciblé, clés déterministes,
-   vérification d'appartenance avant update et delete.
+3. L'état PostgreSQL actuel :
+   - Identifiant du nouveau projet Orq.
+   - Éligibilité et statut de l'utilisateur.
+   - Présence de son Identity.
+   - Configuration du modèle par défaut et son mapping.
+   - Versions et hashes du modèle.
+   - Mappings Agents éventuels.
 
-4. Conserve l'expiration et le nettoyage des clés
-   temporaires. Ne réintroduis aucune table de leases,
-   nouvelle saga ou couche d'abstraction.
+4. Le résultat de _load_targets() et, si la liste est vide,
+   la condition exacte responsable.
 
-5. Ajoute un test de non-régression reproduisant le
-   contrat fournisseur réel et mon parcours :
-   modèle créé avant le premier utilisateur éligible.
+5. Si l'activité Agents échoue, uniquement le code de la
+   fonction responsable et les éventuelles réponses HTTP
+   anonymisées.
 
-Ne contourne pas simplement la validation du scope.
-Si un élargissement de permissions non couvert par
-l'ancien contrat est nécessaire, demande ma validation.
-
-Ne modifie pas les autres parties de M5.
-Redéploie localement et laisse-moi tester depuis l'UI.
-Ne commit pas M5.
-
-Fournis uniquement le diagnostic final, le diff ciblé
-et les résultats des tests.
+Ne divulgue aucun secret.
+Ne retranscris pas les fichiers déjà fournis.
+Ne modifie aucun code avant validation.
