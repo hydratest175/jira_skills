@@ -1,12 +1,11 @@
-Depuis mon dernier redémarrage, je n'ai ouvert
-aucun tunnel Temporal manuellement, mais le LMC
-provisionne et déprovisionne correctement Orq.
+Nouveau test : retrait de tous les utilisateurs,
+mais le projet Orq reste présent.
 
-Vérifie :
-- Les workflows Temporal exécutés pendant mes tests.
-- L'adresse de connexion effective du worker.
-- L'instance et le namespace Temporal utilisés.
-- L'existence éventuelle d'un tunnel déjà actif
-  dans le DevEnv ou le Dev Container.
+Fournis :
+- L'historique du dernier workflow DELETE.
+- La première activité en échec.
+- La requête HTTP concernée et l'erreur exacte.
+- Le nombre d'utilisateurs éligibles restants.
+- L'état actuel de la saga.
 
-Ne modifie rien. Masque les informations sensibles.
+Aucune modification de code.
