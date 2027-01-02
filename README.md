@@ -1,8 +1,6 @@
-Fournis uniquement :
+Affiche le code complet de _claim_lmc_project()
+dans orq_project_activities.py, ainsi que l'état
+actuel de la saga du projet concerné et les
+arguments des cinq activités du dernier APPLY.
 
-- Le code complet de _claim_lmc_project().
-- L'état actuel de la saga du projet concerné.
-- Les arguments réellement reçus par les cinq
-  activités du dernier workflow APPLY.
-
-Aucune analyse, aucune modification.
+Aucune modification.
