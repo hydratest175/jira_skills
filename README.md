@@ -1,15 +1,16 @@
-Récupère le Jira Specialist déjà créé via GET,
-sans aucune mutation.
+Utilise le mécanisme existant
+temporary_identity_api_key() pour obtenir
+une Product Key temporaire.
 
-Évalue séparément chaque condition de
-agent_matches() et présente un tableau :
-champ, valeur attendue, valeur reçue, MATCH/MISMATCH.
+Effectue la lecture du Jira Specialist et
+la comparaison détaillée de agent_matches()
+demandée précédemment.
 
-Utilise le path d'origine pour diagnostiquer
-l'échec historique, et distingue le nouveau path
-racine introduit par notre correctif.
+Supprime ensuite la clé temporaire via le
+mécanisme de nettoyage existant.
 
-Indique également le statut HTTP exact du GET.
-Masque les données sensibles et les prompts.
+La création et la suppression de cette clé
+sont autorisées pour ce diagnostic.
 
-Aucune modification de code.
+Aucune modification des agents, du code
+ou des autres ressources. Aucun secret affiché.
