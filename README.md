@@ -1,10 +1,10 @@
-Corrige le défaut de gestion de la saga identifié :
-une activité intermédiaire en échec ne doit pas laisser
-la saga IN_PROGRESS alors que le workflow a échoué.
+Sans modifier le code, fournis-moi :
 
-Réutilise le mécanisme de saga existant.
-Préserve les garanties de concurrence et d'idempotence.
-Ajoute un test de non-régression.
+- L'historique Temporal de la dernière tentative APPLY.
+- La requête exacte ayant échoué, son statut HTTP,
+  le détail de l'erreur et le traceback.
+- Le payload Agent réellement envoyé, si le POST
+  /v2/agents a été exécuté.
 
-Ne modifie pas la gestion réseau, les retries,
-ni l'architecture. Aucun commit M5.
+Masque les données sensibles.
+Aucun diagnostic ni correctif.
