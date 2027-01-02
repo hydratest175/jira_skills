@@ -1,34 +1,24 @@
-Le nouveau diagnostic est HTTP 400 INVALID_REQUEST_BODY
-sur POST /v2/agents.
+Nouveau test fonctionnel après ton dernier correctif :
 
-La lecture des agents fonctionne. Ne touche plus aux clés
-API, à Temporal, aux retries ni à PostgreSQL.
+- Retrait du dernier utilisateur éligible :
+  le projet Orq n'est plus supprimé.
+- Ajout d'un utilisateur éligible avec un modèle
+  par défaut existant : toujours aucun agent créé.
 
-Compare DesiredAgent.supplier_payload() dans
-agent_configuration.py avec le payload POST Agents
-réellement qualifié dans l'ancienne implémentation.
+Analyse les deux dernières opérations réelles.
 
-Vérifie également les trois templates YAML présents dans
-documentation/template agents/.
+Vérifie :
+- Les workflows Temporal déclenchés et leurs activités.
+- Les erreurs HTTP exactes et les fonctions responsables.
+- L'état de la saga et son éventuel impact sur les
+  opérations suivantes.
+- Les états PostgreSQL et Orq.
+- Si le POST /v2/agents utilise effectivement le
+  nouveau path corrigé.
 
-Identifie précisément les différences de champs, de types
-et de valeurs, notamment pour path, model, role,
-instructions, system_prompt, settings.tools et
-team_of_agents.
+Identifie la cause racine des deux échecs et fournis
+les extraits de code responsables.
 
-Récupère si disponible le détail de validation du HTTP 400,
-sans exposer de secrets.
-
-Corrige uniquement les incompatibilités démontrées en
-réutilisant le contrat de création déjà qualifié.
-
-Ajoute un test de conformité du payload, redéploie
-localement et laisse-moi tester depuis l'UI.
-
-Fournis uniquement :
-- Les différences entre le payload actuel et celui qualifié.
-- La cause exacte du HTTP 400, si elle est établie.
-- Le diff de la correction.
-
-Ne recrée pas l'architecture.
+Ne modifie rien pour l'instant.
+Ne réinitialise aucune donnée.
 Ne commit pas M5.
