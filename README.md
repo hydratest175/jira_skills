@@ -1,16 +1,15 @@
-Utilise le mécanisme existant
-temporary_identity_api_key() pour obtenir
-une Product Key temporaire.
+Cause identifiée : Orq retire le newline final
+dans instructions et system_prompt.
 
-Effectue la lecture du Jira Specialist et
-la comparaison détaillée de agent_matches()
-demandée précédemment.
+Normalise les prompts des trois agents à leur
+chargement avec rstrip("\n"), avant construction
+du payload et calcul du hash.
 
-Supprime ensuite la clé temporaire via le
-mécanisme de nettoyage existant.
+Préserve le reste du contenu et tous les contrôles
+d'agent_matches().
 
-La création et la suppression de cette clé
-sont autorisées pour ce diagnostic.
+Ajoute un test de non-régression reproduisant
+la réponse Orq observée.
 
-Aucune modification des agents, du code
-ou des autres ressources. Aucun secret affiché.
+Redéploie localement et fournis le diff.
+Aucune autre modification. Aucun commit M5.
